@@ -2,6 +2,14 @@
 // theme toggle, dropdown and year AFTER insertion (scripts inside
 // innerHTML do not execute, so footer.html must not carry behaviour).
 (function () {
+    // Cache-busting: reuse the ?v= version this script was loaded with
+    // (set in the tool pages) so header/footer never come from a stale cache.
+    var version = '';
+    try {
+        var src = (document.currentScript && document.currentScript.src) || '';
+        var m = src.match(/[?&]v=([^&]+)/);
+        if (m) version = '?v=' + m[1];
+    } catch (e) {}
     function initChrome() {
         var year = document.querySelector('.current-year');
         if (year) year.textContent = new Date().getFullYear();
@@ -60,5 +68,5 @@
             console.warn('Failed to load ' + url + ':', err);
         });
     }
-    Promise.all([load('../header.html', 'header-placeholder'), load('../footer.html', 'footer-placeholder')]).then(initChrome);
+    Promise.all([load('../header.html' + version, 'header-placeholder'), load('../footer.html' + version, 'footer-placeholder')]).then(initChrome);
 })();

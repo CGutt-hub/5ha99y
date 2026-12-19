@@ -16,7 +16,7 @@
     <meta name="twitter:title" content="Çağatay Özcan Jagiello Gutt">
     <meta name="twitter:description" content="Cognitive Science Student (M.Sc.) &amp; Molecular Biologist (B.Sc.) | Artificial Consciousness, BCI &amp; HMI Research | Physiological Computing &amp; AI">
     <link rel="icon" type="image/svg+xml" href="https://cgutt-hub.github.io/5ha99y/favicon.svg">
-    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css">
+    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1797653109">
     <script>
         // Apply saved/system theme before first paint (no flash, no wrong size shift)
         (function() {
@@ -35,7 +35,7 @@
     <header>
         <div class="header-content">
             <div class="header-left">
-                <h1><a href="https://cgutt-hub.github.io/5ha99y">Çağatay Özcan Jagiello Gutt</a></h1>
+                <h1><a href="https://cgutt-hub.github.io/5ha99y"><span class="name-full">Çağatay Özcan Jagiello Gutt</span><span class="name-short">Çağatay Gutt</span></a></h1>
                 <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">☰</button>
                 <nav id="main-nav">
                     
@@ -668,7 +668,7 @@ main {
     }
     .trace-sidebar.open { width: min(340px, 92vw); min-width: 0; }
     .trace-toggle.open { right: min(340px, 92vw); }
-    .explorer-toggle { left: auto; right: 0; border-radius: 6px 0 0 6px; }
+    .explorer-toggle { left: auto !important; right: 0; border-radius: 6px 0 0 6px; }
     .analysis-main { padding: 1rem; }
     .analysis-layout { overflow-x: clip; }
     .analysis-body { overflow-x: clip; }
@@ -755,7 +755,7 @@ main {
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js" charset="utf-8"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-<script src="https://cgutt-hub.github.io/5ha99y/analysis-page.js?v=1797652807"></script>
+<script src="https://cgutt-hub.github.io/5ha99y/analysis-page.js?v=1797653109"></script>
 <script>
 // Configure marked: open links in new tab
 const renderer = new marked.Renderer();
@@ -853,7 +853,10 @@ function toggleExplorerSidebar() {
     const collapsed = sidebar.classList.toggle('collapsed');
     if (toggle) {
         toggle.classList.toggle('collapsed', collapsed);
-        toggle.style.left = collapsed ? '0' : '300px';
+        // Position comes from CSS only (.explorer-toggle / .collapsed /
+        // mobile right:0). An inline left here would override the mobile
+        // right:0 rule and leave the tab offset after a toggle cycle.
+        toggle.style.left = '';
     }
     resizeAnalysisLayout();
 }

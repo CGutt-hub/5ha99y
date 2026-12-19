@@ -194,6 +194,9 @@ header {
     color: var(--accent-primary);
 }
 
+/* Short brand name only on narrow screens (see mobile header below) */
+.name-short { display: none; }
+
 .nav-toggle {
     display: none;
     background: none;
@@ -755,31 +758,41 @@ button:disabled {
         padding: 1rem;
     }
     
+    /* Compact one-row mobile header: short name | hamburger | EN|DE theme,
+       nav (when open) spans the full width below. Grid + display:contents
+       lifts h1/toggle/nav out of .header-left so nothing wraps awkwardly
+       at 360-400px and no blank area is reserved. */
     .header-content {
-        flex-direction: row;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
         align-items: center;
-        gap: 0.75rem;
-    }
-
-    .header-left {
-        flex: 1 1 auto;
-        min-width: 0;
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
         gap: 0.5rem;
     }
 
+    .header-left { display: contents; }
+
     .header-left h1 {
+        grid-column: 1;
         font-size: var(--font-size-base);
         margin: 0;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
-    .nav-toggle { display: inline-block; }
+    .name-full { display: none; }
+    .name-short { display: inline; }
+
+    .nav-toggle {
+        display: inline-block;
+        grid-column: 2;
+        padding: 0.4rem 0.55rem;
+    }
 
     nav {
         display: none;
+        grid-column: 1 / -1;
         width: 100%;
         flex-direction: column;
         align-items: flex-start;
@@ -792,10 +805,16 @@ button:disabled {
     nav > a, .nav-dropdown { padding: 0.35rem 0; }
 
     .header-right {
+        grid-column: 3;
         width: auto;
         justify-content: flex-end;
         margin-top: 0;
+        gap: 0.5rem;
+        flex-wrap: nowrap;
     }
+
+    .lang-link { padding: 0.25rem 0.35rem; }
+    .theme-switch { width: 32px; height: 32px; }
     
     main {
         padding: 2rem 1rem;
