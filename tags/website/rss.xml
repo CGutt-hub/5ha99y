@@ -17,11 +17,11 @@
           <description xml:base="https://cgutt-hub.github.io/5ha99y/blog/website-update/">&lt;p&gt;This website has been updated with the following changes:&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;recent-changes&quot;&gt;Recent Changes&lt;&#x2F;h2&gt;
 &lt;ul&gt;
+&lt;li&gt;&lt;code&gt;817e6c7&lt;&#x2F;code&gt; feat(tools): add MiDe gravity-field simulation page, update paperFinder to conti&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;341d9d7&lt;&#x2F;code&gt; feat: open-data page in ATBX Studio style — node graph canvas + plot HUD, no sid&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;8ca67cb&lt;&#x2F;code&gt; fix: footer copyright spacing, theme.js with cache-busting&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;7c74e04&lt;&#x2F;code&gt; fix: cache-busting for css&#x2F;js&#x2F;header, compact mobile header, files-tab position&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;2ebd173&lt;&#x2F;code&gt; fix: mobile hamburger nav, open-data tabs&#x2F;plot scroll, tool lang switcher, downl&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;454152d&lt;&#x2F;code&gt; fix: production hardening — layout&#x2F;pagesize, plot fallback, paper finder, tool p&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;p&gt;The site continues to sync automatically with GitHub (projects) and ORCID (publications).&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;5ha99y&quot;&gt;View source on GitHub →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
