@@ -30,7 +30,7 @@ REPO_DESCRIPTION_OVERRIDES: dict[str, str] = {
     "AnalysisToolbox": "Modular Nextflow framework for reproducible multimodal analysis pipelines (EEG, fNIRS, ECG, EDA).",
     "surveyWorkbench": "Toolkit for the full survey lifecycle: design, deployment, data collection, and analysis.",
     "EmotiView": "Master's thesis project on neural-autonomic synchrony in conscious emotional processing (EEG, fNIRS, ECG, EDA).",
-    "paperFinder": "Literature search and discovery tool for finding relevant papers.",
+    "paperFinder": "Continuous paper discovery across public APIs (OpenAlex, Crossref, Semantic Scholar, arXiv, PubMed, Europe PMC): salience is not corroboration, with a review inbox feeding GitRef libraries.",
     "GitRef": "Reference management with Git version control for literature.",
     "tVNS_deviceplan": "Device plan for transcutaneous vagus nerve stimulation (tVNS).",
     "labourAIVolt": "Volt-related project on labour and AI policy.",

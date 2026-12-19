@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MiDe Gravity Field Simulation | 5ha99y</title>
+    <meta name="description" content="Mindful Incentive Design as a social gravity field: live internet signals become attractors, agents show who can still escape.">
+    <link rel="stylesheet" href="../style.css?v=20261219b">
+    <script>
+        (function() {
+            const saved = localStorage.getItem('theme');
+            if (saved) {
+                document.documentElement.setAttribute('data-theme', saved);
+            } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div id="header-placeholder"></div>
+
+    <main>
+        <div class="content">
+
+            <h1>MiDe — Gravity Field Simulation</h1>
+            <p>Mindful Incentive Design as a social gravity field: can you still get out?</p>
+
+            <h2>What is MiDe?</h2>
+
+            <p>MiDe (Mindful Incentive Design) models society — and the internet in particular — as a <strong>social gravity field</strong> with calculable attractor points. Purchase and addiction incentives currently form wells that are too deep: they pull hard, but offer no sufficient <strong>escape velocity</strong>. The simulation makes that field visible and testable instead of leaving it as a metaphor.</p>
+
+            <p>Live internet signals from <strong>Hacker News, Wikipedia pageviews, GitHub, and Mastodon</strong> are clustered into topic attractors using the same engine principles as <a href="../projects/">distillwire</a>: <strong>salience is not corroboration</strong>. How loud a topic is determines its mass; how independently it is confirmed determines the depth of its well. A <strong>corroboration gate</strong> caps the depth of any attractor backed by only one origin — a single loud source never becomes a deep well on its own.</p>
+
+            <p>Hundreds of heterogeneous agents then move through this field. Interventions — friction and pauses, reduced pull, stronger self-steering, alternative attractors — can be adjusted live, and the <strong>Ethical Escape Velocity Criterion</strong> reports whether even the most vulnerable agents still have a realistic chance to leave.</p>
+
+            <h2>Key Features</h2>
+
+            <ul>
+                <li><strong>Live Data Only</strong> — Attractors are built from real, current internet signals; if a source fails, the program says so instead of simulating fake data</li>
+                <li><strong>Salience ≠ Corroboration</strong> — Loudness becomes mass, independent confirmation becomes depth; echoes are discounted</li>
+                <li><strong>Corroboration Gate</strong> — No deep well from a single origin channel, however loud it is</li>
+                <li><strong>Agent Simulation</strong> — Heterogeneous agents in Gaussian wells, with captured/escaped metrics in plain language</li>
+                <li><strong>Interventions</strong> — Sliders and presets (Today / Mindful / less pull / more steering) show how design choices change escape chances</li>
+                <li><strong>Ethical Escape Velocity Criterion</strong> — A pass/fail check on the minimum escape probability across agents</li>
+                <li><strong>Autostart</strong> — Opening the program starts the live fetch and the simulation immediately</li>
+                <li><strong>Provenance</strong> — Every attractor lists its sources, salience, corroboration, and gate status</li>
+            </ul>
+
+            <h2>Status</h2>
+
+            <div class="card">
+                <p>MiDe is currently developed in a <strong>private repository</strong> alongside the underlying paper, so there is no public download yet. The program itself is a downloadable application for desktop (Nuitka executable) and mobile (APK), with a mirrored web version for quick testing; desktop and mobile builds are in active development.</p>
+
+                <p style="margin-top: 1rem; font-size: var(--font-size-sm); color: var(--text-muted);">
+                    <strong>Requirements:</strong> Python 3.11+ (standard library only) for the source version<br>
+                    <strong>Status:</strong> Active development, private repository
+                </p>
+            </div>
+
+            <h2>Honest Limits</h2>
+
+            <p>Attention is a visibility proxy, not a direct measure of addiction or exit costs. The sources are tech- and English-leaning and are themselves curated platforms. The simulation is a design and discussion tool for the MiDe model — it shows what the model implies, not a measurement of any individual person.</p>
+
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+
+    <script src="../site-chrome.js?v=20261219b"></script>
+</body>
+</html>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Paper Finder | 5ha99y</title>
-    <meta name="description" content="AI-powered academic paper search with Zotero integration.">
+    <meta name="description" content="Continuous paper discovery across public APIs: salience is not corroboration, with a review inbox and GitRef BibTeX integration.">
     <link rel="stylesheet" href="../style.css?v=20261219b">
     <style>
 /* Paper Finder - Tool-Specific Styles */
@@ -428,33 +428,32 @@
         <div class="content">
 
             <h1>Paper Finder</h1>
-            <p>AI-powered academic paper search with semantic ranking, filtering, and citation export.</p>
+            <p>Continuous discovery of topic-relevant papers — salience is not corroboration.</p>
 
             <h2>What is Paper Finder?</h2>
 
-            <p>Academic research moves fast. Keeping up with new papers across multiple sources while filtering for quality and relevance is time-consuming. Paper Finder combines arXiv and Semantic Scholar searches with OpenAI-powered semantic ranking to surface the most relevant papers for your research interests.</p>
+            <p>Academic research moves fast, and relevant papers appear across many indexes at once. paperFinder polls <strong>OpenAlex, Crossref, Semantic Scholar, arXiv, PubMed, and Europe PMC</strong> continuously for your configured topics and collects what is new — no API keys required.</p>
 
-            <p>Instead of manually checking multiple platforms and sifting through hundreds of results, you get <strong>intelligent filtering</strong> based on your actual query meaning, not just keywords. Papers are ranked by semantic similarity, citation metrics, and recency—saving hours of literature review time.</p>
+            <p>Built on the same engine principles as distillwire, it strictly separates <strong>salience</strong> (how relevant a paper is to your topics) from <strong>corroboration</strong> (how independently it is confirmed across sources). The same paper appearing in several indexes is an echo, not extra evidence; deduplication runs over DOI, arXiv ID, PMID, and title, and provenance is preserved.</p>
 
-            <p>Export directly to Zotero, download BibTeX citations, or save as JSON for further analysis. Whether you're a researcher staying current with your field or exploring new areas, Paper Finder streamlines the discovery process so you can focus on what matters: reading and understanding the research.</p>
+            <p>New papers land in a <strong>review inbox</strong> sorted by a combined score. Accepting a paper writes it as BibTeX directly into your project-specific <a href="../gitref/">GitRef</a> library; rejected papers never resurface. Opening the program starts a live poll automatically.</p>
 
             <h2>Core Capabilities</h2>
 
             <ul>
-                <li><strong>Multi-Source Search</strong> — Parallel queries across arXiv and Semantic Scholar for comprehensive coverage</li>
-                <li><strong>Semantic Ranking</strong> — OpenAI embeddings rank results by meaning, not just keyword overlap</li>
-                <li><strong>Query Expansion</strong> — AI-powered refinement to broaden or sharpen your search automatically</li>
-                <li><strong>Research Gap Analysis</strong> — Identify underexplored areas and emerging trends from your results</li>
-                <li><strong>Citation Filtering</strong> — Filter by year, citation count, and availability of full PDFs</li>
-                <li><strong>Zotero Integration</strong> — Export selected papers directly to your Zotero library with metadata</li>
-                <li><strong>BibTeX & JSON Export</strong> — Download citations in standard formats for LaTeX or further processing</li>
-                <li><strong>CLI Automation</strong> — Schedule recurring searches via GitHub Actions or cron for continuous monitoring</li>
+                <li><strong>Continuous Polling</strong> — Six public APIs (OpenAlex, Crossref, Semantic Scholar, arXiv, PubMed, Europe PMC) checked on a schedule and automatically on startup</li>
+                <li><strong>Salience ≠ Corroboration</strong> — Relevance to your topics is scored separately from independent confirmation; index echoes count as zero extra evidence</li>
+                <li><strong>Deduplication</strong> — DOI, arXiv ID, PMID, and fuzzy title matching merge the same paper across sources, keeping provenance</li>
+                <li><strong>Review Inbox</strong> — Accept, reject, or snooze new papers; rejected papers never come back, known library entries close as duplicates</li>
+                <li><strong>GitRef Integration</strong> — Accepted papers are appended as BibTeX to your project-specific GitRef library, with tags and source provenance</li>
+                <li><strong>Honest Source Status</strong> — Rate-limited or failing sources are reported as degraded; no invented results, ever</li>
+                <li><strong>Desktop &amp; Mobile</strong> — Downloadable program for desktop and mobile, with a mirrored web version for quick testing</li>
             </ul>
 
             <h2>Download & Installation</h2>
 
             <div class="card">
-                <p>Paper Finder is available as both an open-source Python CLI tool and this web testing interface. For continuous monitoring and batch downloads, install the CLI tool with scheduled GitHub Actions or local automation.</p>
+                <p>paperFinder is an open-source Python program (standard library only, no API keys for the core engine). Desktop and mobile builds are in active development; the repository is the canonical source. The online search below remains available as a quick tester.</p>
 
                 <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
                     <a href="https://github.com/CGutt-hub/paperFinder/archive/refs/heads/main.zip" style="display: inline-block;">
@@ -470,7 +469,7 @@
                 </div>
 
                 <p style="margin-top: 1.5rem; font-size: var(--font-size-sm); color: var(--text-muted);">
-                    <strong>Requirements:</strong> Python 3.8+, OpenAI API key, optional Zotero & Semantic Scholar keys<br>
+                    <strong>Requirements:</strong> Python 3.11+ for the core engine (no keys); optional keys only for the legacy AI search below<br>
                     <strong>License:</strong> MIT<br>
                     <strong>Status:</strong> Active development
                 </p>
