@@ -586,6 +586,18 @@ main {
     .trace-toggle.open { right: min(340px, 92vw); }
     .explorer-toggle { left: auto; right: 0; border-radius: 6px 0 0 6px; }
     .analysis-main { padding: 1rem; }
+    .analysis-layout { overflow-x: clip; }
+    .analysis-body { overflow-x: clip; }
+    .trace-toggle, .explorer-toggle {
+        z-index: 20;
+        max-width: 2rem;
+        box-sizing: border-box;
+        text-align: center;
+    }
+    .trace-toggle { right: 0; }
+    .analysis-sidebar.collapsed { display: none; }
+    .empty-state { padding: 2.5rem 1rem; }
+    .analysis-sidebar { max-height: 40vh; }
 }
 
 /* Rendered markdown styling for README display */
@@ -623,7 +635,7 @@ main {
 <div class="analysis-layout">
     <div class="analysis-top-bar">
         <h1>{{ page.title }}</h1>
-        <p class="subtitle">Real-time visualization of research data from scientific repositories</p>
+        <p class="subtitle">{% if lang == "de" %}Echtzeit-Visualisierung von Forschungsdaten aus wissenschaftlichen Repositorien{% else %}Real-time visualization of research data from scientific repositories{% endif %}</p>
     </div>
     
     <div class="analysis-body">

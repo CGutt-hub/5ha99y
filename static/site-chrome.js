@@ -24,6 +24,16 @@
                 paint();
             });
         }
+        var navToggle = document.querySelector('.nav-toggle');
+        var mainNav = document.getElementById('main-nav');
+        if (navToggle && mainNav && !navToggle.dataset.wired) {
+            navToggle.dataset.wired = '1';
+            navToggle.addEventListener('click', function () {
+                var open = mainNav.classList.toggle('open');
+                navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                navToggle.textContent = open ? '✕' : '☰';
+            });
+        }
         document.querySelectorAll('.nav-dropdown').forEach(function (dropdown) {
             var trigger = dropdown.querySelector('.dropdown-trigger');
             if (!trigger || trigger.dataset.wired) return;

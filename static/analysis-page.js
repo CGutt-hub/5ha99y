@@ -1100,8 +1100,18 @@ function showRepoInfo(owner, repoName) {
     `;
 }
 
+
+// On mobile the plot sits below the file explorer; bring it into view on selection.
+function scrollPlotIntoViewMobile() {
+    if (window.innerWidth <= 768) {
+        const el = document.getElementById('plot-displays');
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    }
+}
+
 // Load and render a parquet plot/table file
 async function loadPlotFile(url, displayName, folderLabel) {
+    scrollPlotIntoViewMobile();
     const plotDisplays = document.getElementById('plot-displays');
     const emptyState = document.getElementById('empty-state');
     if (!plotDisplays) return;
@@ -1115,10 +1125,10 @@ async function loadPlotFile(url, displayName, folderLabel) {
     plotDisplays.innerHTML = `
         <div class="export-bar">
             <span class="plot-download-label">Download:</span>
-            <button class="export-btn" onclick="window._directDownload('${url}','${displayName}')">? Parquet</button>
-            <button class="export-btn csv" onclick="exportPlotAsCSV('${url}','${displayName}')">? CSV</button>
-            <button class="export-btn png" onclick="exportPlotAsPNG('${cid}','${displayName}')">? PNG</button>
-            <button class="export-btn pdf" onclick="exportPlotAsPDF('${cid}','${displayName}')">? PDF</button>
+            <button class="export-btn" onclick="window._directDownload('${url}','${displayName}')">⤓ Parquet</button>
+            <button class="export-btn csv" onclick="exportPlotAsCSV('${url}','${displayName}')">⤓ CSV</button>
+            <button class="export-btn png" onclick="exportPlotAsPNG('${cid}','${displayName}')">⤓ PNG</button>
+            <button class="export-btn pdf" onclick="exportPlotAsPDF('${cid}','${displayName}')">⤓ PDF</button>
         </div>
         <div id="${cid}" class="plot-container">
             <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-secondary)">
@@ -1143,6 +1153,7 @@ async function loadPlotFile(url, displayName, folderLabel) {
 
 // Load and render a log parquet file as a flat table
 async function loadLogFile(url, displayName, folderLabel) {
+    scrollPlotIntoViewMobile();
     const plotDisplays = document.getElementById('plot-displays');
     const emptyState = document.getElementById('empty-state');
     if (!plotDisplays) return;
@@ -1156,10 +1167,10 @@ async function loadLogFile(url, displayName, folderLabel) {
     plotDisplays.innerHTML = `
         <div class="export-bar">
             <span class="plot-download-label">Download:</span>
-            <button class="export-btn" onclick="window._directDownload('${url}','${displayName}')">? Parquet</button>
-            <button class="export-btn csv" onclick="exportPlotAsCSV('${url}','${displayName}')">? CSV</button>
-            <button class="export-btn png" onclick="exportPlotAsPNG('${cid}','${displayName}')">? PNG</button>
-            <button class="export-btn pdf" onclick="exportPlotAsPDF('${cid}','${displayName}')">? PDF</button>
+            <button class="export-btn" onclick="window._directDownload('${url}','${displayName}')">⤓ Parquet</button>
+            <button class="export-btn csv" onclick="exportPlotAsCSV('${url}','${displayName}')">⤓ CSV</button>
+            <button class="export-btn png" onclick="exportPlotAsPNG('${cid}','${displayName}')">⤓ PNG</button>
+            <button class="export-btn pdf" onclick="exportPlotAsPDF('${cid}','${displayName}')">⤓ PDF</button>
         </div>
         <div id="${cid}" class="plot-container">
             <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-secondary)">
@@ -1448,6 +1459,7 @@ function _renderFilesView(content, repoName, stepName, backBtn) {
 
 // Load and render a Nextflow pipeline trace as an interactive Plotly timeline
 async function loadPipelineViz(traceUrl, repoName) {
+    scrollPlotIntoViewMobile();
     const plotDisplays = document.getElementById('plot-displays');
     const emptyState   = document.getElementById('empty-state');
     if (!plotDisplays) return;
