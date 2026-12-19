@@ -121,34 +121,14 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy;&nbsp;{{ now() | date(format="%Y") }} Çağatay Özcan Jagiello Gutt</p>
+                <p>&copy; {{ now() | date(format="%Y") }} Çağatay Özcan Jagiello Gutt</p>
                 <p class="footer-tech">{% if current_lang == 'de' %}Erstellt mit{% else %}Built with{% endif %} <a href="https://www.getzola.org/" target="_blank" rel="noopener">Zola</a> · {% if current_lang == 'de' %}Letzter Build{% else %}Last build{% endif %}: {{ now() | date(format="%Y-%m-%d") }}</p>
             </div>
         </div>
     </footer>
     
+    <script src="{{ get_url(path='theme.js') }}?v={{ now() | date(format='%s') }}"></script>
     <script>
-        // Theme switching functionality
-        const themeToggle = document.getElementById('theme-toggle');
-        const themeIcon = document.querySelector('.theme-icon');
-        const html = document.documentElement;
-        
-        const savedTheme = html.getAttribute('data-theme') || 'dark';
-        updateThemeIcon(savedTheme);
-        
-        themeToggle.addEventListener('click', () => {
-            const currentTheme = html.getAttribute('data-theme');
-            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-            
-            html.setAttribute('data-theme', newTheme);
-            try { localStorage.setItem('theme', newTheme); } catch (e) {}
-            updateThemeIcon(newTheme);
-        });
-        
-        function updateThemeIcon(theme) {
-            themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
-        }
-
         // Mobile navigation (hamburger)
         const navToggle = document.querySelector('.nav-toggle');
         const mainNav = document.getElementById('main-nav');
