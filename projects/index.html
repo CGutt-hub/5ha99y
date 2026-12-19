@@ -16,7 +16,7 @@
     <meta name="twitter:title" content="Çağatay Özcan Jagiello Gutt">
     <meta name="twitter:description" content="Cognitive Science Student (M.Sc.) &amp; Molecular Biologist (B.Sc.) | Artificial Consciousness, BCI &amp; HMI Research | Physiological Computing &amp; AI">
     <link rel="icon" type="image/svg+xml" href="https://cgutt-hub.github.io/5ha99y/favicon.svg">
-    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1797707866">
+    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1797708808">
     <script>
         // Apply saved/system theme before first paint (no flash, no wrong size shift)
         (function() {
@@ -1156,6 +1156,100 @@ Jobs to Computerisation?</em> Oxford Martin School Working Paper.</li>
 <strong>Last updated:</strong> 2026-02-18</p>
 <details>
 <summary>View README</summary>
+<h1 id="paperfinder-1">paperFinder</h1>
+<p>Continuously finds topic-relevant papers across public academic APIs and
+feeds them — through a review inbox, never unfiltered — into
+<a rel="external" href="https://github.com/CGutt-hub/GitRef">GitRef</a> libraries.</p>
+<p>The engine is distillwire's sibling: polling with watermarks, provenance
+for every hit, and <strong>Salience ≠ Corroboration</strong>. Relevance (topic fit)
+and corroboration (independent registry confirmation) are separate
+axes; index echoes — the same work listed by OpenAlex, Crossref and
+Semantic Scholar — are merged and never counted as independent
+evidence. Psi (Power Level) gates relevance by corroboration, so a
+loud but unconfirmed hit stays visible but damped.</p>
+<p><strong>Real data only.</strong> There is no fallback, seed, or demo mode. If a
+source is down or rate-limited, the run reports it as degraded and its
+watermark stays put; an empty inbox is shown as empty; if every source
+fails, the run fails loudly instead of inventing papers.</p>
+<h2 id="install-2">Install</h2>
+<p>Python ≥ 3.11, standard library only — no dependencies, no API keys
+required.</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">pip</span><span style="color: #A6E3A1;"> install .</span><span style="color: #9399B2;font-style: italic;">            # or: pip install git+https://github.com/CGutt-hub/paperFinder.git</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">cp</span><span style="color: #A6E3A1;"> paperfinder.toml.example paperfinder.toml</span><span style="color: #9399B2;font-style: italic;">   # then edit</span></span></code></pre>
+<p>Set <code>contact_email</code> in the config: it puts OpenAlex/Crossref/PubMed
+requests into their polite pools. Optional keys via environment
+(<code>SEMANTIC_SCHOLAR_API_KEY</code>, <code>NCBI_API_KEY</code>) raise rate limits but are
+never required.</p>
+<h2 id="configure">Configure</h2>
+<p>One <strong>project</strong> = one GitRef library folder + its own topics, tags and
+thresholds (see <code>paperfinder.toml.example</code>). Defaults cover embodied /
+constructed emotions, consciousness, physiological synchrony, BCI/HMI
+and open science — edit freely, nothing is hard-wired.</p>
+<p>Accepted papers are appended to <code>&lt;library&gt;/resources/.resources.bib</code>
+in GitRef's exact BibTeX format (tags as <code>keywords</code>, arXiv id as
+<code>eprint</code>, provenance in the <code>note</code> field), with backup, atomic write
+and re-parse validation. paperFinder never commits or pushes; syncing
+stays <code>gitref sync</code>, your decision.</p>
+<h2 id="use">Use</h2>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">paperfinder</span><span style="color: #A6E3A1;"> doctor</span><span style="color: #9399B2;font-style: italic;">     # live-check all sources with a real probe query</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">paperfinder</span><span style="color: #A6E3A1;"> poll</span><span style="color: #9399B2;font-style: italic;">       # fetch new papers into the inbox (cron-friendly)</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">paperfinder</span><span style="color: #A6E3A1;"> inbox</span><span style="color: #9399B2;font-style: italic;">      # pending papers, sorted by Psi</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">paperfinder</span><span style="color: #A6E3A1;"> review</span><span style="color: #9399B2;font-style: italic;">     # accept / reject / snooze, one card per paper</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">paperfinder</span><span style="color: #A6E3A1;"> accept doi:10.xxxx/yyyy</span><span style="color: #9399B2;font-style: italic;">   # straight into the GitRef library</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">paperfinder</span><span style="color: #A6E3A1;"> reject doi:10.xxxx/yyyy</span><span style="color: #9399B2;font-style: italic;">   # never resurfaces</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">paperfinder</span><span style="color: #A6E3A1;"> status</span><span style="color: #9399B2;font-style: italic;">     # inbox counts, recent runs, source errors</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">paperfinder</span><span style="color: #A6E3A1;"> search &quot;neural-autonomic synchrony&quot;</span><span style="color: #9399B2;font-style: italic;">   # one-off live search</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">paperfinder</span><span style="color: #A6E3A1;"> serve</span><span style="color: #9399B2;font-style: italic;">      # local web UI (yellow-grey) on 127.0.0.1:7343</span></span></code></pre>
+<p>Continuous operation is a cron/systemd timer calling <code>paperfinder poll</code> (daily is plenty; papers are not news). Each source × topic has
+a watermark in SQLite (<code>~/.local/share/paperfinder/</code>), with a 7-day
+overlap re-scan that dedupe absorbs. Rejected papers stay rejected;
+papers already in the GitRef library are closed as duplicates.</p>
+<p>Auto-accept is opt-in per project (<code>auto_accept = true</code>): only papers
+with relevance ≥ 0.85 <strong>and</strong> corroboration ≥ 2 go straight into
+GitRef, and they are always listed in the poll report.</p>
+<h2 id="sources">Sources</h2>
+<table><thead><tr><th>Source</th><th>Role</th><th>Key</th></tr></thead><tbody>
+<tr><td>OpenAlex</td><td>broadest coverage, concepts, OA status</td><td>none (mailto = polite pool)</td></tr>
+<tr><td>Crossref</td><td>DOI registry, publisher metadata</td><td>none (mailto = polite pool)</td></tr>
+<tr><td>Semantic Scholar</td><td>abstracts, TLDR, citation counts</td><td>optional</td></tr>
+<tr><td>arXiv</td><td>preprints, early warning</td><td>none</td></tr>
+<tr><td>PubMed</td><td>biomedical/neuro, MeSH keywords</td><td>optional</td></tr>
+<tr><td>Europe PMC</td><td>biomedical + bioRxiv/medRxiv preprints</td><td>none</td></tr>
+</tbody></table>
+<p>All requests are polite: identifying User-Agent, size limits, timeouts,
+backoff honoring <code>Retry-After</code>, per-source error isolation.</p>
+<h2 id="scoring-honestly">Scoring, honestly</h2>
+<ul>
+<li><strong>Relevance</strong> — BM25-flavoured term match against the topic profile,
+field-weighted (title ×3, keywords ×2, abstract ×1). No abstract
+means a lower score: thin evidence is shown as thin.</li>
+<li><strong>Corroboration</strong> — weighted count of independent registries
+confirming the record (Crossref/PubMed 1.0, arXiv/Europe PMC 0.8,
+OpenAlex/Semantic Scholar 0.5 because they ingest overlapping
+feeds). This confirms existence and metadata, <strong>not</strong> the paper's
+claims. Two papers on a topic are thematic convergence, not
+replication.</li>
+<li><strong>Psi</strong> — relevance gated by corroboration; the inbox sorts by it
+and labels quadrants (<code>read-first</code>, <code>fresh-unconfirmed</code>, …).</li>
+</ul>
+<h2 id="limits">Limits</h2>
+<p>This does not find "all papers in the world". Coverage is what the six
+APIs index: humanities/social-science and non-English literature are
+underrepresented, abstracts are often missing, indexing lags by days,
+and quality/retraction status is mostly invisible to APIs. Relevance
+means "title/abstract fits the topic", not "the paper is good" — the
+review inbox exists precisely for that judgment.</p>
+<h2 id="legacy-modules">Legacy modules</h2>
+<p><code>paper_finder.py</code>, <code>paper_sources.py</code>, <code>ai_search.py</code>,
+<code>zotero_client.py</code>, <code>configure.py</code> are the original one-off search CLI
+(Semantic Scholar + arXiv, optional OpenAI embeddings, Zotero export).
+They still work with their <code>requirements.txt</code>; the <code>paperfinder/</code>
+package is the continuous, GitRef-feeding engine and needs none of
+those dependencies.</p>
+<h2 id="development">Development</h2>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">python</span><span style="color: #A6E3A1;"> -m unittest discover tests</span><span style="color: #9399B2;font-style: italic;">   # fixtures live only in tests/</span></span></code></pre>
+<p>Design history: <code>docs/evolution-log.md</code> (three variants, rubric,
+crossover) with full variant documents in <code>docs/variants/</code>.</p>
 </details>
 <p><a rel="external" href="https://github.com/CGutt-hub/paperFinder">View on GitHub →</a></p>
 <hr />
@@ -1188,7 +1282,7 @@ Jobs to Computerisation?</em> Oxford Martin School Working Paper.</li>
         </div>
     </footer>
     
-    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1797707866"></script>
+    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1797708808"></script>
     <script>
         // Mobile navigation (hamburger)
         const navToggle = document.querySelector('.nav-toggle');

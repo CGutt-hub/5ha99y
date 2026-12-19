@@ -43,6 +43,25 @@
 </description>
       </item>
       <item>
+          <title>Project Update: paperFinder</title>
+          <pubDate>Sat, 19 Dec 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://cgutt-hub.github.io/5ha99y/blog/update-paperfinder/</link>
+          <guid>https://cgutt-hub.github.io/5ha99y/blog/update-paperfinder/</guid>
+          <description xml:base="https://cgutt-hub.github.io/5ha99y/blog/update-paperfinder/">&lt;p&gt;Recent activity in &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;paperFinder&quot;&gt;paperFinder&lt;&#x2F;a&gt;:&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;recent-commits&quot;&gt;Recent Commits&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;ed531ff&lt;&#x2F;code&gt; feat: continuous paperFinder engine with GitRef inbox (evolutionary redesign)&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;685134a&lt;&#x2F;code&gt; refactor: update type hints and improve file handling in configuration tool&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;b7407d9&lt;&#x2F;code&gt; feat: add interactive terminal UI for configuration&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;7000d10&lt;&#x2F;code&gt; refactor: move web interface to 5ha99y repo, keep only Python CLI tool&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;f0a65d0&lt;&#x2F;code&gt; refactor: convert settings from modal popup to inline card section&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;This project is actively maintained as part of my commitment to open and transparent science.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;paperFinder&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+</description>
+      </item>
+      <item>
           <title>New Project: distillwire</title>
           <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
           <author>Unknown</author>
