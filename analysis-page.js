@@ -985,20 +985,25 @@ function renderFileItem(file) {
     return `<div class="tree-item" onclick="loadPlotFile('${urlSafe}','${nameSafe}','${folderLabel}')" data-filename="${escapeHtmlText(file.name.toLowerCase())}">📊 ${displayName}${sizeSpan}</div>`;
 }
 
-function renderTreeNode(node) {
+function nodeKindForDepth(depth) {
+    return depth === 0 ? 'study' : depth === 1 ? 'participant' : 'folder';
+}
+
+function renderTreeNode(node, depth = 0) {
     let html = '';
     node.files.forEach(file => { html += renderFileItem(file); });
     Object.keys(node.children).sort().forEach(name => {
         const child = node.children[name];
         const count = countTreeFiles(child);
-        html += `<div class="tree-folder" onclick="toggleFolder(this)" data-expanded="false"><span class="tree-folder-icon">▶</span><span>${name}</span><span style="color:var(--text-muted,#999);font-size:0.85em;margin-left:5px">(${count})</span></div><div class="tree-folder-content" style="display:none;margin-left:10px">`;
-        html += renderTreeNode(child);
-        // Pipeline button at this subfolder level (sibling of participant folders)
+        const kind = nodeKindForDepth(depth);
+        html += `<div class="node"><div class="node-head tree-folder" onclick="toggleFolder(this)" data-expanded="false"><span class="node-toggle">▶</span><span class="node-kind ${kind}">${kind}</span><span class="node-name">${escapeHtmlText(name)}</span><span class="node-count">${count} files</span></div><div class="node-children">`;
+        html += renderTreeNode(child, depth + 1);
         if (child.traceUrl) {
             const urlSafe = child.traceUrl.replace(/'/g, "\\'");
-            html += `<div class="tree-item" onclick="loadPipelineViz('${urlSafe}','${name}')" style="font-style:italic;color:#4fc3f7;font-size:0.82rem;cursor:pointer">📊 Pipeline</div>`;
+            html += `<div class="tree-item pipeline-node" onclick="loadPipelineViz('${urlSafe}','${escapeHtmlText(name)}')">⬢ Pipeline trace</div>`;
+            html += `<div class="tree-item pipeline-node" onclick="openPipelineNav()">⬢ Pipeline outputs</div>`;
         }
-        html += '</div>';
+        html += '</div></div>';
     });
     return html;
 }
@@ -1014,9 +1019,12 @@ function renderFileTree(structure, append = false) {
     const tree = buildFolderTree(folders, structure.traceUrls || {});
     const totalFiles = countTreeFiles(tree);
 
-    let html = `<div class="tree-folder" onclick="toggleFolder(this)" data-expanded="false" data-repo-owner="${repoOwner}" data-repo-name="${repoName}"><span class="tree-folder-icon">▶</span><span>${repoName}</span><span style="color:var(--text-muted,#999);font-size:0.85em;margin-left:5px">(${totalFiles})</span></div><div class="tree-folder-content" style="display:none;margin-left:10px">`;
+    let html = `<div class="node repo-node"><div class="node-head tree-folder" onclick="toggleFolder(this)" data-expanded="false" data-repo-owner="${repoOwner}" data-repo-name="${repoName}"><span class="node-toggle">▶</span><span class="node-kind">repo</span><span class="node-name">${escapeHtmlText(repoName)}</span><span class="node-count">${totalFiles} files</span></div><div class="node-children">`;
     html += renderTreeNode(tree);
-    html += `<div class="tree-item" onclick="showRepoInfo('${repoOwner}','${repoName}')" style="font-style:italic;color:var(--accent-primary,#c9a227);font-size:0.82rem;cursor:pointer">📖 README</div></div>`;
+    if (structure.traceUrl) {
+        html += `<div class="tree-item pipeline-node" onclick="openPipelineNav('${repoName.replace(/'/g, "\\'")}')">⬢ Pipeline outputs</div>`;
+    }
+    html += `<div class="tree-item" onclick="showRepoInfo('${repoOwner}','${repoName}')">📖 README</div></div></div>`;
 
     fileTree.innerHTML = append ? fileTree.innerHTML + html : html;
 
@@ -1028,9 +1036,6 @@ function renderFileTree(structure, append = false) {
     } else {
         window.analysisData = { repos: [structure], allFiles };
     }
-    // Reveal the right sidebar toggle once data is available
-    const tog = document.getElementById('trace-toggle');
-    if (tog) tog.style.display = '';
 }
 
 function loadReposFromData(analysisRepos, emptyState) {
@@ -1063,22 +1068,40 @@ function loadReposFromData(analysisRepos, emptyState) {
     }
 }
 
-// Toggle folder expand/collapse
+// Toggle node expand/collapse in the graph canvas
 function toggleFolder(el) {
     const expanded = el.getAttribute('data-expanded') === 'true';
     el.setAttribute('data-expanded', String(!expanded));
-    const icon = el.querySelector('.tree-folder-icon');
+    const icon = el.querySelector('.node-toggle');
     if (icon) icon.style.transform = expanded ? '' : 'rotate(90deg)';
     const content = el.nextElementSibling;
-    if (content) content.style.display = expanded ? 'none' : 'block';
+    if (content) content.classList.toggle('expanded', !expanded);
+    const node = el.closest('.node');
+    if (node) node.classList.toggle('active', !expanded);
 }
 
-// Filter sidebar file tree by search query
+// Filter graph file nodes by search query; expand ancestors of matches
 function filterFileTree(query) {
     const q = query.toLowerCase().trim();
     document.querySelectorAll('#file-tree .tree-item').forEach(item => {
         const fn = item.getAttribute('data-filename') || '';
-        item.style.display = (!q || fn.includes(q)) ? '' : 'none';
+        const show = !q || fn.includes(q);
+        item.style.display = show ? '' : 'none';
+        if (q && show) {
+            let p = item.parentElement;
+            while (p && p.id !== 'file-tree') {
+                if (p.classList.contains('node-children')) {
+                    p.classList.add('expanded');
+                    const head = p.previousElementSibling;
+                    if (head) {
+                        head.setAttribute('data-expanded', 'true');
+                        const icon = head.querySelector('.node-toggle');
+                        if (icon) icon.style.transform = 'rotate(90deg)';
+                    }
+                }
+                p = p.parentElement;
+            }
+        }
     });
 }
 
@@ -1127,6 +1150,7 @@ async function loadPlotFile(url, displayName, folderLabel) {
             <span class="plot-download-label">Download:</span>
             <button class="export-btn" onclick="window._directDownload('${url}','${displayName}')">⤓ Parquet</button>
             <button class="export-btn csv" onclick="exportPlotAsCSV('${url}','${displayName}')">⤓ CSV</button>
+            <button class="export-btn" onclick="exportPlotAsJSON('${url}','${displayName}')">⤓ JSON</button>
             <button class="export-btn png" onclick="exportPlotAsPNG('${cid}','${displayName}')">⤓ PNG</button>
             <button class="export-btn pdf" onclick="exportPlotAsPDF('${cid}','${displayName}')">⤓ PDF</button>
         </div>
@@ -1169,6 +1193,7 @@ async function loadLogFile(url, displayName, folderLabel) {
             <span class="plot-download-label">Download:</span>
             <button class="export-btn" onclick="window._directDownload('${url}','${displayName}')">⤓ Parquet</button>
             <button class="export-btn csv" onclick="exportPlotAsCSV('${url}','${displayName}')">⤓ CSV</button>
+            <button class="export-btn" onclick="exportPlotAsJSON('${url}','${displayName}')">⤓ JSON</button>
             <button class="export-btn png" onclick="exportPlotAsPNG('${cid}','${displayName}')">⤓ PNG</button>
             <button class="export-btn pdf" onclick="exportPlotAsPDF('${cid}','${displayName}')">⤓ PDF</button>
         </div>
@@ -1259,9 +1284,8 @@ function parseTraceFile(text) {
     return Array.from(seen.entries()).map(([name, s]) => ({ name, ...s }));
 }
 
-// toggleTraceSidebar is defined in analysis.html (needs resizeAnalysisLayout in same scope)
 
-// ─── Right Sidebar: 3-level Pipeline Navigator ────────────────────────────
+// ─── Pipeline Navigator (HUD panel): 3 levels ─────────────────────────────
 // Level 0: Repo list   →   Level 1: Pipeline steps   →   Level 2: File list
 
 const _nav = { stack: [], traceCache: {} };
@@ -1269,7 +1293,9 @@ const _nav = { stack: [], traceCache: {} };
 // Entry point: open sidebar at repos level (or jump to steps for a specific repo)
 function openPipelineNav(repoName) {
     _nav.stack = repoName ? [{ view: 'steps', repo: repoName }] : [];
-    toggleTraceSidebar(true);
+    const emptyState = document.getElementById('empty-state');
+    if (emptyState) emptyState.style.display = 'none';
+    scrollPlotIntoViewMobile();
     _renderNav();
 }
 
@@ -1279,7 +1305,7 @@ function _navBack() {
 }
 
 async function _renderNav() {
-    const content = document.getElementById('trace-content');
+    const content = document.getElementById('plot-displays');
     if (!content) return;
     const state = _nav.stack.length ? _nav.stack[_nav.stack.length - 1] : { view: 'repos' };
     const hasBack = _nav.stack.length > 0;
@@ -1433,7 +1459,7 @@ function _renderFilesView(content, repoName, stepName, backBtn) {
             const isLog = /\.log\.parquet$/i.test(f.name) || isTableFile(f.name);
             const icon = isLog ? '📋' : '📊';
             const sizeKB = (f.size / 1024).toFixed(1);
-            return `<div onclick="${isLog ? `loadLogFile` : `loadPlotFile`}('${urlSafe}','${nameSafe}','${part}');toggleTraceSidebar(false)" style="
+            return `<div onclick="${isLog ? `loadLogFile` : `loadPlotFile`}('${urlSafe}','${nameSafe}','${part}')" style="
                 padding:5px 8px;cursor:pointer;border-radius:4px;
                 font-size:0.75rem;font-family:var(--font-mono);color:${st.textSec};
                 transition:background 0.15s;word-break:break-all;"
@@ -1560,8 +1586,8 @@ async function loadPipelineViz(traceUrl, repoName) {
 // Highlight the pipeline step that produced the currently loaded file (called from loadPlotFile/loadLogFile)
 function highlightPipelineStep(filename) {
     const guess = guessStepFromFilename(filename);
-    if (!guess || !document.getElementById('trace-sidebar')?.classList.contains('open')) return;
-    document.querySelectorAll('#trace-content div[title]').forEach(el => {
+    if (!guess) return;
+    document.querySelectorAll('#plot-displays div[title]').forEach(el => {
         const title = el.getAttribute('title') || '';
         const isMatch = title.includes('task') && el.textContent.includes(guess.split('_')[0]);
         el.style.borderColor = isMatch ? '#c9a227' : '';
@@ -1614,3 +1640,15 @@ window._directDownload = function(url, filename) {
     a.click();
     document.body.removeChild(a);
 };
+
+// Export plot data as JSON (rows from the parquet file)
+async function exportPlotAsJSON(url, displayName) {
+    try {
+        const { rows } = await fetchParquetData(url);
+        const safe = rows.map(r => Object.fromEntries(Object.entries(r).map(([k, v]) =>
+            [k, typeof v === 'bigint' ? Number(v) : v])));
+        downloadJSON(safe, displayName.replace(/\.parquet$/i, '') + '.json');
+    } catch (err) {
+        alert('JSON export failed: ' + err.message);
+    }
+}

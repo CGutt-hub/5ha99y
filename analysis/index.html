@@ -16,7 +16,7 @@
     <meta name="twitter:title" content="Çağatay Özcan Jagiello Gutt">
     <meta name="twitter:description" content="Cognitive Science Student (M.Sc.) &amp; Molecular Biologist (B.Sc.) | Artificial Consciousness, BCI &amp; HMI Research | Physiological Computing &amp; AI">
     <link rel="icon" type="image/svg+xml" href="https://cgutt-hub.github.io/5ha99y/favicon.svg">
-    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1797653327">
+    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1797653620">
     <script>
         // Apply saved/system theme before first paint (no flash, no wrong size shift)
         (function() {
@@ -86,634 +86,127 @@
     <main>
         
 <style>
-/* Analysis Toolbox-inspired layout adapted for in-page use */
-/* Analysis page: strip main padding/centering, keep footer visible */
-main {
-    padding: 0 !important;
-    max-width: none !important;
-    margin: 0 !important;
-    width: 100% !important;
-}
-
-.analysis-layout {
-    display: flex;
-    flex-direction: column;
-    background: var(--bg-primary);
-}
-
-/* Spinner animation for loading parquet files */
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
-}
-
-.analysis-top-bar {
-    background: var(--bg-secondary);
-    border-bottom: 1px solid var(--border-primary);
-    padding: 2rem;
-}
-
-.analysis-top-bar h1 {
-    font-size: 1.75rem;
-    font-weight: 600;
-    color: var(--text-primary);
-    margin: 0 0 0.5rem 0;
-    letter-spacing: -0.02em;
-}
-
-.analysis-top-bar .subtitle {
-    font-size: 0.95rem;
-    color: var(--text-secondary);
-    font-weight: 400;
-    margin: 0;
-}
-
-.analysis-body {
-    display: flex;
-    /* height set by JS to viewport minus header */
-    overflow: hidden;
-    position: relative;
-}
-
-/* Right sidebar for pipeline trace */
-.trace-sidebar {
-    width: 0;
-    min-width: 0;
-    background: var(--bg-secondary);
-    border-left: 1px solid var(--border-primary);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    transition: width 0.25s ease;
-    flex-shrink: 0;
-}
-.trace-sidebar.open {
-    width: 340px;
-    min-width: 340px;
-    overflow-y: auto;
-}
-.trace-toggle {
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 10;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-primary);
-    border-right: none;
-    border-radius: 6px 0 0 6px;
-    padding: 10px 5px;
-    cursor: pointer;
-    color: #4fc3f7;
-    font-size: 0.75rem;
-    writing-mode: vertical-rl;
-    letter-spacing: 0.05em;
-    transition: background 0.2s, right 0.25s ease;
-    user-select: none;
-}
-.trace-toggle:hover { background: var(--bg-tertiary); }
-.trace-toggle.open { right: 340px; }
-.trace-inner {
-    padding: 1rem;
-    min-width: 310px;
-}
-
-.analysis-sidebar {
-    width: 300px;
-    min-width: 300px;
-    background: var(--bg-secondary);
-    border-right: 1px solid var(--border-primary);
-    display: flex;
-    flex-direction: column;
-    overflow-y: auto;
-    overflow-x: hidden;
-    transition: width 0.25s ease, min-width 0.25s ease;
-    flex-shrink: 0;
-}
-.analysis-sidebar.collapsed {
-    width: 0;
-    min-width: 0;
-    overflow: hidden;
-    border-right: none;
-}
-/* Left sidebar toggle tab — sits on the right edge of the sidebar */
-.explorer-toggle {
-    position: absolute;
-    left: 300px;
-    top: 50%;
-    transform: translateY(-50%);
-    z-index: 10;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-primary);
-    border-left: none;
-    border-radius: 0 6px 6px 0;
-    padding: 10px 5px;
-    cursor: pointer;
-    color: var(--accent-primary, #c9a227);
-    font-size: 0.75rem;
-    writing-mode: vertical-rl;
-    letter-spacing: 0.05em;
-    transition: background 0.2s, left 0.25s ease;
-    user-select: none;
-}
-.explorer-toggle:hover { background: var(--bg-tertiary); }
-.explorer-toggle.collapsed { left: 0; }
-
-.search-container {
-    padding: 20px;
-    border-bottom: 1px solid var(--border-primary);
-    flex-shrink: 0;
-}
-
-.search-box {
-    width: 100%;
-    padding: 10px 14px;
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-primary);
-    border-radius: 6px;
-    color: var(--text-primary);
-    font-family: var(--font-mono);
-    font-size: 0.9rem;
-}
-
-.search-box:focus {
-    outline: none;
-    border-color: var(--accent-primary);
-    box-shadow: 0 0 0 3px var(--accent-subtle);
-}
-
-.file-explorer {
-    flex: 1;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding: 15px 20px;
-}
-
-.explorer-header {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--text-secondary);
-    margin-bottom: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-}
-
-.repo-section {
-    margin-bottom: 18px;
-}
-
-.repo-name {
-    font-weight: 700;
-    color: var(--accent-primary);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
-    border-radius: 6px;
-    transition: all 0.2s;
-    font-size: 0.95rem;
-}
-
-.repo-name:hover {
-    background: var(--bg-tertiary);
-    color: var(--accent-hover);
-}
-
-.repo-toggle {
-    font-size: 0.75rem;
-    display: inline-block;
-    width: 14px;
-    transition: transform 0.2s;
-    color: var(--text-secondary);
-}
-
-.repo-toggle.expanded {
-    transform: rotate(90deg);
-}
-
-.file-list {
-    margin-left: 26px;
-    margin-top: 6px;
-    display: none;
-}
-
-.file-list.expanded {
-    display: block;
-}
-
-.file-item {
-    padding: 8px 12px;
-    margin: 3px 0;
-    cursor: pointer;
-    border-radius: 5px;
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    transition: all 0.15s;
-    font-family: var(--font-mono);
-}
-
-.file-item:hover {
-    background: var(--bg-tertiary);
-    color: var(--text-primary);
-}
-
-.file-item.active {
-    background: var(--accent-primary);
-    color: white;
-    font-weight: 600;
-}
-
-.file-item.active .sidebar-download-btn {
-    background: white;
-    border-color: white;
-    opacity: 1;
-}
-
-.file-item.hidden-by-search {
-    display: none;
-}
-
-.sidebar-download-btn {
-    display: none;
-    transition: opacity 0.2s, transform 0.1s;
-}
-
-.file-item.active .sidebar-download-btn {
-    display: inline-block;
-}
-
-.sidebar-download-btn:hover {
-    opacity: 1 !important;
-    transform: scale(1.1);
-}
-
-.sidebar-download-btn:active {
-    transform: scale(0.95);
-}
-
-/* EmotiView-style tree structure */
-.tree-folder {
-    padding: 6px 10px;
-    cursor: pointer;
-    user-select: none;
-    color: var(--text-secondary);
-    font-weight: 600;
-    font-size: 0.9rem;
-    border-radius: 4px;
-    margin: 2px 0;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    transition: background 0.15s, color 0.15s;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-    min-width: 0;
-}
-
-.tree-folder:hover {
-    background: var(--bg-tertiary);
-    color: var(--text-primary);
-}
-
-.tree-folder-icon {
-    display: inline-block;
-    width: 14px;
-    font-size: 10px;
-    transition: transform 0.2s;
-}
-
-.tree-folder-content {
-    display: none;
-}
-
-.tree-folder-content.expanded {
-    display: block;
-}
-
-.tree-item {
-    padding: 6px 12px;
-    cursor: pointer;
-    user-select: none;
-    color: var(--text-secondary);
-    border-radius: 4px;
-    margin: 1px 0;
-    font-size: 0.85rem;
-    transition: background 0.15s, color 0.15s;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
-}
-
-.tree-item:hover {
-    background: var(--bg-tertiary);
-    color: var(--text-primary);
-}
-
-.tree-item.active {
-    background: var(--accent-primary);
-    color: white;
-    font-weight: 600;
-}
-
-.analysis-main {
-    flex: 1;
-    padding: 2rem 3rem 2rem 2.5rem;
-    background: var(--bg-primary);
-    overflow-y: auto;
-    min-width: 0;
-    box-sizing: border-box;
-    border-left: 3px solid var(--border-primary);
-}
-
-#plot-displays {}
-
-#empty-state {}
-
-.empty-state {
-    text-align: center;
-    padding: 6rem 2rem;
-    color: var(--text-secondary);
-}
-
-.empty-state h2 {
-    color: var(--text-primary);
-    margin-bottom: 1rem;
-    font-size: 1.5rem;
-    font-weight: 600;
-}
-
-.empty-state p {
-    font-size: 1rem;
-    line-height: 1.6;
-}
-
-.plot-display {
-    display: none;
-}
-
-.plot-display.active {
-    display: block;
-    animation: fadeIn 0.3s ease-in;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.plot-header {
-    margin-bottom: 30px;
-    padding-bottom: 20px;
-    border-bottom: 2px solid var(--border-primary);
-}
-
-.plot-header h2 {
-    color: var(--text-primary);
-    margin-bottom: 15px;
-    font-size: 1.75rem;
-}
-
-.plot-meta {
-    color: var(--text-secondary);
-    font-size: 0.95rem;
-    line-height: 1.8;
-}
-
-.plot-meta a {
-    color: var(--accent-primary);
-    text-decoration: none;
-    font-weight: 600;
-}
-
-.plot-meta a:hover {
-    text-decoration: underline;
-}
-
-.plot-container {
-    width: 100%;
-    /* height set dynamically by JS after render */
-    background: var(--bg-secondary);
-    border-radius: 8px;
-    border: 1px solid var(--border-primary);
-    padding: 15px;
-    overflow: hidden;  /* Plotly owns pan/zoom/scroll */
-    box-sizing: border-box;
-}
-
-.download-btn {
-    display: inline-block;
-    padding: 10px 18px;
-    margin-left: 15px;
-    background: var(--accent-primary);
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    font-weight: 700;
-    cursor: pointer;
-    text-decoration: none;
-    transition: all 0.2s;
-}
-
-.download-btn:hover {
-    background: var(--accent-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-
-.plot-download-bar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin: 10px 0 18px 0;
-    flex-wrap: wrap;
-}
-
-.plot-download-bar .download-btn {
-    margin-left: 0;
-    padding: 6px 14px;
-    font-size: 0.8rem;
-}
-
-.plot-download-label {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    margin-right: 4px;
-}
-
-.download-all-section {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-primary);
-    border-radius: 8px;
-    padding: 25px;
-    margin-bottom: 35px;
-    display: none;
-}
-
-/* Export buttons (EmotiView-style) */
-.export-bar {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 14px;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-.export-btn {
-    padding: 5px 14px;
-    border: 1px solid var(--border-primary);
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 11px;
-    font-weight: 600;
-    font-family: var(--font-mono);
-    background: var(--bg-secondary);
-    color: var(--text-secondary);
-    transition: all 0.2s;
-}
-
-/* Parquet */
-.export-btn:hover {
-    border-color: var(--accent-primary);
-    color: var(--accent-primary);
-}
-
-/* CSV */
-.export-btn.csv:hover {
-    border-color: #4fc3f7;
-    color: #4fc3f7;
-}
-
-/* PNG */
-.export-btn.png:hover {
-    border-color: #2ecc71;
-    color: #2ecc71;
-}
-
-/* PDF */
-.export-btn.pdf:hover {
-    border-color: #9b59b6;
-    color: #9b59b6;
-}
-
-.download-all-section.visible {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px;
-}
-
-.download-all-btn {
-    padding: 14px 28px;
-    background: var(--accent-primary);
-    color: white;
-    border: none;
-    border-radius: 6px;
-    font-family: var(--font-mono);
-    font-size: 0.95rem;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.2s;
-}
-
-.download-all-btn:hover {
-    background: var(--accent-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-}
-
-@media (max-width: 968px) {
-    .analysis-sidebar {
-        width: 280px;
-        min-width: 280px;
-    }
-    .explorer-toggle { left: 280px; }
-    
-    .analysis-main {
-        padding: 25px;
-    }
-}
-
+/* Open Data — ATBX Studio visual language: dark dotted canvas (#0f0f0f),
+   node cards (#161616) with gold glow (#ddb52f/#c9a227), HUD panels. */
+main { padding: 0 !important; max-width: none !important; margin: 0 !important; width: 100% !important; }
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes edgePulse { 0% { background-position: 0 0; } 100% { background-position: 0 24px; } }
+
+.analysis-layout { display: flex; flex-direction: column; background: #0f0f0f; color: #e8e8e8; overflow-x: clip; }
+.analysis-top-bar { background: #121212; border-bottom: 1px solid #2b2b2b; padding: 1.4rem 2rem 1rem; }
+.analysis-top-bar h1 { font-size: 1.6rem; font-weight: 600; color: #f2f2f2; margin: 0 0 .35rem; letter-spacing: -.02em; }
+.analysis-top-bar .subtitle { font-size: .92rem; color: #b8b8b8; margin: 0; font-family: var(--font-mono, monospace); }
+
+/* Studio workspace: node-graph canvas + plot HUD */
+.analysis-body { display: grid; grid-template-columns: minmax(340px, 46%) 1fr; overflow: hidden; }
+.studio-canvas {
+    background-color: #0f0f0f;
+    background-image: radial-gradient(circle, #2b2b2b 1px, transparent 1px);
+    background-size: 22px 22px;
+    border-right: 1px solid #2b2b2b;
+    display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+}
+.studio-toolbar { padding: 14px 16px 10px; display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+.studio-toolbar .hud-label { font-family: var(--font-mono, monospace); font-size: .68rem; letter-spacing: .14em;
+    text-transform: uppercase; color: #ddb52f; white-space: nowrap; }
+.search-box { flex: 1; min-width: 0; padding: 8px 12px; background: #0e0e0e; border: 1px solid #2b2b2b;
+    border-radius: 4px; color: #e8e8e8; font-family: var(--font-mono, monospace); font-size: .85rem; }
+.search-box:focus { outline: none; border-color: #c9a227; box-shadow: 0 0 0 3px rgba(201,162,39,.18); }
+.file-explorer { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 6px 16px 20px; }
+
+/* Nodes */
+.node { position: relative; background: #161616; border: 1px solid #2b2b2b; border-radius: 6px;
+    margin: 8px 0 8px 18px; transition: border-color .18s, box-shadow .18s; }
+.node::before { content: ""; position: absolute; left: -19px; top: 50%; width: 18px; height: 2px;
+    background: linear-gradient(90deg, rgba(201,162,39,0), rgba(221,181,47,.75)); }
+.node::after { content: ""; position: absolute; left: -7px; top: 50%; transform: translateY(-50%);
+    width: 7px; height: 7px; border-radius: 50%; background: #fff3bf;
+    box-shadow: 0 0 8px 2px rgba(221,181,47,.65); }
+.node:hover, .node.active { border-color: #c9a227; box-shadow: 0 0 14px rgba(221,181,47,.22); }
+.node-head { display: flex; align-items: center; gap: 8px; padding: 9px 12px; cursor: pointer;
+    user-select: none; font-family: var(--font-mono, monospace); min-width: 0; }
+.node-kind { font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; color: #0f0f0f;
+    background: #ddb52f; border-radius: 3px; padding: 2px 5px; flex-shrink: 0; font-weight: 700; }
+.node-kind.study { background: #e5be38; } .node-kind.participant { background: #f0be59; }
+.node-kind.folder { background: #8a7a3a; color: #fff3bf; }
+.node-name { color: #ffdf6b; font-size: .88rem; font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.node-count { color: #999; font-size: .72rem; margin-left: auto; flex-shrink: 0; }
+.node-toggle { color: #ddb52f; font-size: .7rem; transition: transform .2s; flex-shrink: 0; }
+.node-children { display: none; padding: 2px 10px 10px 6px; border-top: 1px dashed #2b2b2b; }
+.node-children.expanded { display: block; animation: fadeIn .2s ease; }
+.repo-node { margin-left: 2px; } .repo-node::before, .repo-node::after { display: none; }
+
+/* File nodes */
+.tree-item { position: relative; padding: 7px 10px; margin: 6px 0 6px 18px; cursor: pointer;
+    background: #121212; border: 1px solid #262626; border-radius: 6px; font-size: .8rem;
+    color: #dcdcdc; font-family: var(--font-mono, monospace); overflow-wrap: anywhere;
+    transition: border-color .15s, box-shadow .15s, color .15s; }
+.tree-item::before { content: ""; position: absolute; left: -19px; top: 50%; width: 18px; height: 2px;
+    background: linear-gradient(90deg, rgba(201,162,39,0), rgba(221,181,47,.55)); }
+.tree-item::after { content: ""; position: absolute; left: -6px; top: 50%; transform: translateY(-50%);
+    width: 6px; height: 6px; border-radius: 50%; background: #c9a227; }
+.tree-item:hover { border-color: #c9a227; color: #fff3bf; box-shadow: 0 0 10px rgba(221,181,47,.18); }
+.tree-item.active { border-color: #ddb52f; color: #ffdf6b; background: #282414;
+    box-shadow: 0 0 16px rgba(221,181,47,.35); }
+.tree-item.pipeline-node { color: #ffdf6b; border-style: dashed; }
+.tree-item.hidden-by-search { display: none; }
+
+/* Plot HUD */
+.analysis-main { padding: 1.2rem 1.4rem 1.6rem; background: #121212; overflow-y: auto; min-width: 0; box-sizing: border-box; }
+.hud-panel { background: #161616; border: 1px solid #2b2b2b; border-radius: 6px; padding: 14px; }
+.hud-panel .hud-label { font-family: var(--font-mono, monospace); font-size: .68rem; letter-spacing: .14em;
+    text-transform: uppercase; color: #ddb52f; display: block; margin-bottom: 10px; }
+.empty-state { text-align: center; padding: 4rem 1.5rem; color: #b8b8b8; }
+.empty-state h2 { color: #f2f2f2; margin-bottom: .8rem; font-size: 1.35rem; }
+.plot-header { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #2b2b2b; }
+.plot-header h2 { color: #f2f2f2; margin-bottom: 10px; font-size: 1.5rem; overflow-wrap: anywhere; }
+.plot-meta { color: #b8b8b8; font-size: .92rem; line-height: 1.7; }
+.plot-meta a { color: #ddb52f; text-decoration: none; font-weight: 600; }
+.plot-container { width: 100%; background: #0e0e0e; border-radius: 6px; border: 1px solid #2b2b2b;
+    padding: 12px; overflow: hidden; box-sizing: border-box; }
+.export-bar { display: flex; gap: 8px; margin-bottom: 12px; align-items: center; flex-wrap: wrap; }
+.plot-download-label { font-size: .82rem; color: #b8b8b8; font-family: var(--font-mono, monospace); }
+.export-btn { padding: 5px 14px; border: 1px solid #3a3216; border-radius: 4px; cursor: pointer;
+    font-size: 11px; font-weight: 600; font-family: var(--font-mono, monospace);
+    background: #1d1d1d; color: #ddb52f; transition: all .18s; }
+.export-btn:hover { background: #282414; border-color: #c9a227; }
+.download-all-section { display: none; }
+
+/* Pipeline steps inside HUD */
+.step-node { display: flex; align-items: center; gap: 8px; padding: 8px 12px; margin: 6px 0 6px 18px;
+    position: relative; background: #121212; border: 1px solid #2b2b2b; border-radius: 6px;
+    font-family: var(--font-mono, monospace); font-size: .8rem; color: #dcdcdc; overflow-wrap: anywhere; }
+.step-node::before { content: ""; position: absolute; left: -19px; top: 50%; width: 18px; height: 2px;
+    background: linear-gradient(90deg, rgba(201,162,39,0), rgba(221,181,47,.7)); }
+.step-node.clickable { cursor: pointer; } .step-node.clickable:hover { border-color: #c9a227; color: #fff3bf; }
+
+@media (max-width: 968px) { .analysis-body { grid-template-columns: minmax(300px, 44%) 1fr; } }
 @media (max-width: 768px) {
-    .analysis-body {
-        flex-direction: column;
-        height: auto !important;
-        overflow: visible;
-    }
-    .analysis-top-bar { padding: 1.25rem 1rem; }
-    .analysis-sidebar {
-        width: 100%;
-        min-width: 0;
-        max-height: 350px;
-        border-right: none;
-        border-bottom: 1px solid var(--border-primary);
-        position: relative;
-        height: auto;
-    }
-    
-    .analysis-main {
-        padding: 20px;
-    }
-    
-    .download-all-section.visible {
-        flex-direction: column;
-        text-align: center;
-    }
-    
-    .plot-container {
-        min-height: 300px;
-        height: 60vh !important;
-    }
-    .trace-sidebar.open { width: min(340px, 92vw); min-width: 0; }
-    .trace-toggle.open { right: min(340px, 92vw); }
-    .explorer-toggle { left: auto !important; right: 0; border-radius: 6px 0 0 6px; }
+    .analysis-body { grid-template-columns: 1fr; height: auto !important; overflow: visible; }
+    .analysis-top-bar { padding: 1.1rem 1rem .8rem; }
+    .studio-canvas { border-right: none; border-bottom: 1px solid #2b2b2b; max-height: 52vh; }
     .analysis-main { padding: 1rem; }
-    .analysis-layout { overflow-x: clip; }
-    .analysis-body { overflow-x: clip; }
-    .trace-toggle, .explorer-toggle {
-        z-index: 20;
-        max-width: 2rem;
-        box-sizing: border-box;
-        text-align: center;
-    }
-    .trace-toggle { right: 0; }
-    .analysis-sidebar.collapsed { display: none; }
-    .empty-state { padding: 2.5rem 1rem; }
-    .analysis-sidebar { max-height: 40vh; }
+    .plot-container { min-height: 300px; height: 60vh !important; }
+    .empty-state { padding: 2.2rem 1rem; }
 }
 
-/* Rendered markdown styling for README display */
-.rendered-markdown h1 { font-size: 1.25rem; margin: 24px 0 12px 0; color: var(--text-primary); }
-.rendered-markdown h2 { font-size: 1.1rem; margin: 20px 0 10px 0; color: var(--text-primary); }
-.rendered-markdown h3 { font-size: 1rem; margin: 16px 0 8px 0; color: var(--text-primary); }
-.rendered-markdown h4 { font-size: 0.95rem; margin: 14px 0 6px 0; color: var(--text-primary); }
-.rendered-markdown p { margin: 0.6em 0; }
-.rendered-markdown a { color: var(--accent-primary); }
-.rendered-markdown code {
-    background: var(--bg-tertiary, #1c1c1c); padding: 2px 6px; border-radius: 3px; font-size: 0.85rem;
-}
-.rendered-markdown pre {
-    background: var(--bg-tertiary, #1c1c1c); padding: 12px 16px; border-radius: 6px;
-    overflow-x: auto; font-size: 0.82rem; line-height: 1.5; margin: 12px 0;
-}
+/* Rendered markdown (README in HUD) */
+.rendered-markdown h1 { font-size: 1.25rem; margin: 24px 0 12px; color: #f2f2f2; }
+.rendered-markdown h2 { font-size: 1.1rem; margin: 20px 0 10px; color: #f2f2f2; }
+.rendered-markdown h3 { font-size: 1rem; margin: 16px 0 8px; color: #f2f2f2; }
+.rendered-markdown p { margin: .6em 0; } .rendered-markdown a { color: #ddb52f; }
+.rendered-markdown code { background: #0e0e0e; padding: 2px 6px; border-radius: 3px; font-size: .85rem; }
+.rendered-markdown pre { background: #0a0a0a; padding: 12px 16px; border-radius: 6px; overflow-x: auto; font-size: .82rem; line-height: 1.5; margin: 12px 0; }
 .rendered-markdown pre code { background: none; padding: 0; }
 .rendered-markdown ul, .rendered-markdown ol { padding-left: 24px; margin: 8px 0; }
 .rendered-markdown li { margin: 4px 0; }
-.rendered-markdown table {
-    border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.85rem;
-}
-.rendered-markdown th, .rendered-markdown td {
-    border: 1px solid var(--border-primary, #2a2a2a); padding: 6px 10px; text-align: left;
-}
-.rendered-markdown th { background: var(--bg-tertiary, #1c1c1c); font-weight: 600; }
-.rendered-markdown blockquote {
-    border-left: 3px solid var(--accent-primary, #c9a227); margin: 12px 0; padding: 4px 16px;
-    color: var(--text-secondary);
-}
+.rendered-markdown table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: .85rem; }
+.rendered-markdown th, .rendered-markdown td { border: 1px solid #2b2b2b; padding: 6px 10px; text-align: left; }
+.rendered-markdown th { background: #1d1d1d; font-weight: 600; }
+.rendered-markdown blockquote { border-left: 3px solid #c9a227; margin: 12px 0; padding: 4px 16px; color: #b8b8b8; }
 .rendered-markdown img { max-width: 100%; border-radius: 6px; }
-.rendered-markdown hr { border: none; border-top: 1px solid var(--border-primary, #2a2a2a); margin: 16px 0; }
+.rendered-markdown hr { border: none; border-top: 1px solid #2b2b2b; margin: 16px 0; }
 </style>
 
 <div class="analysis-layout">
@@ -721,41 +214,34 @@ main {
         <h1>Open Data</h1>
         <p class="subtitle">Real-time visualization of research data from scientific repositories</p>
     </div>
-    
+
     <div class="analysis-body">
-        <div id="explorer-toggle" class="explorer-toggle" onclick="toggleExplorerSidebar()" title="Toggle file explorer">📁 Files</div>
-        <aside id="analysis-sidebar" class="analysis-sidebar">
-            <div class="search-container">
+        <section class="studio-canvas" aria-label="Pipeline graph">
+            <div class="studio-toolbar">
+                <span class="hud-label">Pipeline</span>
                 <input type="text" id="search-box" class="search-box" placeholder="🔍 Search files...">
             </div>
-            <div class="file-explorer">
-                <div id="file-tree"></div>
-            </div>
-        </aside>
-
-        <section class="analysis-main">
-            <div id="empty-state" class="empty-state">
-                <h2>Select a plot from the sidebar</h2>
-                <p>Click on any analysis file to view its interactive visualization.</p>
-            </div>
-            
-            <div id="download-all-section" class="download-all-section"></div>
-            
-            <div id="plot-displays"></div>
+            <div class="file-explorer"><div id="file-tree"></div></div>
         </section>
 
-        <!-- Right sidebar: pipeline trace (toggle hidden until a trace is available) -->
-        <div id="trace-toggle" class="trace-toggle" onclick="openPipelineNav()" title="Browse pipeline outputs" style="display:none">🔗 Outputs</div>
-        <aside id="trace-sidebar" class="trace-sidebar">
-            <div class="trace-inner" id="trace-content"></div>
-        </aside>
+        <section class="analysis-main">
+            <div class="hud-panel">
+                <span class="hud-label">Plot</span>
+                <div id="empty-state" class="empty-state">
+                    <h2>Select a node from the graph</h2>
+                    <p>Expand a repository node and click any output file to view its interactive visualization here.</p>
+                </div>
+                <div id="download-all-section" class="download-all-section"></div>
+                <div id="plot-displays"></div>
+            </div>
+        </section>
     </div>
 </div>
 
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js" charset="utf-8"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-<script src="https://cgutt-hub.github.io/5ha99y/analysis-page.js?v=1797653327"></script>
+<script src="https://cgutt-hub.github.io/5ha99y/analysis-page.js?v=1797653620"></script>
 <script>
 // Configure marked: open links in new tab
 const renderer = new marked.Renderer();
@@ -845,32 +331,7 @@ function resizeAnalysisLayout() {
     });
 }
 
-// Toggle the left file explorer sidebar
-function toggleExplorerSidebar() {
-    const sidebar = document.getElementById('analysis-sidebar');
-    const toggle  = document.getElementById('explorer-toggle');
-    if (!sidebar) return;
-    const collapsed = sidebar.classList.toggle('collapsed');
-    if (toggle) {
-        toggle.classList.toggle('collapsed', collapsed);
-        // Position comes from CSS only (.explorer-toggle / .collapsed /
-        // mobile right:0). An inline left here would override the mobile
-        // right:0 rule and leave the tab offset after a toggle cycle.
-        toggle.style.left = '';
-    }
-    resizeAnalysisLayout();
-}
 
-// Toggle the right trace sidebar (also called from JS)
-function toggleTraceSidebar(forceOpen) {
-    const sidebar = document.getElementById('trace-sidebar');
-    const toggle  = document.getElementById('trace-toggle');
-    if (!sidebar) return;
-    const open = forceOpen !== undefined ? forceOpen : !sidebar.classList.contains('open');
-    sidebar.classList.toggle('open', open);
-    if (toggle) toggle.classList.toggle('open', open);
-    resizeAnalysisLayout();
-}
 
 resizeAnalysisLayout();
 window.addEventListener('resize', resizeAnalysisLayout);
@@ -902,7 +363,7 @@ window.addEventListener('load', resizeAnalysisLayout);
         </div>
     </footer>
     
-    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1797653327"></script>
+    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1797653620"></script>
     <script>
         // Mobile navigation (hamburger)
         const navToggle = document.querySelector('.nav-toggle');
