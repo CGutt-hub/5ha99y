@@ -16,7 +16,7 @@
     <meta name="twitter:title" content="{% block tw_title %}{{ config.title }}{% endblock tw_title %}">
     <meta name="twitter:description" content="{% block tw_description %}{{ config.description }}{% endblock tw_description %}">
     <link rel="icon" type="image/svg+xml" href="{{ get_url(path='favicon.svg') }}">
-    <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
+    <link rel="stylesheet" href="{{ get_url(path='style.css') }}?v={{ now() | date(format='%s') }}">
     <script>
         // Apply saved/system theme before first paint (no flash, no wrong size shift)
         (function() {
@@ -35,7 +35,7 @@
     <header>
         <div class="header-content">
             <div class="header-left">
-                <h1><a href="{{ get_url(path='/') }}">Çağatay Özcan Jagiello Gutt</a></h1>
+                <h1><a href="{{ get_url(path='/') }}"><span class="name-full">Çağatay Özcan Jagiello Gutt</span><span class="name-short">Çağatay Gutt</span></a></h1>
                 <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">☰</button>
                 <nav id="main-nav">
                     {% set current_lang = lang | default(value='en') %}
