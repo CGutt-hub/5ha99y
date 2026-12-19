@@ -9,6 +9,7 @@ import json
 import os
 import re
 import requests
+import sys
 from datetime import datetime
 from pathlib import Path
 from typing import TypedDict, Any, cast
@@ -57,6 +58,7 @@ class GitHubRepo(TypedDict):
     updated: str
     created_at: str
     pushed_at: str
+    default_branch: str
     commits_url: str
 
 
@@ -64,6 +66,7 @@ class OrcidWork(TypedDict):
     title: str
     year: str | None
     type: str | None
+    url: str
 
 
 class RepoTrackingInfo(TypedDict):
@@ -87,10 +90,34 @@ def slugify(text: str) -> str:
     return text.strip('-')
 
 
-def sanitize_markdown(text: str) -> str:
-    """Fix empty links like [text]() that cause Zola 'missing URL' errors."""
+def sanitize_markdown(text: str, repo_name: str = "", branch: str = "main") -> str:
+    """Fix empty links and rewrite repo-relative links/images.
+
+    READMEs are embedded on the projects page, so relative targets like
+    ``LICENSE`` or ``docs/plot.png`` would resolve under /projects/ and
+    404. Point files at GitHub blob view and images at raw content.
+    """
     text = re.sub(r'\[!\[([^\]]*)\]\(([^)]+)\)\]\(\s*\)', r'![\1](\2)', text)
     text = re.sub(r'\[([^\]]*)\]\(\s*\)', r'\1', text)
+    if not repo_name:
+        return text
+    blob = f"https://github.com/{GITHUB_USERNAME}/{repo_name}/blob/{branch}/"
+    raw = f"https://raw.githubusercontent.com/{GITHUB_USERNAME}/{repo_name}/{branch}/"
+
+    def _abs(target: str, base: str) -> str:
+        target = target.strip()
+        if re.match(r'^(https?://|mailto:|#|data:)', target):
+            return target
+        return base + target.lstrip('./').lstrip('/')
+
+    text = re.sub(r'(!\[[^\]]*\]\()([^)\s]+)(\))',
+                  lambda m: m.group(1) + _abs(m.group(2), raw) + m.group(3), text)
+    text = re.sub(r'(?<!!)(\[[^\]]*\]\()([^)\s]+)(\))',
+                  lambda m: m.group(1) + _abs(m.group(2), blob) + m.group(3), text)
+    text = re.sub(r'(<img[^>]+src=")([^"]+)(")',
+                  lambda m: m.group(1) + _abs(m.group(2), raw) + m.group(3), text)
+    text = re.sub(r'(<a[^>]+href=")([^"]+)(")',
+                  lambda m: m.group(1) + _abs(m.group(2), blob) + m.group(3), text)
     return text
 
 
@@ -100,7 +127,7 @@ def fetch_github_repos() -> list[GitHubRepo]:
     """Fetch public repositories from GitHub with README content."""
     url = f"https://api.github.com/users/{GITHUB_USERNAME}/repos"
     try:
-        response = requests.get(url, params={"sort": "updated", "per_page": 20}, headers=GITHUB_HEADERS)
+        response = requests.get(url, params={"sort": "updated", "per_page": 100}, headers=GITHUB_HEADERS, timeout=30)
         response.raise_for_status()
         repos: list[dict[str, Any]] = response.json()
 
@@ -108,13 +135,13 @@ def fetch_github_repos() -> list[GitHubRepo]:
         repos.sort(key=lambda x: (x['stargazers_count'], x['updated_at']), reverse=True)
 
         result: list[GitHubRepo] = []
-        for repo in repos[:10]:
+        for repo in repos:
             readme_url = f"https://api.github.com/repos/{GITHUB_USERNAME}/{repo['name']}/readme"
             readme_content = "No README available."
             try:
-                readme_resp = requests.get(readme_url, headers={**GITHUB_HEADERS, 'Accept': 'application/vnd.github.v3.raw'})
+                readme_resp = requests.get(readme_url, headers={**GITHUB_HEADERS, 'Accept': 'application/vnd.github.v3.raw'}, timeout=30)
                 if readme_resp.status_code == 200:
-                    readme_content = sanitize_markdown(readme_resp.text.strip())
+                    readme_content = sanitize_markdown(readme_resp.text.strip(), repo['name'], repo.get('default_branch') or 'main')
             except Exception:
                 pass
 
@@ -128,6 +155,7 @@ def fetch_github_repos() -> list[GitHubRepo]:
                 'updated': repo['updated_at'],
                 'created_at': repo.get('created_at', ''),
                 'pushed_at': repo['pushed_at'],
+                'default_branch': repo.get('default_branch') or 'main',
                 'commits_url': repo['commits_url'].replace('{/sha}', '')
             })
         return result
@@ -143,7 +171,7 @@ def fetch_recent_commits(repo_name: str, since: str | None = None) -> list[dict[
     if since:
         params['since'] = since
     try:
-        response = requests.get(url, params=params, headers=GITHUB_HEADERS)
+        response = requests.get(url, params=params, headers=GITHUB_HEADERS, timeout=30)
         response.raise_for_status()
         return response.json()
     except Exception as e:
@@ -155,7 +183,7 @@ def fetch_orcid_works() -> list[OrcidWork]:
     """Fetch works/publications from ORCID."""
     url = f"https://pub.orcid.org/v3.0/{ORCID_ID}/works"
     try:
-        response = requests.get(url, headers={'Accept': 'application/json'})
+        response = requests.get(url, headers={'Accept': 'application/json'}, timeout=30)
         response.raise_for_status()
         data: dict[str, Any] = response.json()
 
@@ -163,10 +191,16 @@ def fetch_orcid_works() -> list[OrcidWork]:
         for group in data.get('group', [])[:10]:
             summary = group.get('work-summary', [{}])[0]
             title_obj = summary.get('title', {})
+            doi = None
+            for ext in summary.get('external-ids', {}).get('external-id', []):
+                if ext.get('external-id-type') == 'doi':
+                    doi = ext.get('external-id-value')
+                    break
             works.append({
                 'title': title_obj.get('title', {}).get('value', 'Untitled'),
                 'year': summary.get('publication-date', {}).get('year', {}).get('value'),
-                'type': summary.get('type')
+                'type': summary.get('type'),
+                'url': f'https://doi.org/{doi}' if doi else f'https://orcid.org/{ORCID_ID}'
             })
         return works
     except Exception as e:
@@ -433,7 +467,7 @@ A new project is now available in my [GitHub backoffice](https://github.com/{GIT
 
 ## {repo['name']}
 
-{repo['description']}
+{repo['description'] if repo['description'] != 'No description available.' else ''}
 
 **Language:** {lang}
 
@@ -649,6 +683,43 @@ def generate_auto_blog_posts(
     return new_posts
 
 
+def fetch_analysis_plots(github_repos: list[GitHubRepo]) -> list[dict[str, Any]]:
+    """Deploy-time index of *_results plot files.
+
+    The Open Data page discovers plots via the unauthenticated GitHub
+    API, which is rate-limited per visitor IP. This index lets the page
+    fall back to known files instead of showing an empty sidebar.
+    """
+    entries: list[dict[str, Any]] = []
+    for repo in github_repos:
+        branch = repo.get('default_branch') or 'main'
+        url = f"https://api.github.com/repos/{GITHUB_USERNAME}/{repo['name']}/git/trees/{branch}"
+        try:
+            resp = requests.get(url, params={'recursive': '1'}, headers=GITHUB_HEADERS, timeout=30)
+            if resp.status_code != 200:
+                print(f"plot index: {repo['name']} HTTP {resp.status_code}, skipped")
+                continue
+            for item in resp.json().get('tree', []):
+                path = item.get('path', '')
+                if item.get('type') != 'blob':
+                    continue
+                if not re.match(r'^[^/]+_results/', path):
+                    continue
+                if not (path.endswith('.parquet') or path.endswith('.log')):
+                    continue
+                entries.append({
+                    'repo_name': repo['name'],
+                    'file_path': path,
+                    'default_branch': branch,
+                    'plot_data': {'type': 'parquet', 'size': item.get('size', 0)},
+                    'updated': repo.get('pushed_at', ''),
+                    'repo_url': repo['url'],
+                })
+        except Exception as e:
+            print(f"plot index: {repo['name']} failed: {e}")
+    return entries
+
+
 # --- Main ---
 
 def main() -> None:
@@ -657,8 +728,19 @@ def main() -> None:
     github_repos = fetch_github_repos()
     orcid_works = fetch_orcid_works()
 
+    if not github_repos:
+        # Never overwrite good content with empty generated pages.
+        print("ERROR: no GitHub repos fetched (API failure?) — aborting, site unchanged.")
+        sys.exit(1)
+
     # Save API data as JSON for templates and client-side JS
     save_data_file({'repos': github_repos}, 'github.json')
+    analysis_plots = fetch_analysis_plots(github_repos)
+    if analysis_plots:
+        save_data_file(analysis_plots, 'analysis_plots.json')
+        print(f"[+] Indexed {len(analysis_plots)} analysis plot files")
+    else:
+        print("[!] No analysis plots indexed; keeping previous analysis_plots.json")
     save_data_file({'works': orcid_works}, 'orcid.json')
 
     # Generate content pages (EN + DE)

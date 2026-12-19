@@ -5,23 +5,19 @@
     <h1>{{ section.title }}</h1>
     <div class="content">
         {{ section.content | safe }}
-
         <hr>
-
         {% if section.pages %}
             {% for page in section.pages %}
             <div class="blog-post-preview">
                 <h3><a href="{{ page.permalink }}">{{ page.title }}</a></h3>
-                <p class="post-meta">{{ page.date | date(format="%B %d, %Y") }}</p>
-                {% if page.description %}
-                <p>{{ page.description }}</p>
-                {% endif %}
-                <p><a href="{{ page.permalink }}">Read more →</a></p>
+                <p class="post-meta">{% if lang == "de" %}{{ page.date | date(format="%d.%m.%Y") }}{% else %}{{ page.date | date(format="%B %d, %Y") }}{% endif %}</p>
+                {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+                <p><a href="{{ page.permalink }}">{% if lang == "de" %}Weiterlesen →{% else %}Read more →{% endif %}</a></p>
             </div>
             <hr>
             {% endfor %}
         {% else %}
-            <p><em>No posts yet.</em></p>
+            <p><em>{% if lang == "de" %}Noch keine Beiträge auf Deutsch. Die englischen Beiträge findest du im <a href="{{ get_url(path='blog/') }}">englischen Blog</a>.{% else %}No posts yet.{% endif %}</em></p>
         {% endif %}
     </div>
 </article>

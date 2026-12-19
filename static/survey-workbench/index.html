@@ -77,20 +77,6 @@
     <!-- Footer loaded from 5ha99y -->
     <div id="footer-placeholder"></div>
 
-    <script>
-        // Load header
-        fetch('../header.html')
-            .then(response => response.text())
-            .then(html => {
-                document.getElementById('header-placeholder').innerHTML = html;
-            });
-
-        // Load footer
-        fetch('../footer.html')
-            .then(response => response.text())
-            .then(html => {
-                document.getElementById('footer-placeholder').innerHTML = html;
-            });
-    </script>
+    <script src="../site-chrome.js"></script>
 </body>
 </html>

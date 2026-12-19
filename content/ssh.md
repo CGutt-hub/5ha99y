@@ -1,5 +1,6 @@
 +++
 title = "SSH Access"
+draft = true
 +++
 
 ## Zero Trust SSH Bastion

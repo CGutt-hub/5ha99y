@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}{{ config.title }}{% endblock title %}</title>
-    <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+{% set page_title = page.title | default(value=section.title | default(value=config.title)) %}
+    <title>{% block title %}{% if page_title == config.title %}{{ config.title }}{% else %}{{ page_title }} | {{ config.title }}{% endif %}{% endblock title %}</title>
+    <meta name="description" content="{% block description %}{{ page.description | default(value=section.description | default(value=config.description)) }}{% endblock description %}">
     <link rel="canonical" href="{% block canonical %}{{ current_url | default(value=config.base_url) }}{% endblock canonical %}">
     <meta property="og:title" content="{% block og_title %}{{ config.title }}{% endblock og_title %}">
     <meta property="og:description" content="{% block og_description %}{{ config.description }}{% endblock og_description %}">
@@ -14,7 +15,17 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="{% block tw_title %}{{ config.title }}{% endblock tw_title %}">
     <meta name="twitter:description" content="{% block tw_description %}{{ config.description }}{% endblock tw_description %}">
+    <link rel="icon" type="image/svg+xml" href="{{ get_url(path='favicon.svg') }}">
     <link rel="stylesheet" href="{{ get_url(path='style.css') }}">
+    <script>
+        // Apply saved/system theme before first paint (no flash, no wrong size shift)
+        (function() {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="{{ get_url(path='blog/atom.xml') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -65,10 +76,23 @@
                 </nav>
             </div>
             <div class="header-right">
+{% set en_url = get_url(path='/') %}
+                {% set de_url = get_url(path='/', lang='de') %}
+                {% if page.translations %}
+                    {% for tr in page.translations %}
+                        {% if tr.lang == 'en' %}{% set_global en_url = tr.permalink %}{% endif %}
+                        {% if tr.lang == 'de' %}{% set_global de_url = tr.permalink %}{% endif %}
+                    {% endfor %}
+                {% elif section.translations %}
+                    {% for tr in section.translations %}
+                        {% if tr.lang == 'en' %}{% set_global en_url = tr.permalink %}{% endif %}
+                        {% if tr.lang == 'de' %}{% set_global de_url = tr.permalink %}{% endif %}
+                    {% endfor %}
+                {% endif %}
                 <div class="toggle-group">
-                    <a href="{{ get_url(path='/') }}" class="lang-link {% if current_lang == 'en' %}active{% endif %}">EN</a>
+                    <a href="{{ en_url }}" class="lang-link {% if current_lang == 'en' %}active{% endif %}">EN</a>
                     <span class="toggle-separator">|</span>
-                    <a href="{{ get_url(path='/', lang='de') }}" class="lang-link {% if current_lang == 'de' %}active{% endif %}">DE</a>
+                    <a href="{{ de_url }}" class="lang-link {% if current_lang == 'de' %}active{% endif %}">DE</a>
                 </div>
                 <button id="theme-toggle" class="theme-switch" aria-label="Toggle theme">
                     <span class="theme-icon">☀️</span>
@@ -108,9 +132,7 @@
         const themeIcon = document.querySelector('.theme-icon');
         const html = document.documentElement;
         
-        // Check for saved theme preference or default to 'dark'
-        const savedTheme = localStorage.getItem('theme') || 'dark';
-        html.setAttribute('data-theme', savedTheme);
+        const savedTheme = html.getAttribute('data-theme') || 'dark';
         updateThemeIcon(savedTheme);
         
         themeToggle.addEventListener('click', () => {
@@ -118,7 +140,7 @@
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
             
             html.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
+            try { localStorage.setItem('theme', newTheme); } catch (e) {}
             updateThemeIcon(newTheme);
         });
         

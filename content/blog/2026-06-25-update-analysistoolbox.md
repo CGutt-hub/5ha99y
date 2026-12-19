@@ -19,4 +19,4 @@ Recent activity in [AnalysisToolbox](https://github.com/CGutt-hub/AnalysisToolbo
 
 This project is actively maintained as part of my commitment to open and transparent science.
 
-[View on GitHub →](https://github.com/CGutt-hub/AnalysisToolbox) | [See all projects →](/projects/)
+[View on GitHub →](https://github.com/CGutt-hub/AnalysisToolbox) | [See all projects →](https://cgutt-hub.github.io/5ha99y/projects/)

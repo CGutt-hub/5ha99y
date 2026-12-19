@@ -15,4 +15,4 @@ A new publication is now available in my [ORCID front office](https://orcid.org/
 
 This work represents my ongoing commitment to open and transparent science.
 
-[View on ORCID →](https://orcid.org/0000-0002-1774-532X) | [See all publications →](/publications/)
+[View on ORCID →](https://orcid.org/0000-0002-1774-532X) | [See all publications →](https://cgutt-hub.github.io/5ha99y/publications/)

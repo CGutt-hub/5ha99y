@@ -10,10 +10,9 @@ A new project is now available in my [GitHub backoffice](https://github.com/CGut
 
 ## tVNS_deviceplan
 
-No description
 
 **Language:** Multiple languages
 
 This project contains analysis pipelines, data, and documentation following my commitment to open and transparent science.
 
-[View on GitHub →](https://github.com/CGutt-hub/tVNS_deviceplan) | [See all projects →](/projects/)
+[View on GitHub →](https://github.com/CGutt-hub/tVNS_deviceplan) | [See all projects →](https://cgutt-hub.github.io/5ha99y/projects/)

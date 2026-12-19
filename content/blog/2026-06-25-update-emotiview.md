@@ -15,4 +15,4 @@ Recent activity in [EmotiView](https://github.com/CGutt-hub/EmotiView):
 
 This project is actively maintained as part of my commitment to open and transparent science.
 
-[View on GitHub →](https://github.com/CGutt-hub/EmotiView) | [See all projects →](/projects/)
+[View on GitHub →](https://github.com/CGutt-hub/EmotiView) | [See all projects →](https://cgutt-hub.github.io/5ha99y/projects/)

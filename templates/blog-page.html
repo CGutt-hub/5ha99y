@@ -4,15 +4,11 @@
 <article>
     <h1>{{ page.title }}</h1>
     <div class="content">
-        <p><em>{{ page.date | date(format="%B %d, %Y") }}</em></p>
-        
+        <p><em>{% if lang == "de" %}{{ page.date | date(format="%d.%m.%Y") }}{% else %}{{ page.date | date(format="%B %d, %Y") }}{% endif %}</em></p>
         <hr>
-
         {{ page.content | safe }}
-
         <hr>
-
-        <p><a href="{{ get_url(path='blog/') }}">← Back to all posts</a></p>
+        <p><a href="{% if lang == "de" %}{{ get_url(path='blog/', lang='de') }}{% else %}{{ get_url(path='blog/') }}{% endif %}">{% if lang == "de" %}← Zurück zu allen Beiträgen{% else %}← Back to all posts{% endif %}</a></p>
     </div>
 </article>
 {% endblock content %}

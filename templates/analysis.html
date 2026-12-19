@@ -543,7 +543,9 @@ main {
 @media (max-width: 968px) {
     .analysis-sidebar {
         width: 280px;
+        min-width: 280px;
     }
+    .explorer-toggle { left: 280px; }
     
     .analysis-main {
         padding: 25px;
@@ -551,16 +553,15 @@ main {
 }
 
 @media (max-width: 768px) {
-    .analysis-layout {
-        margin: -10px;
-    }
-    
     .analysis-body {
         flex-direction: column;
+        height: auto !important;
+        overflow: visible;
     }
-    
+    .analysis-top-bar { padding: 1.25rem 1rem; }
     .analysis-sidebar {
         width: 100%;
+        min-width: 0;
         max-height: 350px;
         border-right: none;
         border-bottom: 1px solid var(--border-primary);
@@ -579,7 +580,12 @@ main {
     
     .plot-container {
         min-height: 300px;
+        height: 60vh !important;
     }
+    .trace-sidebar.open { width: min(340px, 92vw); min-width: 0; }
+    .trace-toggle.open { right: min(340px, 92vw); }
+    .explorer-toggle { left: auto; right: 0; border-radius: 6px 0 0 6px; }
+    .analysis-main { padding: 1rem; }
 }
 
 /* Rendered markdown styling for README display */
@@ -631,7 +637,7 @@ main {
             </div>
         </aside>
 
-        <main class="analysis-main">
+        <section class="analysis-main">
             <div id="empty-state" class="empty-state">
                 <h2>Select a plot from the sidebar</h2>
                 <p>Click on any analysis file to view its interactive visualization.</p>
@@ -640,7 +646,7 @@ main {
             <div id="download-all-section" class="download-all-section"></div>
             
             <div id="plot-displays"></div>
-        </main>
+        </section>
 
         <!-- Right sidebar: pipeline trace (toggle hidden until a trace is available) -->
         <div id="trace-toggle" class="trace-toggle" onclick="openPipelineNav()" title="Browse pipeline outputs" style="display:none">🔗 Outputs</div>
@@ -652,7 +658,7 @@ main {
 
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js" charset="utf-8"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="{{ get_url(path='analysis-page.js') }}?v={{ now() | date(format='%s') }}"></script>
 <script>
 // Configure marked: open links in new tab
@@ -686,6 +692,7 @@ try {
 // Signal that hyparquet is fully ready before loading repo data
 window._hyparquetReady = true;
 // Now fetch repo list and init — guaranteed hyparquet is available
+window.ANALYSIS_FALLBACK_URL = '{{ get_url(path="data/analysis_plots.json") }}';
 fetch('{{ get_url(path="data/github.json") }}')
     .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
     .then(data => {
@@ -716,8 +723,13 @@ function resizeAnalysisLayout() {
 
     const headerH = header.getBoundingClientRect().height;
     const topBarH = topBar ? topBar.getBoundingClientRect().height : 0;
-    // Body fills viewport minus the sticky header
-    const bodyH = window.innerHeight - headerH;
+    if (window.innerWidth <= 768) {
+        body.style.height = 'auto';
+        return;
+    }
+    // Body fills viewport minus sticky header AND the top bar above it,
+    // otherwise the page is taller than the viewport and sizes drift.
+    const bodyH = Math.max(420, window.innerHeight - headerH - topBarH);
     body.style.height = bodyH + 'px';
 
     // Plot container gets viewport minus: header + top-bar + plot-header + export-bar + padding
@@ -726,7 +738,7 @@ function resizeAnalysisLayout() {
     const plotHeaderH = plotHeader ? plotHeader.getBoundingClientRect().height : 0;
     const exportBarH  = exportBar  ? exportBar.getBoundingClientRect().height  : 0;
     const mainPadding = 64; // 2rem top + 2rem bottom at 16px
-    const containerH = bodyH - topBarH - plotHeaderH - exportBarH - mainPadding;
+    const containerH = bodyH - plotHeaderH - exportBarH - mainPadding;
     document.querySelectorAll('.plot-container').forEach(el => {
         el.style.height = Math.max(350, containerH) + 'px';
     });
@@ -764,8 +776,7 @@ function toggleTraceSidebar(forceOpen) {
 resizeAnalysisLayout();
 window.addEventListener('resize', resizeAnalysisLayout);
 
-// Re-run after a file loads (plot header/export bar change height)
-const _origLoadPlotFile = window.loadPlotFile;
+window.addEventListener('load', resizeAnalysisLayout);
 </script>
 
 {% endblock content %}

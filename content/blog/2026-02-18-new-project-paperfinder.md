@@ -10,10 +10,9 @@ A new project is now available in my [GitHub backoffice](https://github.com/CGut
 
 ## paperFinder
 
-No description
 
 **Language:** Python
 
 This project contains analysis pipelines, data, and documentation following my commitment to open and transparent science.
 
-[View on GitHub →](https://github.com/CGutt-hub/paperFinder) | [See all projects →](/projects/)
+[View on GitHub →](https://github.com/CGutt-hub/paperFinder) | [See all projects →](https://cgutt-hub.github.io/5ha99y/projects/)

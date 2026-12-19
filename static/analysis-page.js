@@ -1,8 +1,17 @@
-﻿// Open Data Analysis Page JavaScript
+// Open Data Analysis Page JavaScript
 // Fetches and renders parquet files directly from GitHub repos
 
 // Global variable for plot data (loaded from JSON)
 let plotsData = [];
+
+// Build a raw.githubusercontent URL with correct branch + encoded path
+function rawUrl(owner, repo, branch, path) {
+    const enc = String(path).split('/').map(encodeURIComponent).join('/');
+    return `https://raw.githubusercontent.com/${owner}/${repo}/${branch || 'main'}/${enc}`;
+}
+function escapeHtmlText(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 
 // Download functions for open data sharing
 function downloadJSON(data, filename) {
@@ -23,7 +32,7 @@ function downloadPlotData(plotItem) {
 }
 
 function downloadParquetFile(plotItem) {
-    const url = `https://raw.githubusercontent.com/CGutt-hub/${plotItem.repo_name}/main/${plotItem.file_path}`;
+    const url = rawUrl('CGutt-hub', plotItem.repo_name, plotItem.default_branch, plotItem.file_path);
     const filename = plotItem.file_path.split('/').pop() || 'data.parquet';
     const a = document.createElement('a');
     a.href = url;
@@ -70,7 +79,7 @@ async function fetchParquetData(repoNameOrUrl, filePathOrSize = null) {
         await waitForHyparquet();
         
         const url = typeof filePathOrSize === 'string'
-            ? `https://raw.githubusercontent.com/CGutt-hub/${repoNameOrUrl}/main/${filePathOrSize}`
+            ? rawUrl('CGutt-hub', repoNameOrUrl, 'main', filePathOrSize)
             : repoNameOrUrl;
         
         const fileSize = typeof filePathOrSize === 'number' ? filePathOrSize : 0;
@@ -534,7 +543,7 @@ async function findParquetFile(plotItem) {
     // Try to fetch each possible parquet file
     for (const path of possiblePaths) {
         try {
-            const url = `https://raw.githubusercontent.com/CGutt-hub/${plotItem.repo_name}/main/${path}`;
+            const url = rawUrl('CGutt-hub', plotItem.repo_name, plotItem.default_branch, path);
             const response = await fetch(url);
             if (response.ok) {
                 const arrayBuffer = await response.arrayBuffer();
@@ -772,17 +781,63 @@ async function initAnalysisPage(githubRepos) {
     emptyState.innerHTML = `
         <div style="text-align:center">
             <div style="width:32px;height:32px;border:3px solid var(--accent-primary);border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 12px"></div>
-            <p style="color:var(--text-secondary)">Scanning repositories for analysis results�</p>
+            <p style="color:var(--text-secondary)">Scanning repositories for analysis results…</p>
         </div>`;
 
-    const analysisRepos = await discoverAnalysisData(githubRepos);
+    let analysisRepos = await discoverAnalysisData(githubRepos);
 
     if (analysisRepos.length === 0) {
-        emptyState.innerHTML = '<h2>No Analysis Results Found</h2><p>No <code>*_results</code> folders found in any repository.</p>';
+        // GitHub's unauthenticated API is rate-limited per visitor IP;
+        // fall back to the plot index generated at deploy time so the
+        // page still works instead of showing an empty sidebar.
+        analysisRepos = await loadFallbackAnalysisData(githubRepos);
+    }
+    if (analysisRepos.length === 0) {
+        const hint = window._analysisApiErrors
+            ? 'GitHub API rate limit reached and no cached plot index available. Please try again later.'
+            : 'No <code>*_results</code> folders found in any repository.';
+        emptyState.innerHTML = `<h2>No Analysis Results Found</h2><p>${hint}</p>`;
         return;
     }
 
     loadReposFromData(analysisRepos, emptyState);
+}
+
+// Build repo structures from the deploy-time plot index (analysis_plots.json)
+async function loadFallbackAnalysisData(githubRepos) {
+    const url = window.ANALYSIS_FALLBACK_URL;
+    if (!url) return [];
+    try {
+        const resp = await fetch(url);
+        if (!resp.ok) return [];
+        const entries = await resp.json();
+        const byRepo = {};
+        for (const e of entries) {
+            if (!e.repo_name || !e.file_path) continue;
+            const parts = e.file_path.split('/');
+            const resultsDir = parts[0];
+            const folderPath = parts.slice(1, -1).join('/');
+            const repoMeta = (githubRepos || []).find(r => r.name === e.repo_name) || {};
+            const branch = e.default_branch || repoMeta.default_branch || 'main';
+            byRepo[e.repo_name] = byRepo[e.repo_name] || {
+                name: e.repo_name, owner: 'CGutt-hub', default_branch: branch,
+                description: repoMeta.readme || repoMeta.description || '',
+                resultsDir, folders: {}, traceUrl: null, traceUrls: {}
+            };
+            const repo = byRepo[e.repo_name];
+            (repo.folders[folderPath] = repo.folders[folderPath] || []).push({
+                name: parts[parts.length - 1],
+                url: rawUrl('CGutt-hub', e.repo_name, branch, e.file_path),
+                size: e.plot_data?.size || 0,
+                folderPath,
+                updated: e.updated || ''
+            });
+        }
+        return Object.values(byRepo);
+    } catch (err) {
+        console.warn('[Analysis] Fallback plot index failed:', err.message);
+        return [];
+    }
 }
 
 // Use GitHub Git Trees API (one call per repo) to discover *_results folders
@@ -802,11 +857,17 @@ async function discoverAnalysisData(githubRepos) {
 async function discoverRepoResults(repo, owner) {
     const repoName = repo.name;
     try {
-        const treeUrl = `https://api.github.com/repos/${owner}/${repoName}/git/trees/HEAD?recursive=1`;
+        const branch = repo.default_branch || 'main';
+        const treeUrl = `https://api.github.com/repos/${owner}/${repoName}/git/trees/${encodeURIComponent(branch)}?recursive=1`;
         const resp = await fetch(treeUrl);
-        if (!resp.ok) return null;
+        if (!resp.ok) {
+            console.warn(`[Analysis] Tree fetch failed for ${repoName}: HTTP ${resp.status}` +
+                (resp.status === 403 ? ' (GitHub API rate limit for unauthenticated requests)' : ''));
+            window._analysisApiErrors = (window._analysisApiErrors || 0) + 1;
+            return null;
+        }
         const data = await resp.json();
-        if (data.truncated) console.warn(`[Analysis] Tree truncated for ${repoName} � some files may be missing`);
+        if (data.truncated) console.warn(`[Analysis] Tree truncated for ${repoName} … some files may be missing`);
 
         // Keep only blobs inside any *_results/ folder with a displayable extension
         const resultFiles = (data.tree || []).filter(item =>
@@ -828,7 +889,7 @@ async function discoverRepoResults(repo, owner) {
             if (!folders[folderPath]) folders[folderPath] = [];
             folders[folderPath].push({
                 name: filename,
-                url: `https://raw.githubusercontent.com/${owner}/${repoName}/main/${item.path}`,
+                url: rawUrl(owner, repoName, branch, item.path),
                 size: item.size || 0,
                 folderPath,
                 updated
@@ -847,7 +908,7 @@ async function discoverRepoResults(repo, owner) {
             const rel = item.path.slice(resultsDir.length + 1); // "study/.bin/pipeline_trace.txt"
             const binIdx = rel.lastIndexOf('/.bin/');
             const subKey = binIdx >= 0 ? rel.slice(0, binIdx) : ''; // "study" or ""
-            traceUrls[subKey] = `https://raw.githubusercontent.com/${owner}/${repoName}/main/${item.path}`;
+            traceUrls[subKey] = rawUrl(owner, repoName, branch, item.path);
         }
 
         // Legacy: single top-level traceUrl for backward compat
@@ -856,6 +917,7 @@ async function discoverRepoResults(repo, owner) {
         return {
             name: repoName,
             owner,
+            default_branch: branch,
             description: repo.readme || repo.description || '',
             resultsDir,
             folders,
@@ -907,7 +969,7 @@ function isTableFile(name) {
 function renderFileItem(file) {
     if (!file.name.endsWith('.parquet') && !file.name.endsWith('.log')) return '';
     const sizeKB = (file.size / 1024).toFixed(1);
-    const displayName = file.name.replace(/_/g, '_<wbr>').replace(/\./g, '<wbr>.');
+    const displayName = escapeHtmlText(file.name).replace(/_/g, '_<wbr>').replace(/\./g, '<wbr>.');
     const folderLabel = (file.folderPath || '').replace(/'/g, "\\'");
     const isLog = /\.log\.parquet$/i.test(file.name) || file.name.endsWith('.log');
     const isTable = !isLog && isTableFile(file.name);
@@ -915,12 +977,12 @@ function renderFileItem(file) {
     const nameSafe = file.name.replace(/'/g, "\\'");
     const sizeSpan = `<span style="color:var(--text-muted,#999);font-size:0.8em;margin-left:5px">(${sizeKB}KB)</span>`;
     if (isLog) {
-        return `<div class="tree-item" onclick="loadLogFile('${urlSafe}','${nameSafe}','${folderLabel}')" data-filename="${file.name.toLowerCase()}">?? ${displayName}${sizeSpan}</div>`;
+        return `<div class="tree-item" onclick="loadLogFile('${urlSafe}','${nameSafe}','${folderLabel}')" data-filename="${escapeHtmlText(file.name.toLowerCase())}">📊 ${displayName}${sizeSpan}</div>`;
     }
     if (isTable) {
-        return `<div class="tree-item" onclick="loadLogFile('${urlSafe}','${nameSafe}','${folderLabel}')" data-filename="${file.name.toLowerCase()}">?? ${displayName}${sizeSpan}</div>`;
+        return `<div class="tree-item" onclick="loadLogFile('${urlSafe}','${nameSafe}','${folderLabel}')" data-filename="${escapeHtmlText(file.name.toLowerCase())}">📊 ${displayName}${sizeSpan}</div>`;
     }
-    return `<div class="tree-item" onclick="loadPlotFile('${urlSafe}','${nameSafe}','${folderLabel}')" data-filename="${file.name.toLowerCase()}">?? ${displayName}${sizeSpan}</div>`;
+    return `<div class="tree-item" onclick="loadPlotFile('${urlSafe}','${nameSafe}','${folderLabel}')" data-filename="${escapeHtmlText(file.name.toLowerCase())}">📊 ${displayName}${sizeSpan}</div>`;
 }
 
 function renderTreeNode(node) {
@@ -980,7 +1042,9 @@ function loadReposFromData(analysisRepos, emptyState) {
             description: repoConfig.description || '',
             resultsDir: repoConfig.resultsDir,
             folders: repoConfig.folders,
-            traceUrl: repoConfig.traceUrl || null
+            traceUrl: repoConfig.traceUrl || null,
+            traceUrls: repoConfig.traceUrls || {},
+            default_branch: repoConfig.default_branch || 'main'
         };
         if (!structure.folders || !Object.values(structure.folders).some(f => f.length > 0)) continue;
         renderFileTree(structure, loadedCount > 0);
@@ -1058,7 +1122,7 @@ async function loadPlotFile(url, displayName, folderLabel) {
         </div>
         <div id="${cid}" class="plot-container">
             <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-secondary)">
-                <div style="text-align:center"><div style="width:32px;height:32px;border:3px solid var(--accent-primary);border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 12px"></div>Loading�</div>
+                <div style="text-align:center"><div style="width:32px;height:32px;border:3px solid var(--accent-primary);border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 12px"></div>Loading…</div>
             </div>
         </div>`;
 
@@ -1099,7 +1163,7 @@ async function loadLogFile(url, displayName, folderLabel) {
         </div>
         <div id="${cid}" class="plot-container">
             <div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-secondary)">
-                <div style="text-align:center"><div style="width:32px;height:32px;border:3px solid var(--accent-primary);border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 12px"></div>Loading�</div>
+                <div style="text-align:center"><div style="width:32px;height:32px;border:3px solid var(--accent-primary);border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite;margin:0 auto 12px"></div>Loading…</div>
             </div>
         </div>`;
 
@@ -1110,9 +1174,11 @@ async function loadLogFile(url, displayName, folderLabel) {
             document.getElementById(cid).innerHTML = '<p style="padding:2rem;color:var(--text-secondary)">No data in log file.</p>';
             return;
         }
-        Plotly.newPlot(cid, plotSpec.data, plotSpec.layout, { responsive: true });
+        await Plotly.newPlot(cid, plotSpec.data, plotSpec.layout, { responsive: true });
+        if (typeof resizeAnalysisLayout === 'function') resizeAnalysisLayout();
+        Plotly.Plots.resize(document.getElementById(cid));
     } catch (err) {
-        document.getElementById(cid).innerHTML = `<div style="padding:2rem;color:#ef5350"><strong>Error:</strong> ${err.message}</div>`;
+        document.getElementById(cid).innerHTML = `<div style="padding:2rem;color:#ef5350"><strong>Error:</strong> ${escapeHtmlText(err.message)}</div>`;
     }
 }
 

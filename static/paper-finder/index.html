@@ -272,8 +272,46 @@
 }
 
 /* Modals */
-.modal-large {
-    max-width: 700px;
+.modal {
+    position: fixed; inset: 0; z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 1rem;
+}
+.modal.hidden { display: none !important; }
+.modal-backdrop {
+    position: absolute; inset: 0;
+    background: rgba(0,0,0,0.65);
+}
+.modal-content {
+    position: relative;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-primary);
+    border-radius: 10px;
+    width: 100%; max-width: 560px;
+    max-height: 90vh; overflow-y: auto;
+    padding: 1.5rem;
+    box-sizing: border-box;
+}
+.modal-large { max-width: 700px; }
+.modal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 1rem;
+}
+.modal-header h2 { margin: 0; font-size: var(--font-size-lg); }
+.modal-close {
+    background: transparent; color: var(--text-secondary);
+    border: 1px solid var(--border-primary); border-radius: 6px;
+    width: 36px; height: 36px; padding: 0; font-size: 1.1rem;
+}
+.modal-footer {
+    display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center;
+    margin-top: 1.25rem; padding-top: 1rem;
+    border-top: 1px solid var(--border-primary);
+}
+.modal .form-group input, .modal .form-group select {
+    width: 100%; padding: 0.7rem 0.9rem; box-sizing: border-box;
+    background: var(--bg-tertiary); border: 1px solid var(--border-primary);
+    border-radius: 6px; color: var(--text-primary); font-family: var(--font-mono);
 }
 
 #settings-status {
@@ -428,6 +466,7 @@
                     <a href="#" id="try-online-btn" style="display: inline-block;">
                         <button type="button" style="background: var(--bg-tertiary); color: var(--text-primary);">Try It Online</button>
                     </a>
+                    <button type="button" id="settings-btn" style="background: var(--bg-tertiary); color: var(--text-primary);">⚙ Settings (API keys)</button>
                 </div>
 
                 <p style="margin-top: 1.5rem; font-size: var(--font-size-sm); color: var(--text-muted);">
@@ -469,7 +508,21 @@
                         </div>
                     </div>
                     <div class="form-group">
+                        <label for="fields">Fields of Study (optional, Ctrl/Cmd-click)</label>
+                        <select id="fields" multiple size="4" style="width:100%">
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Psychology">Psychology</option>
+                            <option value="Biology">Biology</option>
+                            <option value="Medicine">Medicine</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Neuroscience">Neuroscience</option>
+                            <option value="Engineering">Engineering</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
                         <label>Sources</label>
+                        <label><input type="checkbox" id="source-openalex" checked> OpenAlex</label>
                         <div class="checkbox-row">
                             <label><input type="checkbox" id="source-ss" checked> Semantic Scholar</label>
                             <label><input type="checkbox" id="source-arxiv" checked> arXiv</label>
@@ -528,27 +581,37 @@
         </div>
     </div>
 
+    <!-- Settings Modal: API keys stay in this browser (localStorage) -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="modal-close" id="settings-close">×</button>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-secondary); font-size: var(--font-size-sm);">Keys are stored only in this browser and sent only to the respective API. Without keys, search still works via OpenAlex/Semantic Scholar/arXiv; AI ranking and Zotero export need keys.</p>
+                <div class="form-group"><label for="openai-key">OpenAI API key (AI ranking / query expansion)</label>
+                <input type="password" id="openai-key" autocomplete="off" placeholder="sk-…"></div>
+                <div class="form-group"><label for="zotero-key">Zotero API key</label>
+                <input type="password" id="zotero-key" autocomplete="off"></div>
+                <div class="form-group"><label for="zotero-user">Zotero user ID (numeric)</label>
+                <input type="text" id="zotero-user" autocomplete="off"></div>
+                <div class="form-group"><label for="zotero-collection">Zotero collection</label>
+                <select id="zotero-collection"><option value="">my library (root)</option></select>
+                <button type="button" id="refresh-collections">↻ Load collections</button></div>
+                <p id="settings-status" class="settings-status"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" id="settings-save">Save settings</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Footer loaded from 5ha99y -->
     <div id="footer-placeholder"></div>
 
     <script>
-        // Load header and footer from 5ha99y
-        async function loadComponent(url, elementId) {
-            try {
-                const response = await fetch(url);
-                if (response.ok) {
-                    const html = await response.text();
-                    document.getElementById(elementId).innerHTML = html;
-                }
-            } catch (error) {
-                console.warn(`Failed to load ${url}:`, error);
-            }
-        }
-        
-        // Load components on page load
-        loadComponent('../header.html', 'header-placeholder');
-        loadComponent('../footer.html', 'footer-placeholder');
-
         // Try It Online toggle
         document.getElementById('try-online-btn').addEventListener('click', (e) => {
             e.preventDefault();
@@ -568,6 +631,7 @@
             });
         });
     </script>
+    <script src="../site-chrome.js"></script>
     <script src="app.js" type="module"></script>
 </body>
 </html>
