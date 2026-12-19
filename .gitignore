@@ -5,7 +5,9 @@ public/
 data/*.json
 !data/posted_items.json
 content/projects.md
+content/projects.de.md
 content/publications.md
+content/publications.de.md
 
 # Development artifacts
 artifacts/

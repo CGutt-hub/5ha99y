@@ -17,6 +17,24 @@ from typing import TypedDict, Any, cast
 GITHUB_USERNAME = "CGutt-hub"
 ORCID_ID = "0000-0002-1774-532X"
 WEBSITE_REPO = "5ha99y"
+SITE_URL = "https://cgutt-hub.github.io/5ha99y"
+
+# Curated project descriptions. The GitHub "description" field of several
+# repos is empty or wrong (e.g. distillwire was described as a
+# knowledge-distillation toolkit), so the website must not blindly trust it.
+# These one-liners are taken from the projects' own READMEs; keep them in
+# sync when a project's focus changes.
+REPO_DESCRIPTION_OVERRIDES: dict[str, str] = {
+    "distillwire": "Ambient news ticker and salience monitor: separates how loud a story is (salience) from how independently it is corroborated, with Fermi-decomposed forecast questions and Brier-scored calibration.",
+    "AnalysisToolbox": "Modular Nextflow framework for reproducible multimodal analysis pipelines (EEG, fNIRS, ECG, EDA).",
+    "surveyWorkbench": "Toolkit for the full survey lifecycle: design, deployment, data collection, and analysis.",
+    "EmotiView": "Master's thesis project on neural-autonomic synchrony in conscious emotional processing (EEG, fNIRS, ECG, EDA).",
+    "paperFinder": "Literature search and discovery tool for finding relevant papers.",
+    "GitRef": "Reference management with Git version control for literature.",
+    "tVNS_deviceplan": "Device plan for transcutaneous vagus nerve stimulation (tVNS).",
+    "labourAIVolt": "Volt-related project on labour and AI policy.",
+    "5ha99y": "This website: a Zola static site syncing projects from GitHub and publications from ORCID.",
+}
 
 # GitHub API headers with optional token
 GITHUB_HEADERS: dict[str, str] = {
@@ -37,6 +55,7 @@ class GitHubRepo(TypedDict):
     language: str | None
     stars: int
     updated: str
+    created_at: str
     pushed_at: str
     commits_url: str
 
@@ -101,12 +120,13 @@ def fetch_github_repos() -> list[GitHubRepo]:
 
             result.append({
                 'name': repo['name'],
-                'description': repo['description'] or 'No description',
+                'description': REPO_DESCRIPTION_OVERRIDES.get(repo['name']) or repo['description'] or 'No description available.',
                 'readme': readme_content,
                 'url': repo['html_url'],
                 'language': repo['language'],
                 'stars': repo['stargazers_count'],
                 'updated': repo['updated_at'],
+                'created_at': repo.get('created_at', ''),
                 'pushed_at': repo['pushed_at'],
                 'commits_url': repo['commits_url'].replace('{/sha}', '')
             })
@@ -189,6 +209,8 @@ title = "Code Projects & Repositories"
             if is_de:
                 content += f"""### {repo['name']}
 
+{repo['description']}
+
 **Sprache:** {repo_lang}{stars}  
 **Zuletzt aktualisiert:** {repo['updated'][:10]}
 
@@ -206,6 +228,8 @@ title = "Code Projects & Repositories"
 """
             else:
                 content += f"""### {repo['name']}
+
+{repo['description']}
 
 **Language:** {repo_lang}{stars}  
 **Last updated:** {repo['updated'][:10]}
@@ -381,9 +405,19 @@ def save_posted_items(posted: TrackedState) -> None:
 
 # --- Blog Post Generators ---
 
+def _event_date(iso_timestamp: str) -> str:
+    """Date (YYYY-MM-DD) of an ISO timestamp; falls back to today.
+
+    Blog posts must carry the date of the event they describe (repo
+    creation / last push), not the date the sync happened to run --
+    otherwise every re-sync re-dates old posts to 'today'.
+    """
+    return iso_timestamp[:10] if len(iso_timestamp) >= 10 else datetime.now().strftime('%Y-%m-%d')
+
+
 def generate_blog_post_for_repo(repo: GitHubRepo) -> tuple[str, str]:
     """Generate a blog post for a new GitHub repository."""
-    today = datetime.now().strftime('%Y-%m-%d')
+    today = _event_date(repo.get('created_at', ''))
     slug = slugify(f"new-project-{repo['name']}")
     lang = repo['language'] or 'Multiple languages'
 
@@ -405,14 +439,14 @@ A new project is now available in my [GitHub backoffice](https://github.com/{GIT
 
 This project contains analysis pipelines, data, and documentation following my commitment to open and transparent science.
 
-[View on GitHub →]({repo['url']}) | [See all projects →](/projects/)
+[View on GitHub →]({repo['url']}) | [See all projects →]({SITE_URL}/projects/)
 """
     return f"{today}-{slug}.md", content
 
 
 def generate_blog_post_for_repo_update(repo: GitHubRepo, commits: list[dict[str, Any]]) -> tuple[str, str]:
     """Generate a blog post for repository updates."""
-    today = datetime.now().strftime('%Y-%m-%d')
+    today = _event_date(repo.get('pushed_at', ''))
     slug = slugify(f"update-{repo['name']}")
 
     commit_list = ""
@@ -437,16 +471,17 @@ Recent activity in [{repo['name']}]({repo['url']}):
 
 This project is actively maintained as part of my commitment to open and transparent science.
 
-[View on GitHub →]({repo['url']}) | [See all projects →](/projects/)
+[View on GitHub →]({repo['url']}) | [See all projects →]({SITE_URL}/projects/)
 """
     return f"{today}-{slug}.md", content
 
 
 def generate_blog_post_for_publication(work: OrcidWork) -> tuple[str, str]:
     """Generate a blog post for a new ORCID publication."""
-    today = datetime.now().strftime('%Y-%m-%d')
+    year = work.get('year')
+    today = f"{year}-01-01" if year else datetime.now().strftime('%Y-%m-%d')
     slug = slugify(f"new-publication-{work['title'][:40]}")
-    year = work.get('year') or 'n.d.'
+    year = year or 'n.d.'
     raw_type = work.get('type') or 'Publication'
     work_type = raw_type.replace('-', ' ').title()
 
@@ -467,14 +502,14 @@ A new publication is now available in my [ORCID front office](https://orcid.org/
 
 This work represents my ongoing commitment to open and transparent science.
 
-[View on ORCID →](https://orcid.org/{ORCID_ID}) | [See all publications →](/publications/)
+[View on ORCID →](https://orcid.org/{ORCID_ID}) | [See all publications →]({SITE_URL}/publications/)
 """
     return f"{today}-{slug}.md", content
 
 
-def generate_blog_post_for_website_update(commits: list[dict[str, Any]]) -> tuple[str, str]:
+def generate_blog_post_for_website_update(commits: list[dict[str, Any]], pushed_at: str = '') -> tuple[str, str]:
     """Generate a blog post for website updates."""
-    today = datetime.now().strftime('%Y-%m-%d')
+    today = _event_date(pushed_at)
     slug = slugify("website-update")
 
     commit_list = ""
@@ -591,7 +626,7 @@ def generate_auto_blog_posts(
                 commits = fetch_recent_commits(website_repo['name'])
                 if commits:
                     _delete_old_posts(blog_dir, slugify("website-update"))
-                    filename, content = generate_blog_post_for_website_update(commits)
+                    filename, content = generate_blog_post_for_website_update(commits, pushed_at)
                     _write_blog_post(blog_dir, filename, content)
                     state['website'] = {'last_pushed': pushed_at, 'last_posted': today}
                     new_posts += 1
