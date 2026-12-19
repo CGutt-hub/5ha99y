@@ -36,7 +36,8 @@
         <div class="header-content">
             <div class="header-left">
                 <h1><a href="https://cgutt-hub.github.io/5ha99y">Çağatay Özcan Jagiello Gutt</a></h1>
-                <nav>
+                <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+                <nav id="main-nav">
                     
                     
                     <a href="https://cgutt-hub.github.io/5ha99y">home</a>
@@ -217,7 +218,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Çağatay Özcan Jagiello Gutt</p>
+                <p>&copy;&nbsp;2026 Çağatay Özcan Jagiello Gutt</p>
                 <p class="footer-tech">Built with <a href="https://www.getzola.org/" target="_blank" rel="noopener">Zola</a> · Last build: 2026-12-19</p>
             </div>
         </div>
@@ -243,6 +244,17 @@
         
         function updateThemeIcon(theme) {
             themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        // Mobile navigation (hamburger)
+        const navToggle = document.querySelector('.nav-toggle');
+        const mainNav = document.getElementById('main-nav');
+        if (navToggle && mainNav) {
+            navToggle.addEventListener('click', () => {
+                const open = mainNav.classList.toggle('open');
+                navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                navToggle.textContent = open ? '✕' : '☰';
+            });
         }
 
         // Dropdown menu functionality (mobile-friendly)

@@ -36,7 +36,8 @@
         <div class="header-content">
             <div class="header-left">
                 <h1><a href="https://cgutt-hub.github.io/5ha99y">Çağatay Özcan Jagiello Gutt</a></h1>
-                <nav>
+                <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+                <nav id="main-nav">
                     
                     
                     <a href="https://cgutt-hub.github.io/5ha99y/de/">startseite</a>
@@ -669,6 +670,18 @@ main {
     .trace-toggle.open { right: min(340px, 92vw); }
     .explorer-toggle { left: auto; right: 0; border-radius: 6px 0 0 6px; }
     .analysis-main { padding: 1rem; }
+    .analysis-layout { overflow-x: clip; }
+    .analysis-body { overflow-x: clip; }
+    .trace-toggle, .explorer-toggle {
+        z-index: 20;
+        max-width: 2rem;
+        box-sizing: border-box;
+        text-align: center;
+    }
+    .trace-toggle { right: 0; }
+    .analysis-sidebar.collapsed { display: none; }
+    .empty-state { padding: 2.5rem 1rem; }
+    .analysis-sidebar { max-height: 40vh; }
 }
 
 /* Rendered markdown styling for README display */
@@ -706,7 +719,7 @@ main {
 <div class="analysis-layout">
     <div class="analysis-top-bar">
         <h1>Offene Daten</h1>
-        <p class="subtitle">Real-time visualization of research data from scientific repositories</p>
+        <p class="subtitle">Echtzeit-Visualisierung von Forschungsdaten aus wissenschaftlichen Repositorien</p>
     </div>
     
     <div class="analysis-body">
@@ -742,7 +755,7 @@ main {
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js" charset="utf-8"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
-<script src="https://cgutt-hub.github.io/5ha99y/analysis-page.js?v=1797652261"></script>
+<script src="https://cgutt-hub.github.io/5ha99y/analysis-page.js?v=1797652807"></script>
 <script>
 // Configure marked: open links in new tab
 const renderer = new marked.Renderer();
@@ -880,7 +893,7 @@ window.addEventListener('load', resizeAnalysisLayout);
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Çağatay Özcan Jagiello Gutt</p>
+                <p>&copy;&nbsp;2026 Çağatay Özcan Jagiello Gutt</p>
                 <p class="footer-tech">Erstellt mit <a href="https://www.getzola.org/" target="_blank" rel="noopener">Zola</a> · Letzter Build: 2026-12-19</p>
             </div>
         </div>
@@ -906,6 +919,17 @@ window.addEventListener('load', resizeAnalysisLayout);
         
         function updateThemeIcon(theme) {
             themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        // Mobile navigation (hamburger)
+        const navToggle = document.querySelector('.nav-toggle');
+        const mainNav = document.getElementById('main-nav');
+        if (navToggle && mainNav) {
+            navToggle.addEventListener('click', () => {
+                const open = mainNav.classList.toggle('open');
+                navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                navToggle.textContent = open ? '✕' : '☰';
+            });
         }
 
         // Dropdown menu functionality (mobile-friendly)

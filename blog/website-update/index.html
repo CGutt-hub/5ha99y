@@ -36,7 +36,8 @@
         <div class="header-content">
             <div class="header-left">
                 <h1><a href="https://cgutt-hub.github.io/5ha99y">Çağatay Özcan Jagiello Gutt</a></h1>
-                <nav>
+                <button class="nav-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="main-nav">☰</button>
+                <nav id="main-nav">
                     
                     
                     <a href="https://cgutt-hub.github.io/5ha99y">home</a>
@@ -89,11 +90,11 @@
         <p>This website has been updated with the following changes:</p>
 <h2 id="recent-changes">Recent Changes</h2>
 <ul>
+<li><code>2ebd173</code> fix: mobile hamburger nav, open-data tabs/plot scroll, tool lang switcher, downl</li>
 <li><code>454152d</code> fix: production hardening — layout/pagesize, plot fallback, paper finder, tool p</li>
 <li><code>29c9cae</code> Merge pull request #21 from CGutt-hub/muse/website-fixes-20261219</li>
 <li><code>1a96db4</code> chore: stop tracking generated publications.de.md (regenerated in CI)</li>
 <li><code>15434d4</code> chore: stop tracking generated projects.de.md (regenerated in CI)</li>
-<li><code>41e34c2</code> fix: correct project descriptions, blog event dates, dead CV links</li>
 </ul>
 <p>The site continues to sync automatically with GitHub (projects) and ORCID (publications).</p>
 <p><a rel="external" href="https://github.com/CGutt-hub/5ha99y">View source on GitHub →</a></p>
@@ -120,7 +121,7 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2026 Çağatay Özcan Jagiello Gutt</p>
+                <p>&copy;&nbsp;2026 Çağatay Özcan Jagiello Gutt</p>
                 <p class="footer-tech">Built with <a href="https://www.getzola.org/" target="_blank" rel="noopener">Zola</a> · Last build: 2026-12-19</p>
             </div>
         </div>
@@ -146,6 +147,17 @@
         
         function updateThemeIcon(theme) {
             themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        // Mobile navigation (hamburger)
+        const navToggle = document.querySelector('.nav-toggle');
+        const mainNav = document.getElementById('main-nav');
+        if (navToggle && mainNav) {
+            navToggle.addEventListener('click', () => {
+                const open = mainNav.classList.toggle('open');
+                navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+                navToggle.textContent = open ? '✕' : '☰';
+            });
         }
 
         // Dropdown menu functionality (mobile-friendly)
