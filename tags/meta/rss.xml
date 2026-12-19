@@ -17,11 +17,11 @@
           <description xml:base="https://cgutt-hub.github.io/5ha99y/blog/website-update/">&lt;p&gt;This website has been updated with the following changes:&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;recent-changes&quot;&gt;Recent Changes&lt;&#x2F;h2&gt;
 &lt;ul&gt;
+&lt;li&gt;&lt;code&gt;454152d&lt;&#x2F;code&gt; fix: production hardening — layout&#x2F;pagesize, plot fallback, paper finder, tool p&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;29c9cae&lt;&#x2F;code&gt; Merge pull request #21 from CGutt-hub&#x2F;muse&#x2F;website-fixes-20261219&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;1a96db4&lt;&#x2F;code&gt; chore: stop tracking generated publications.de.md (regenerated in CI)&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;15434d4&lt;&#x2F;code&gt; chore: stop tracking generated projects.de.md (regenerated in CI)&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;41e34c2&lt;&#x2F;code&gt; fix: correct project descriptions, blog event dates, dead CV links&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;f411290&lt;&#x2F;code&gt; fix: remove corrupted duplicate loadPipelineViz + malformed template literal bre&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;p&gt;The site continues to sync automatically with GitHub (projects) and ORCID (publications).&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;5ha99y&quot;&gt;View source on GitHub →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;

@@ -1,4 +1,4 @@
-﻿/* ============================================
+/* ============================================
    Professional Dark Theme - Programmer Style
    ============================================ */
 
@@ -151,7 +151,9 @@ main {
 
 .content {
     flex: 1;
-    padding: 3rem 0;
+    padding: 0;
+    min-width: 0;
+    overflow-wrap: break-word;
 }
 
 /* ============================================
@@ -238,7 +240,7 @@ nav a:hover, nav a.active {
     opacity: 0;
     visibility: hidden;
     transform: translateY(-8px);
-    transition: all var(--transition-base);
+    transition: all var(--transition-normal);
     z-index: 1000;
 }
 
@@ -443,8 +445,15 @@ details[open] summary {
     border-bottom: 1px solid var(--border-primary);
 }
 
+details[open] {
+    padding-bottom: 1rem;
+}
 details > *:not(summary) {
-    padding: 1.25rem;
+    margin-left: 1.25rem;
+    margin-right: 1.25rem;
+}
+details > summary + * {
+    margin-top: 1rem;
 }
 
 /* ============================================
@@ -791,4 +800,48 @@ button:disabled {
     nav a {
         font-size: var(--font-size-xs);
     }
+}
+
+/* ============================================
+   Production hardening: media, tables, overflow
+   ============================================ */
+img, video, canvas, svg {
+    max-width: 100%;
+    height: auto;
+}
+table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    font-size: var(--font-size-sm);
+}
+th, td {
+    border: 1px solid var(--border-primary);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+}
+th { background: var(--bg-tertiary); color: var(--text-primary); }
+pre { max-width: 100%; }
+code { overflow-wrap: anywhere; }
+a:focus-visible, button:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible, summary:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+nav a.active {
+    color: var(--accent-primary);
+    border-bottom-color: var(--accent-primary);
+}
+@media (max-width: 768px) {
+    .dropdown-menu {
+        position: static;
+        min-width: 0;
+        box-shadow: none;
+        margin-top: 0.25rem;
+    }
+    .nav-dropdown { display: block; }
+    main { padding: 1.5rem 1rem; }
 }

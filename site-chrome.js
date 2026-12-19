@@ -1,0 +1,54 @@
+// Loads shared header/footer into static tool pages and wires up
+// theme toggle, dropdown and year AFTER insertion (scripts inside
+// innerHTML do not execute, so footer.html must not carry behaviour).
+(function () {
+    function initChrome() {
+        var year = document.querySelector('.current-year');
+        if (year) year.textContent = new Date().getFullYear();
+        var html = document.documentElement;
+        if (!html.getAttribute('data-theme')) {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            html.setAttribute('data-theme', saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+        }
+        var toggle = document.getElementById('theme-toggle');
+        var icon = document.querySelector('.theme-icon');
+        function paint() { if (icon) icon.textContent = html.getAttribute('data-theme') === 'dark' ? '☀️' : '🌙'; }
+        paint();
+        if (toggle && !toggle.dataset.wired) {
+            toggle.dataset.wired = '1';
+            toggle.addEventListener('click', function () {
+                var next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+                html.setAttribute('data-theme', next);
+                try { localStorage.setItem('theme', next); } catch (e) {}
+                paint();
+            });
+        }
+        document.querySelectorAll('.nav-dropdown').forEach(function (dropdown) {
+            var trigger = dropdown.querySelector('.dropdown-trigger');
+            if (!trigger || trigger.dataset.wired) return;
+            trigger.dataset.wired = '1';
+            trigger.addEventListener('click', function (e) {
+                e.preventDefault(); e.stopPropagation();
+                document.querySelectorAll('.nav-dropdown').forEach(function (o) { if (o !== dropdown) o.classList.remove('active'); });
+                dropdown.classList.toggle('active');
+            });
+        });
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.nav-dropdown')) {
+                document.querySelectorAll('.nav-dropdown').forEach(function (d) { d.classList.remove('active'); });
+            }
+        });
+    }
+    function load(url, id) {
+        var el = document.getElementById(id);
+        if (!el) return Promise.resolve();
+        return fetch(url).then(function (r) {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.text();
+        }).then(function (html) { el.innerHTML = html; }).catch(function (err) {
+            console.warn('Failed to load ' + url + ':', err);
+        });
+    }
+    Promise.all([load('../header.html', 'header-placeholder'), load('../footer.html', 'footer-placeholder')]).then(initChrome);
+})();

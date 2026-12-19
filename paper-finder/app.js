@@ -46,14 +46,16 @@ function safeOn(id, event, handler) {
 }
 
 function saveSettings() {
-    state.settings.openaiKey = document.getElementById('openai-key').value.trim();
-    state.settings.zoteroKey = document.getElementById('zotero-key').value.trim();
-    state.settings.zoteroUser = document.getElementById('zotero-user').value.trim();
-    state.settings.zoteroCollection = document.getElementById('zotero-collection').value;
+    const val = id => (document.getElementById(id)?.value || '').trim();
+    state.settings.openaiKey = val('openai-key');
+    state.settings.zoteroKey = val('zotero-key');
+    state.settings.zoteroUser = val('zotero-user');
+    state.settings.zoteroCollection = val('zotero-collection');
     
     localStorage.setItem('paperFinderSettings', JSON.stringify(state.settings));
     
     const status = document.getElementById('settings-status');
+    if (!status) return;
     status.textContent = '✓ settings saved';
     status.className = 'settings-status success';
     setTimeout(() => { status.className = 'settings-status'; }, 3000);
@@ -106,7 +108,7 @@ const SemanticScholar = {
                 .map(paper => this.normalizePaper(paper));
         } catch (error) {
             console.error('Semantic Scholar search failed:', error);
-            return [];
+            throw new Error(`Semantic Scholar: ${error.message}`);
         }
     },
     
@@ -161,7 +163,7 @@ const ArXiv = {
             return this.parseAtomFeed(text);
         } catch (error) {
             console.error('arXiv search failed:', error);
-            return [];
+            throw new Error(`arXiv: ${error.message} (the arXiv API does not send CORS headers, so browsers may block it)`);
         }
     },
     
@@ -203,6 +205,54 @@ const ArXiv = {
                 relevanceScore: 0,
             };
         });
+    }
+};
+
+/**
+ * OpenAlex API (CORS-enabled, no key needed) — reliable browser source
+ */
+const OpenAlex = {
+    BASE_URL: 'https://api.openalex.org/works',
+    async search(query, options = {}) {
+        const { limit = 30, yearStart, yearEnd, minCitations = 0 } = options;
+        const params = new URLSearchParams({
+            search: query,
+            'per-page': Math.min(limit, 50),
+            select: 'id,title,authorships,publication_year,cited_by_count,doi,primary_location,open_access,abstract_inverted_index,concepts',
+        });
+        const filters = [];
+        if (yearStart) filters.push(`from_publication_date:${yearStart}-01-01`);
+        if (yearEnd) filters.push(`to_publication_date:${yearEnd}-12-31`);
+        if (filters.length) params.set('filter', filters.join(','));
+        const response = await fetch(`${this.BASE_URL}?${params}`);
+        if (!response.ok) throw new Error(`OpenAlex: HTTP ${response.status}`);
+        const data = await response.json();
+        return (data.results || [])
+            .filter(w => (w.cited_by_count || 0) >= minCitations)
+            .map(w => ({
+                id: w.id,
+                title: w.title || '',
+                authors: (w.authorships || []).map(a => a.author?.display_name).filter(Boolean),
+                abstract: this.reconstructAbstract(w.abstract_inverted_index),
+                year: w.publication_year,
+                doi: w.doi ? w.doi.replace('https://doi.org/', '') : null,
+                arxivId: null,
+                url: w.doi || w.id,
+                pdfUrl: w.open_access?.oa_url || null,
+                source: 'openalex',
+                citations: w.cited_by_count || 0,
+                venue: w.primary_location?.source?.display_name || '',
+                fields: (w.concepts || []).slice(0, 5).map(c => c.display_name),
+                relevanceScore: 0,
+            }));
+    },
+    reconstructAbstract(index) {
+        if (!index) return '';
+        const words = [];
+        for (const [word, positions] of Object.entries(index)) {
+            for (const pos of positions) words[pos] = word;
+        }
+        return words.join(' ');
     }
 };
 
@@ -415,13 +465,14 @@ async function performSearch() {
         yearStart: parseInt(document.getElementById('year-start').value) || null,
         yearEnd: parseInt(document.getElementById('year-end').value) || null,
         minCitations: parseInt(document.getElementById('min-citations').value) || 0,
-        fields: Array.from(document.getElementById('fields').selectedOptions)
+        fields: Array.from(document.getElementById('fields')?.selectedOptions || [])
             .map(o => o.value)
             .filter(Boolean),
     };
     
-    const useSemanticScholar = document.getElementById('source-ss').checked;
-    const useArxiv = document.getElementById('source-arxiv').checked;
+    const useSemanticScholar = document.getElementById('source-ss')?.checked;
+    const useArxiv = document.getElementById('source-arxiv')?.checked;
+    const useOpenAlex = document.getElementById('source-openalex')?.checked;
     const aiRank = document.getElementById('ai-rank').checked;
     const aiRefine = document.getElementById('ai-refine').checked;
     const pdfOnly = document.getElementById('pdf-only').checked;
@@ -445,9 +496,27 @@ async function performSearch() {
     if (useArxiv) {
         searchPromises.push(ArXiv.search(searchQuery, options));
     }
-    
-    const results = await Promise.all(searchPromises);
-    let papers = results.flat();
+    if (useOpenAlex) {
+        searchPromises.push(OpenAlex.search(searchQuery, options));
+    }
+    if (searchPromises.length === 0) {
+        hideStatus();
+        displayResults([]);
+        setStatus('select at least one source', false);
+        return;
+    }
+    const settled = await Promise.allSettled(searchPromises);
+    const sourceErrors = settled.filter(r => r.status === 'rejected').map(r => r.reason.message);
+    let papers = settled.filter(r => r.status === 'fulfilled').flatMap(r => r.value);
+    if (sourceErrors.length) {
+        console.warn('Some sources failed:', sourceErrors);
+        if (papers.length === 0) {
+            hideStatus();
+            displayResults([]);
+            setStatus('search failed — ' + sourceErrors.join(' · '), false);
+            return;
+        }
+    }
     
     // Deduplicate by title
     const seen = new Set();

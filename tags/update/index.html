@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Update | Çağatay Özcan Jagiello Gutt</title>
-    <meta name="description" content="Cognitive Science Student (M.Sc.) &amp; Molecular Biologist (B.Sc.) | Artificial Consciousness, BCI &amp; HMI Research | Physiological Computing &amp; AI">
+    <meta name="description" content="Cognitive Science Student (M.Sc.) &amp;amp;amp; Molecular Biologist (B.Sc.) | Artificial Consciousness, BCI &amp;amp;amp; HMI Research | Physiological Computing &amp;amp;amp; AI">
     <link rel="canonical" href="https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;tags&#x2F;update&#x2F;">
     <meta property="og:title" content="Çağatay Özcan Jagiello Gutt">
     <meta property="og:description" content="Cognitive Science Student (M.Sc.) &amp; Molecular Biologist (B.Sc.) | Artificial Consciousness, BCI &amp; HMI Research | Physiological Computing &amp; AI">
@@ -14,7 +15,17 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Çağatay Özcan Jagiello Gutt">
     <meta name="twitter:description" content="Cognitive Science Student (M.Sc.) &amp; Molecular Biologist (B.Sc.) | Artificial Consciousness, BCI &amp; HMI Research | Physiological Computing &amp; AI">
+    <link rel="icon" type="image/svg+xml" href="https://cgutt-hub.github.io/5ha99y/favicon.svg">
     <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css">
+    <script>
+        // Apply saved/system theme before first paint (no flash, no wrong size shift)
+        (function() {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://cgutt-hub.github.io/5ha99y/blog/atom.xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,10 +59,13 @@
                 </nav>
             </div>
             <div class="header-right">
+
+                
+                
                 <div class="toggle-group">
-                    <a href="https://cgutt-hub.github.io/5ha99y" class="lang-link active">EN</a>
+                    <a href="https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y" class="lang-link active">EN</a>
                     <span class="toggle-separator">|</span>
-                    <a href="https://cgutt-hub.github.io/5ha99y/de/" class="lang-link ">DE</a>
+                    <a href="https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;de&#x2F;" class="lang-link ">DE</a>
                 </div>
                 <button id="theme-toggle" class="theme-switch" aria-label="Toggle theme">
                     <span class="theme-icon">☀️</span>
@@ -133,9 +147,7 @@
         const themeIcon = document.querySelector('.theme-icon');
         const html = document.documentElement;
         
-        // Check for saved theme preference or default to 'dark'
-        const savedTheme = localStorage.getItem('theme') || 'dark';
-        html.setAttribute('data-theme', savedTheme);
+        const savedTheme = html.getAttribute('data-theme') || 'dark';
         updateThemeIcon(savedTheme);
         
         themeToggle.addEventListener('click', () => {
@@ -143,7 +155,7 @@
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
             
             html.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
+            try { localStorage.setItem('theme', newTheme); } catch (e) {}
             updateThemeIcon(newTheme);
         });
         

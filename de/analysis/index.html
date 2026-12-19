@@ -3,8 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Çağatay Özcan Jagiello Gutt</title>
-    <meta name="description" content="Kognitionswissenschaft-Student (M.Sc.) &amp; Molekularbiologe (B.Sc.) | Künstliche Intelligenz, BCI &amp; HMI Forschung | Physiologisches Computing &amp; KI">
+
+    <title>Offene Daten | Çağatay Özcan Jagiello Gutt</title>
+    <meta name="description" content="Kognitionswissenschaft-Student (M.Sc.) &amp;amp;amp; Molekularbiologe (B.Sc.) | Künstliche Intelligenz, BCI &amp;amp;amp; HMI Forschung | Physiologisches Computing &amp;amp;amp; KI">
     <link rel="canonical" href="https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;de&#x2F;analysis&#x2F;">
     <meta property="og:title" content="Çağatay Özcan Jagiello Gutt">
     <meta property="og:description" content="Kognitionswissenschaft-Student (M.Sc.) &amp; Molekularbiologe (B.Sc.) | Künstliche Intelligenz, BCI &amp; HMI Forschung | Physiologisches Computing &amp; KI">
@@ -14,7 +15,17 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Çağatay Özcan Jagiello Gutt">
     <meta name="twitter:description" content="Kognitionswissenschaft-Student (M.Sc.) &amp; Molekularbiologe (B.Sc.) | Künstliche Intelligenz, BCI &amp; HMI Forschung | Physiologisches Computing &amp; KI">
+    <link rel="icon" type="image/svg+xml" href="https://cgutt-hub.github.io/5ha99y/favicon.svg">
     <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css">
+    <script>
+        // Apply saved/system theme before first paint (no flash, no wrong size shift)
+        (function() {
+            var saved = null;
+            try { saved = localStorage.getItem('theme'); } catch (e) {}
+            var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
     <link rel="alternate" type="application/atom+xml" title="Atom Feed" href="https://cgutt-hub.github.io/5ha99y/blog/atom.xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -48,10 +59,21 @@
                 </nav>
             </div>
             <div class="header-right">
+
+                
+                
+                    
+                        
+                        
+                    
+                        
+                        
+                    
+                
                 <div class="toggle-group">
-                    <a href="https://cgutt-hub.github.io/5ha99y" class="lang-link ">EN</a>
+                    <a href="https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;analysis&#x2F;" class="lang-link ">EN</a>
                     <span class="toggle-separator">|</span>
-                    <a href="https://cgutt-hub.github.io/5ha99y/de/" class="lang-link active">DE</a>
+                    <a href="https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;de&#x2F;analysis&#x2F;" class="lang-link active">DE</a>
                 </div>
                 <button id="theme-toggle" class="theme-switch" aria-label="Toggle theme">
                     <span class="theme-icon">☀️</span>
@@ -604,7 +626,9 @@ main {
 @media (max-width: 968px) {
     .analysis-sidebar {
         width: 280px;
+        min-width: 280px;
     }
+    .explorer-toggle { left: 280px; }
     
     .analysis-main {
         padding: 25px;
@@ -612,16 +636,15 @@ main {
 }
 
 @media (max-width: 768px) {
-    .analysis-layout {
-        margin: -10px;
-    }
-    
     .analysis-body {
         flex-direction: column;
+        height: auto !important;
+        overflow: visible;
     }
-    
+    .analysis-top-bar { padding: 1.25rem 1rem; }
     .analysis-sidebar {
         width: 100%;
+        min-width: 0;
         max-height: 350px;
         border-right: none;
         border-bottom: 1px solid var(--border-primary);
@@ -640,7 +663,12 @@ main {
     
     .plot-container {
         min-height: 300px;
+        height: 60vh !important;
     }
+    .trace-sidebar.open { width: min(340px, 92vw); min-width: 0; }
+    .trace-toggle.open { right: min(340px, 92vw); }
+    .explorer-toggle { left: auto; right: 0; border-radius: 6px 0 0 6px; }
+    .analysis-main { padding: 1rem; }
 }
 
 /* Rendered markdown styling for README display */
@@ -692,7 +720,7 @@ main {
             </div>
         </aside>
 
-        <main class="analysis-main">
+        <section class="analysis-main">
             <div id="empty-state" class="empty-state">
                 <h2>Select a plot from the sidebar</h2>
                 <p>Click on any analysis file to view its interactive visualization.</p>
@@ -701,7 +729,7 @@ main {
             <div id="download-all-section" class="download-all-section"></div>
             
             <div id="plot-displays"></div>
-        </main>
+        </section>
 
         <!-- Right sidebar: pipeline trace (toggle hidden until a trace is available) -->
         <div id="trace-toggle" class="trace-toggle" onclick="openPipelineNav()" title="Browse pipeline outputs" style="display:none">🔗 Outputs</div>
@@ -713,8 +741,8 @@ main {
 
 <script src="https://cdn.plot.ly/plotly-2.27.0.min.js" charset="utf-8"></script>
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<script src="https://cgutt-hub.github.io/5ha99y/analysis-page.js?v=1797652076"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cgutt-hub.github.io/5ha99y/analysis-page.js?v=1797652261"></script>
 <script>
 // Configure marked: open links in new tab
 const renderer = new marked.Renderer();
@@ -747,6 +775,7 @@ try {
 // Signal that hyparquet is fully ready before loading repo data
 window._hyparquetReady = true;
 // Now fetch repo list and init — guaranteed hyparquet is available
+window.ANALYSIS_FALLBACK_URL = 'https://cgutt-hub.github.io/5ha99y/data/analysis_plots.json';
 fetch('https://cgutt-hub.github.io/5ha99y/data/github.json')
     .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
     .then(data => {
@@ -777,8 +806,13 @@ function resizeAnalysisLayout() {
 
     const headerH = header.getBoundingClientRect().height;
     const topBarH = topBar ? topBar.getBoundingClientRect().height : 0;
-    // Body fills viewport minus the sticky header
-    const bodyH = window.innerHeight - headerH;
+    if (window.innerWidth <= 768) {
+        body.style.height = 'auto';
+        return;
+    }
+    // Body fills viewport minus sticky header AND the top bar above it,
+    // otherwise the page is taller than the viewport and sizes drift.
+    const bodyH = Math.max(420, window.innerHeight - headerH - topBarH);
     body.style.height = bodyH + 'px';
 
     // Plot container gets viewport minus: header + top-bar + plot-header + export-bar + padding
@@ -787,7 +821,7 @@ function resizeAnalysisLayout() {
     const plotHeaderH = plotHeader ? plotHeader.getBoundingClientRect().height : 0;
     const exportBarH  = exportBar  ? exportBar.getBoundingClientRect().height  : 0;
     const mainPadding = 64; // 2rem top + 2rem bottom at 16px
-    const containerH = bodyH - topBarH - plotHeaderH - exportBarH - mainPadding;
+    const containerH = bodyH - plotHeaderH - exportBarH - mainPadding;
     document.querySelectorAll('.plot-container').forEach(el => {
         el.style.height = Math.max(350, containerH) + 'px';
     });
@@ -825,8 +859,7 @@ function toggleTraceSidebar(forceOpen) {
 resizeAnalysisLayout();
 window.addEventListener('resize', resizeAnalysisLayout);
 
-// Re-run after a file loads (plot header/export bar change height)
-const _origLoadPlotFile = window.loadPlotFile;
+window.addEventListener('load', resizeAnalysisLayout);
 </script>
 
 
@@ -859,9 +892,7 @@ const _origLoadPlotFile = window.loadPlotFile;
         const themeIcon = document.querySelector('.theme-icon');
         const html = document.documentElement;
         
-        // Check for saved theme preference or default to 'dark'
-        const savedTheme = localStorage.getItem('theme') || 'dark';
-        html.setAttribute('data-theme', savedTheme);
+        const savedTheme = html.getAttribute('data-theme') || 'dark';
         updateThemeIcon(savedTheme);
         
         themeToggle.addEventListener('click', () => {
@@ -869,7 +900,7 @@ const _origLoadPlotFile = window.loadPlotFile;
             const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
             
             html.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
+            try { localStorage.setItem('theme', newTheme); } catch (e) {}
             updateThemeIcon(newTheme);
         });
         
