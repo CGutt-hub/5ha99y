@@ -68,6 +68,7 @@
         <p><em>Active development projects tracked via <a rel="external" href="https://github.com/CGutt-hub">GitHub</a>. My open backoffice for collaborative science.</em></p>
 <hr />
 <h3 id="emotiview">EmotiView</h3>
+<p>Master's thesis project on neural-autonomic synchrony in conscious emotional processing (EEG, fNIRS, ECG, EDA).</p>
 <p><strong>Language:</strong> Jupyter Notebook ⭐ 1<br />
 <strong>Last updated:</strong> 2026-08-18</p>
 <details>
@@ -140,6 +141,7 @@
 <p><a rel="external" href="https://github.com/CGutt-hub/EmotiView">View on GitHub →</a></p>
 <hr />
 <h3 id="distillwire">distillwire</h3>
+<p>Ambient news ticker and salience monitor: separates how loud a story is (salience) from how independently it is corroborated, with Fermi-decomposed forecast questions and Brier-scored calibration.</p>
 <p><strong>Language:</strong> Python<br />
 <strong>Last updated:</strong> 2026-11-23</p>
 <details>
@@ -151,41 +153,74 @@
 <h2 id="key-capabilities">Key Capabilities</h2>
 <ul>
 <li><strong>Multi-Stream Acquisition &amp; Auto-Discovery:</strong> Polls configured RSS/Atom feeds, web/teletext/radio URLs, and RF/SDR callbacks or endpoints across route modes (<code>auto</code>, <code>rf_and_web</code>, <code>web_only</code>, <code>rf_only</code>), with automatic network/RF probing, background web/RSS crawling (<code>scrape_web_for_news_sources</code>), and domain/URL approval or blocklists persisted in JSON.</li>
-<li><strong>Duplicate &amp; Echo Suppression:</strong> Detects redundant or echoed reports via lexical sequence similarity (<code>&gt;= 0.72</code>) and token cosine similarity (<code>&gt;= 0.78</code>), discounting echo evidential weight (<code>0.15x</code>) while preserving visibility in channel-spread metrics.</li>
-<li><strong>Fermi Decomposition &amp; Log-Odds Bayesian Updating:</strong> Synthesizes initial forecast probabilities across weighted conditional Fermi drivers and optional reference-class base rates in log-odds space (<code>ForecastQuestion.compute_fermi_prior</code>), applying sequential log-odds updates with <code>step_gain = 0.55</code> and archiving probability snapshots.</li>
+<li><strong>Corroboration Gate:</strong> Alerts require at least <code>min_origins_for_alert = 2</code> independent origin <em>channels</em> (non-echo, meaningful evidential weight). A single source — however loud, however often echoed — never alerts on its own; future-dated items are stored but never alert.</li>
+<li><strong>Hardened Fetching:</strong> Only public http(s) URLs are fetched (no loopback/private/link-local targets, no embedded credentials, redirect targets re-validated), responses are capped at 2 MiB, feeds are fetched in parallel with exponential backoff on failure, and discovery queries are rate-limited.</li>
+<li><strong>Duplicate &amp; Echo Suppression:</strong> Detects redundant or echoed reports via lexical sequence similarity (<code>&gt;= 0.78</code>) and token cosine similarity (<code>&gt;= 0.84</code>), discounting echo evidential weight (<code>0.25x</code>) while preserving visibility in channel-spread metrics.</li>
+<li><strong>Fermi Decomposition &amp; Log-Odds Bayesian Updating:</strong> Synthesizes initial forecast probabilities across weighted conditional Fermi drivers and optional reference-class base rates in log-odds space (<code>ForecastQuestion.compute_fermi_prior</code>), applying sequential log-odds updates with <code>step_gain = 0.80</code> and archiving probability snapshots.</li>
 <li><strong>Dual-Signal Gating, Shadow Logging &amp; Calibration:</strong> Separates broadcast <strong>Salience ($S$)</strong> from <strong>Corroboration Confidence ($C$)</strong>, modulates impact via a continuous <code>InterestProfile</code> multiplier, logs evaluations to SQLite (<code>newsticker_shadow.sqlite</code>) with <strong>Shadow Mode</strong> support, and computes post-resolution <strong>Brier scores</strong>.</li>
 <li><strong>Interactive PyQt5 Monitor &amp; Dynamic TTL Marquee:</strong> Provides real-time inspection of topic clusters, provenance states, evaluated items, and grounded excerpts alongside a continuous marquee strip (<code>TickerMarqueeWidget</code>) with queue-pressure and signal-strength-modulated time-to-live (TTL) expiration.</li>
 </ul>
 <hr />
 <h2 id="repository-layout">Repository Layout</h2>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>├── Newsticker.py            # Core claim/echo engine, Fermi/log-odds updater, source crawler, SQLite logger</span></span>
-<span class="giallo-l"><span>├── NewsTickerGui_2.py       # PyQt5 monitor UI, dynamic TTL marquee widget, source &amp; Fermi dialogs</span></span>
-<span class="giallo-l"><span>├── newsticker_registry.json # Persisted source config, crawl settings, candidate pool, and approval/block state</span></span>
-<span class="giallo-l"><span>└── newsticker_shadow.sqlite # SQLite audit log of evaluations, probabilities, and alert/shadow status</span></span>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>├── distillwire/             # Core engine package (stdlib-only)</span></span>
+<span class="giallo-l"><span>│   └── engine.py            # Claim/echo engine, Fermi/log-odds updater, crawler, SQLite logger</span></span>
+<span class="giallo-l"><span>├── desktop/</span></span>
+<span class="giallo-l"><span>│   └── NewsTickerGui.py     # PyQt5 monitor UI, dynamic TTL marquee, source &amp; Fermi dialogs</span></span>
+<span class="giallo-l"><span>├── android/                 # Android app (Chaquopy: same engine + WebView UI)</span></span>
+<span class="giallo-l"><span>├── Newsticker.py            # Compatibility shim (re-exports distillwire.engine)</span></span>
+<span class="giallo-l"><span>├── tests/                   # Headless test suite for the core engine (pytest/unittest)</span></span>
+<span class="giallo-l"><span>├── pyproject.toml           # Project metadata; core is stdlib-only, GUI/dev are extras</span></span>
+<span class="giallo-l"><span>└── requirements.txt         # GUI dependency (PyQt5)</span></span>
+<span class="giallo-l"></span>
+<span class="giallo-l"><span>Runtime files (created locally, git-ignored): `newsticker_registry.json`</span></span>
+<span class="giallo-l"><span>(persisted source config, crawl settings, candidate pool, approval/block</span></span>
+<span class="giallo-l"><span>state) and `newsticker_shadow.sqlite` (audit log of evaluations,</span></span>
+<span class="giallo-l"><span>probabilities, and alert/shadow status).</span></span>
 <span class="giallo-l"></span></code></pre>
 <hr />
 <h2 id="installation-execution">Installation &amp; Execution</h2>
 <h3 id="prerequisites">Prerequisites</h3>
 <ul>
 <li>Python 3.9+</li>
-<li><code>PyQt5</code> (required for <code>NewsTickerGui_2.py</code>; <code>Newsticker.py</code> uses the Python standard library)</li>
+<li><code>PyQt5</code> (required for the desktop GUI; the engine in <code>distillwire/</code> uses the Python standard library)</li>
 </ul>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">pip</span><span style="color: #A6E3A1;"> install PyQt5</span></span>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">pip</span><span style="color: #A6E3A1;"> install -r requirements.txt</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># or, with test tooling:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">pip</span><span style="color: #A6E3A1;"> install -e &quot;.[gui,dev]&quot;</span></span>
 <span class="giallo-l"></span></code></pre><h3 id="launching-the-monitor">Launching the Monitor</h3>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">python</span><span style="color: #A6E3A1;"> NewsTickerGui_2.py</span></span>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">python</span><span style="color: #A6E3A1;"> desktop/NewsTickerGui.py</span></span>
 <span class="giallo-l"></span></code></pre>
 <p>To syntax-check both modules without launching the GUI:</p>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">python</span><span style="color: #A6E3A1;"> -m py_compile Newsticker.py NewsTickerGui_2.py</span></span>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">python</span><span style="color: #A6E3A1;"> -m py_compile distillwire/engine.py desktop/NewsTickerGui.py</span></span>
 <span class="giallo-l"></span></code></pre>
-<p>At startup, <code>NewsTickerGui_2.py</code> probes network and RF/antenna availability, enables auto-crawl/auto-approve on the source registry, runs an initial web/RSS discovery pass when online and not in <code>rf_only</code> mode, and starts background polling (<code>15s</code> interval) alongside manual claim ingestion and <code>poll now</code> triggers.</p>
+<p>At startup, the desktop GUI probes network and RF/antenna availability and starts background polling (<code>60s</code> interval, conditional GETs via ETag/Last-Modified) alongside manual claim ingestion and <code>poll now</code> triggers. Source discovery (auto-crawl) and auto-approval of discovered feeds are <strong>opt-in</strong>: they stay off until enabled in the source dialog, the user's saved choice is never overridden at startup, and auto-discovered feeds start at a probation source weight (<code>0.35</code>) instead of the curated-feed default (<code>0.75</code>).</p>
+<hr />
+<h2 id="android-app">Android App</h2>
+<p>The Android app reuses the exact same engine (<code>distillwire/engine.py</code>,
+copied into the build tree by the <code>syncEngine</code> Gradle task — no fork)
+via <a rel="external" href="https://chaquo.com/chaquopy/">Chaquopy</a>, with a WebView UI:
+feed polling (BBC/NYT/Al Jazeera defaults), topic clusters ranked by
+Power Level Ψ, marquee alerts gated on ≥2 independent channels,
+manual claim ingestion, and the source list.</p>
+<h3 id="build">Build</h3>
+<p>Requirements: JDK 17, Android SDK (platform 35, build-tools 35),
+Python 3.12 on the build machine (<code>buildPython</code> must match the app
+Python version), Gradle 8.9.</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #F38BA8;font-style: italic;">cd</span><span style="color: #A6E3A1;"> android</span></span>
+<span class="giallo-l"><span style="color: #F38BA8;font-style: italic;">echo</span><span style="color: #A6E3A1;"> &quot;sdk.dir=/path/to/android-sdk&quot;</span><span style="color: #94E2D5;"> &gt;</span><span style="color: #A6E3A1;"> local.properties</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">gradle</span><span style="color: #A6E3A1;"> assembleDebug</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># APK: app/build/outputs/apk/debug/app-debug.apk</span></span></code></pre>
+<p>The debug APK is signed with the debug key and can be sideloaded
+(allow "install unknown apps" for your file manager/browser).
+<code>arm64-v8a</code> only, minSdk 26.</p>
 <hr />
 <h2 id="1-architecture-modeling-principles">1. Architecture &amp; Modeling Principles</h2>
 <p>The system transforms an asynchronous stream of textual observations into auditable, excerpt-grounded ticker alerts through five stages:</p>
 <ol>
-<li><strong>Provenance-Preserving Ingestion:</strong> Each observation records item ID, channel identity, frequency/transmission band, source reliability weight, transcription confidence, timestamp, payload text, and optional metadata.</li>
+<li><strong>Provenance-Preserving Ingestion:</strong> Each observation records item ID, channel identity, frequency/transmission band, source reliability weight, transcription confidence, timestamp, payload text, and optional metadata. Feed items carry their <code>pubDate</code>/<code>published</code> time, GUID, and link when present — old items do not look fresh, and deduplication keys on the GUID.</li>
 <li><strong>Claim Parsing &amp; Echo Attribution:</strong> <code>default_claim_parser</code> extracts certainty, directional signal, normalized tokens, and top topics, while <code>_detect_echo</code> checks prior cluster evidence to distinguish novel origins from echoes.</li>
-<li><strong>Dynamic Topic Clustering:</strong> <code>_match_or_create_cluster</code> matches claims against existing clusters via token cosine similarity (<code>&gt;= 0.24</code>) or creates a new cluster with inferred domain (<code>maritime</code>, <code>infrastructure</code>, <code>geopolitics</code>, <code>general</code>) and regime (<code>baseline</code>, <code>elevated</code>) tags and an attached <code>ForecastQuestion</code>.</li>
-<li><strong>Fermi Prior &amp; Log-Odds Sequential Updating:</strong> Active forecast questions combine conditional driver probabilities and optional base rates in log-odds space and update sequentially (<code>step_gain = 0.55</code>) as weighted directional evidence arrives.</li>
+<li><strong>Dynamic Topic Clustering:</strong> <code>_match_or_create_cluster</code> matches claims against existing clusters via token cosine similarity (<code>&gt;= 0.22</code>) or creates a new cluster with inferred domain (<code>maritime</code>, <code>infrastructure</code>, <code>geopolitics</code>, <code>general</code>) and regime (<code>baseline</code>, <code>elevated</code>) tags and an attached <code>ForecastQuestion</code>.</li>
+<li><strong>Fermi Prior &amp; Log-Odds Sequential Updating:</strong> Active forecast questions combine conditional driver probabilities and optional base rates in log-odds space and update sequentially (<code>step_gain = 0.80</code>) as weighted directional evidence arrives.</li>
 <li><strong>Dual-Signal Evaluation &amp; Gated Emission:</strong> Salience, unexpectedness, time-decayed accumulation, and corroboration confidence are computed independently, modulated by <code>InterestProfile</code> relevance, and gated by cooldown windows, alert thresholds, and Shadow Mode.</li>
 </ol>
 <hr />
@@ -193,7 +228,7 @@
 <p>Consider a temporally ordered sequence of observations arriving at timestamps $t_1 \le t_2 \le \dots \le t_n$, where observation $i$ is defined as:</p>
 <p>$$x_i = \big(c_i,, b_i,, w^{\text{src}}_i,, t_i,, \tau_i,, \gamma_i\big)$$</p>
 <ul>
-<li>$c_i \in \mathcal{C}$: channel or source identifier, with $|\mathcal{C}| = N_c$ total monitored channels (<code>8</code> in <code>build_production_engine()</code>).</li>
+<li>$c_i \in \mathcal{C}$: channel or source identifier, with $|\mathcal{C}| = N_c$ total monitored channels (<code>4</code> in <code>build_production_engine()</code>).</li>
 <li>$b_i$: transmission band or medium (e.g., <code>shortwave</code>, <code>teletext</code>, <code>rss</code>, <code>vhf</code>, <code>navtex</code>, <code>web-sdr</code>).</li>
 <li>$w^{\text{src}}_i \in [0.05, 0.95]$: reliability weight assigned to channel $c_i$.</li>
 <li>$t_i$: observation timestamp.</li>
@@ -202,7 +237,7 @@
 </ul>
 <p>From $\gamma_i$, <code>default_claim_parser</code> produces:</p>
 <ul>
-<li>Certainty category $\kappa_i \in {\text{confirmed}, \text{reported}, \text{speculative}}$ with multiplier $\mu_{\text{cert}}(\kappa_i) \in {1.00, 0.78, 0.45}$.</li>
+<li>Certainty category $\kappa_i \in {\text{confirmed}, \text{reported}, \text{speculative}}$ with multiplier $\mu_{\text{cert}}(\kappa_i) \in {1.00, 0.85, 0.55}$.</li>
 <li>Directional signal $d_i \in [-1, 1]$, computed from positive escalation/disruption indicators (<code>+0.45</code> each) minus negative de-escalation/restoration indicators (<code>-0.45</code> each), clamped to $[-1.0, 1.0]$.</li>
 <li>Verbatim/truncated excerpt $e_i$ (up to 180 characters), token <code>Counter</code>, and extracted topic keywords.</li>
 </ul>
@@ -210,9 +245,9 @@
 <h2 id="3-echo-detection-evidential-weighting">3. Echo Detection &amp; Evidential Weighting</h2>
 <h3 id="3-1-echo-criterion">3.1 Echo Criterion</h3>
 <p>For an observation $i$ assigned to cluster $k$ with prior evidence set $\mathcal{E}<em>k$, pairwise lexical sequence similarity <code>SequenceMatcher</code> ratio $r</em>{\text{seq}}(\gamma_i, \gamma_j)$ (on the first 240 lowercase characters) and token cosine similarity $s_{\cos}(\mathbf{v}_i, \mathbf{v}_j)$ are evaluated against $j \in \mathcal{E}<em>k$. Observation $i$ is classified as an echo ($\mathbb{I}</em>{\text{echo}}(i) = 1$) if:</p>
-<p>$$\max_{j \in \mathcal{E}<em>k} r</em>{\text{seq}}(\gamma_i, \gamma_j) \ge 0.72 \quad \lor \quad \max_{j \in \mathcal{E}<em>k} s</em>{\cos}(\mathbf{v}_i, \mathbf{v}_j) \ge 0.78$$</p>
+<p>$$\max_{j \in \mathcal{E}<em>k} r</em>{\text{seq}}(\gamma_i, \gamma_j) \ge 0.78 \quad \lor \quad \max_{j \in \mathcal{E}<em>k} s</em>{\cos}(\mathbf{v}_i, \mathbf{v}_j) \ge 0.84$$</p>
 <p>When $\mathbb{I}<em>{\text{echo}}(i) = 1$, item $i$ inherits the origin identifier $o_i = o</em>{j^*}$ of its closest match; otherwise $o_i = i$. The independence multiplier is:</p>
-<p>$$\mu_{\text{indep}}(i) = \begin{cases} 0.15, &amp; \text{if } \mathbb{I}_{\text{echo}}(i) = 1 \ 1.00, &amp; \text{otherwise.} \end{cases}$$</p>
+<p>$$\mu_{\text{indep}}(i) = \begin{cases} 0.25, &amp; \text{if } \mathbb{I}_{\text{echo}}(i) = 1 \ 1.00, &amp; \text{otherwise.} \end{cases}$$</p>
 <h3 id="3-2-evidential-weight">3.2 Evidential Weight</h3>
 <p>The evidential weight $W_i \ge 0$ of observation $i$ is:</p>
 <p>$$W_i = w^{\text{src}}<em>i \cdot \tau_i \cdot \mu</em>{\text{cert}}(\kappa_i) \cdot \mu_{\text{indep}}(i)$$</p>
@@ -225,9 +260,9 @@
 <p>(If total driver weight is zero, <code>compute_fermi_prior()</code> averages driver probabilities directly; if there are no drivers, it defaults to <code>0.45</code>.)</p>
 <p>When a reference-class base rate $p^{\text{base}}<em>k \in [0.01, 0.99]$ is set with weight $w</em>{\text{base}} \in [0, 0.90]$, the Fermi prior blends base rate and driver log-odds:</p>
 <p>$$p^{(0)}<em>k = \operatorname{clip}!\Big(\sigma!\big(w</em>{\text{base}} \operatorname{logit}(p^{\text{base}}<em>k) + (1 - w</em>{\text{base}}) z^{\text{drv}}_k\big),, 0.01,, 0.99\Big)$$</p>
-<p>In <code>NewsTickerGui_2.py</code>, saving changes in <code>FermiForecastDialog</code> resets probability to the new Fermi prior only when the cluster has no stored evidence yet (<code>reset_probability=not has_evidence</code>), preserving prior evidence updates on active clusters.</p>
+<p>In the desktop GUI, saving changes in <code>FermiForecastDialog</code> resets probability to the new Fermi prior only when the cluster has no stored evidence yet (<code>reset_probability=not has_evidence</code>), preserving prior evidence updates on active clusters.</p>
 <h3 id="4-2-sequential-log-odds-update">4.2 Sequential Log-Odds Update</h3>
-<p>When an unresolved forecast is attached at timestamp $t_i$, the pre-update probability $p^{\text{prior}}_k \in [0.01, 0.99]$ is recorded and updated with <code>step_gain</code> $\alpha = 0.55$:</p>
+<p>When an unresolved forecast is attached at timestamp $t_i$, the pre-update probability $p^{\text{prior}}_k \in [0.01, 0.99]$ is recorded and updated with <code>step_gain</code> $\alpha = 0.80$:</p>
 <p>$$z^{\text{post}}_k = \operatorname{logit}(p^{\text{prior}}_k) + \alpha , d_i , W_i$$</p>
 <p>$$p^{\text{post}}_k = \operatorname{clip}!\big(\sigma(z^{\text{post}}_k),, 0.01,, 0.99\big)$$</p>
 <p>Each update appends a <code>ForecastSnapshot</code> to <code>fc.history</code>.</p>
@@ -238,14 +273,14 @@
 <p>Let $\mathcal{C}<em>{6\text{h}}(k, t)$ and $\mathcal{C}</em>{1\text{h}}(k, t)$ denote the sets of unique channels with evidence in cluster $k$ during $[t - 6\text{h}, t]$ and $[t - 1\text{h}, t]$:</p>
 <p>$$S(k, t) = \operatorname{clip}!\left(0.55 \frac{|\mathcal{C}<em>{6\text{h}}(k, t)|}{N_c} + 0.65 \frac{|\mathcal{C}</em>{1\text{h}}(k, t)|}{N_c},; 0.0,; 1.0\right)$$</p>
 <h3 id="5-2-unexpectedness-u">5.2 Unexpectedness ($U$)</h3>
-<p>Unexpectedness scales the single-step probability shift relative to <code>0.20</code>:</p>
-<p>$$U_i = \begin{cases} \operatorname{clip}!\left(\dfrac{|p^{\text{post}}_k - p^{\text{prior}}_k|}{0.20},; 0.0,; 1.0\right), &amp; \text{if } p^{\text{prior}}_k \text{ and } p^{\text{post}}_k \text{ exist} \ 0.0, &amp; \text{otherwise.} \end{cases}$$</p>
+<p>Unexpectedness scales the single-step probability shift relative to <code>0.15</code>:</p>
+<p>$$U_i = \begin{cases} \operatorname{clip}!\left(\dfrac{|p^{\text{post}}_k - p^{\text{prior}}_k|}{0.15},; 0.0,; 1.0\right), &amp; \text{if } p^{\text{prior}}_k \text{ and } p^{\text{post}}_k \text{ exist} \ 0.0, &amp; \text{otherwise.} \end{cases}$$</p>
 <h3 id="5-3-time-decayed-accumulation-a">5.3 Time-Decayed Accumulation ($A$)</h3>
-<p>Define outcome openness $\mathcal{O}_k(p) = 1.0$ if $p$ is <code>None</code> or $0.03 &lt; p &lt; 0.97$, and $0.25$ otherwise. With a $36\text{-hour}$ exponential decay constant and saturation denominator <code>1.4</code>:</p>
-<p>$$A(k, t) = \operatorname{clip}!\left(\mathcal{O}<em>k(p) \left[1 - \exp!\left(-\frac{1}{1.4} \sum</em>{j \in \mathcal{E}_k,, t_j \le t} W_j \exp!\left(-\frac{\max(0, t - t_j)}{36\text{h}}\right)\right)\right],; 0.0,; 1.0\right)$$</p>
+<p>Define outcome openness $\mathcal{O}_k(p) = 1.0$ if $p$ is <code>None</code> or $0.03 &lt; p &lt; 0.97$, and $0.25$ otherwise. With a $36\text{-hour}$ exponential decay constant and saturation denominator <code>1.1</code>:</p>
+<p>$$A(k, t) = \operatorname{clip}!\left(\mathcal{O}<em>k(p) \left[1 - \exp!\left(-\frac{1}{1.1} \sum</em>{j \in \mathcal{E}_k,, t_j \le t} W_j \exp!\left(-\frac{\max(0, t - t_j)}{36\text{h}}\right)\right)\right],; 0.0,; 1.0\right)$$</p>
 <h3 id="5-4-corroboration-confidence-c-provenance-classification">5.4 Corroboration Confidence ($C$) &amp; Provenance Classification</h3>
-<p>Let $\mathcal{I}_k \subseteq \mathcal{E}_k$ denote non-echo origin items (<code>not ev.is_echo</code>) with $W_j \ge 0.20$, and let $\bar{q}_k$ be the mean of $\operatorname{clamp}(w^{\text{src}}_j, 0.05, 0.95) \cdot \operatorname{clamp}(\tau_j, 0.0, 1.0)$ over $j \in \mathcal{I}_k$ (or <code>0.10</code> if $\mathcal{I}_k$ is empty). Confidence is:</p>
-<p>$$C(k, t) = \operatorname{clip}!\left(\big(1 - e^{-|\mathcal{I}_k|/2}\big)\big(0.40 + 0.60,\bar{q}_k\big),; 0.0,; 1.0\right)$$</p>
+<p>Let $\mathcal{I}_k \subseteq \mathcal{E}_k$ denote non-echo origin items (<code>not ev.is_echo</code>) with $W_j \ge 0.15$, and let $\bar{q}_k$ be the mean of $\operatorname{clamp}(w^{\text{src}}_j, 0.05, 0.95) \cdot \operatorname{clamp}(\tau_j, 0.0, 1.0)$ over $j \in \mathcal{I}_k$ (or <code>0.25</code> if $\mathcal{I}_k$ is empty). Confidence is:</p>
+<p>$$C(k, t) = \operatorname{clip}!\left(\big(1 - e^{-|\mathcal{I}_k|/1.4}\big)\big(0.50 + 0.50,\bar{q}_k\big),; 0.0,; 1.0\right)$$</p>
 <p>Provenance classification (<code>_compute_confidence</code>) assigns one of five labels based on origin count, quality, directional disagreement ($d_j &gt; 0.2$ and $d_m &lt; -0.2$ among origins with $|\mathcal{I}_k| \ge 2$), confidence, and surge threshold $\theta_S$:</p>
 <ul>
 <li><strong>DISPUTED:</strong> Opposing directional signals across $|\mathcal{I}_k| \ge 2$ origin items.</li>
@@ -257,18 +292,18 @@
 <h3 id="5-5-interest-modulation-power-level-psi">5.5 Interest Modulation &amp; Power Level ($\Psi$)</h3>
 <p>For interest score $\eta_i \in [0, 1]$ from <code>InterestProfile.score_text</code>:</p>
 <p>$$\mu_{\text{int}}(\eta_i) = \begin{cases} 1.0 - (1.0 - m_{\text{out}}),\operatorname{clip}!\big(2(0.50 - \eta_i),, 0.0,, 1.0\big), &amp; \text{if } \eta_i &lt; 0.50 \ 1.0 + (m_{\text{in}} - 1.0),\operatorname{clip}!\big(2(\eta_i - 0.50),, 0.0,, 1.0\big), &amp; \text{if } \eta_i \ge 0.50. \end{cases}$$</p>
-<p>With effective impact $I^{\text{eff}}<em>{k,i} = I_k \cdot \mu</em>{\text{int}}(\eta_i)$ (default impact <code>0.45</code> if no forecast is attached), composite <strong>Power Level</strong> is:</p>
-<p>$$\Psi_i = I^{\text{eff}}_{k,i} \Big(0.45,S(k, t_i) + 0.55,U_i,C(k, t_i) + 0.45,A(k, t_i),C(k, t_i)\Big)$$</p>
+<p>With effective impact $I^{\text{eff}}<em>{k,i} = I_k \cdot \mu</em>{\text{int}}(\eta_i)$ (default impact <code>0.50</code> if no forecast is attached), composite <strong>Power Level</strong> is:</p>
+<p>$$\Psi_i = I^{\text{eff}}_{k,i} \Big(0.50,S(k, t_i) + 0.55,U_i,C(k, t_i) + 0.45,A(k, t_i),C(k, t_i)\Big)$$</p>
 <hr />
 <h2 id="6-alert-gating-dynamic-ttl-shadow-logging-calibration">6. Alert Gating, Dynamic TTL, Shadow Logging &amp; Calibration</h2>
 <h3 id="6-1-trigger-set-cooldown-emission-rule">6.1 Trigger Set, Cooldown &amp; Emission Rule</h3>
 <p>Three trigger conditions are checked at each ingestion:</p>
 <ul>
-<li><code>rapid_broadcast_surge</code>: $S \ge \theta_S$ (<code>0.62</code> default)</li>
-<li><code>unexpected_development</code>: $U_i,C(k, t_i) \ge 0.18$</li>
-<li><code>sustained_accumulation</code>: $A(k, t_i),C(k, t_i) \ge 0.28$</li>
+<li><code>rapid_broadcast_surge</code>: $S \ge \theta_S$ (<code>0.45</code> default)</li>
+<li><code>unexpected_development</code>: $U_i,C(k, t_i) \ge 0.14$</li>
+<li><code>sustained_accumulation</code>: $A(k, t_i),C(k, t_i) \ge 0.20$</li>
 </ul>
-<p>A cooldown window of <code>cooldown_sec = 120.0s</code> since <code>cluster.last_alert_at</code> suppresses repeated alerts unless <code>rapid_broadcast_surge</code> or <code>unexpected_development</code> is triggered. Outside cooldown (or when overridden), an alert is emitted when $\Psi_i \ge \theta_{\Psi}$ (<code>0.36</code> default), <code>rapid_broadcast_surge</code> is triggered, or <code>unexpected_development</code> is triggered—provided <code>shadow_mode</code> is <code>False</code>. Emitted alerts format as:</p>
+<p>A cooldown window of <code>cooldown_sec = 60.0s</code> since <code>cluster.last_alert_at</code> suppresses repeated alerts unless <code>rapid_broadcast_surge</code> or <code>unexpected_development</code> is triggered. Two hard gates apply before any of this: at least <code>min_origins_for_alert</code> (default <code>2</code>) independent origin channels must support the cluster, and the item must not be future-dated beyond clock-skew tolerance. Outside cooldown (or when overridden), an alert is emitted when $\Psi_i \ge \theta_{\Psi}$ (<code>0.20</code> default), <code>rapid_broadcast_surge</code> is triggered, or <code>unexpected_development</code> is triggered—provided <code>shadow_mode</code> is <code>False</code>. Emitted alerts format as:</p>
 <p><code>[{provenance_tag} · Ψ={power_level:.2f} P={posterior_prob:.0%}] {excerpt}</code></p>
 <h3 id="6-2-dynamic-marquee-time-to-live-ttl">6.2 Dynamic Marquee Time-to-Live (TTL)</h3>
 <p>In <code>TickerMarqueeWidget</code>, queued alerts expire dynamically according to queue length $Q$, alert power $\Psi_i$, and surge flag $\mathbb{I}<em>{\text{surge}}$, clamped to $[\text{TTL}</em>{\min}, \text{TTL}<em>{\max}] = [180\text{s}, 10800\text{s}]$ around $\text{TTL}</em>{\text{base}} = 1800\text{s}$:</p>
@@ -278,7 +313,12 @@
 <p>When <code>shadow_mode</code> is enabled, evaluations are written to the <code>evaluations</code> table in <code>newsticker_shadow.sqlite</code> without emitting live ticker alerts. Resolving a cluster's forecast question (<code>YES</code> / <code>NO</code> in <code>FermiForecastDialog</code> or <code>engine.resolve_question</code>) computes its <strong>Brier score</strong> and updates the window's <code>mean brier</code> readout:</p>
 <p>$$\text{BS} = (p - y)^2 \in [0, 1], \qquad y \in {0, 1}$$</p>
 <hr />
-<h2 id="7-extensions-methodological-refinements">7. Extensions &amp; Methodological Refinements</h2>
+<h2 id="7-tests">7. Tests</h2>
+<p>The core engine is covered by a headless suite (parser, fetcher hardening,
+echo/corroboration gating, Fermi prior, feed metadata, dedup, registry):</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">python</span><span style="color: #A6E3A1;"> -m pytest tests/</span></span>
+<span class="giallo-l"><span style="color: #9399B2;font-style: italic;"># or without pytest:</span></span>
+<span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">python</span><span style="color: #A6E3A1;"> -m unittest discover -s tests</span></span></code></pre><h2 id="8-extensions-methodological-refinements">8. Extensions &amp; Methodological Refinements</h2>
 <ul>
 <li><strong>Structured Claim Extraction:</strong> Replace keyword/regex heuristics in <code>default_claim_parser</code> with typed schema extraction (e.g., BAML or structured LLM outputs) or specialized domain lexicons.</li>
 <li><strong>Dense Semantic Representation:</strong> Augment token cosine similarity and <code>SequenceMatcher</code> ratios in <code>_match_or_create_cluster</code> and <code>_detect_echo</code> with dense embeddings for stronger paraphrase and cross-lingual matching.</li>
@@ -288,6 +328,7 @@
 <p><a rel="external" href="https://github.com/CGutt-hub/distillwire">View on GitHub →</a></p>
 <hr />
 <h3 id="analysistoolbox">AnalysisToolbox</h3>
+<p>Modular Nextflow framework for reproducible multimodal analysis pipelines (EEG, fNIRS, ECG, EDA).</p>
 <p><strong>Language:</strong> Python<br />
 <strong>Last updated:</strong> 2026-11-12</p>
 <details>
@@ -371,6 +412,7 @@ ORCID: https://orcid.org/0000-0002-1774-532X</p>
 <p><a rel="external" href="https://github.com/CGutt-hub/AnalysisToolbox">View on GitHub →</a></p>
 <hr />
 <h3 id="surveyworkbench">surveyWorkbench</h3>
+<p>Toolkit for the full survey lifecycle: design, deployment, data collection, and analysis.</p>
 <p><strong>Language:</strong> Python<br />
 <strong>Last updated:</strong> 2026-11-05</p>
 <details>
@@ -539,6 +581,7 @@ ORCID: https://orcid.org/0000-0002-1774-532X</p>
 <p><a rel="external" href="https://github.com/CGutt-hub/surveyWorkbench">View on GitHub →</a></p>
 <hr />
 <h3 id="5ha99y">5ha99y</h3>
+<p>This website: a Zola static site syncing projects from GitHub and publications from ORCID.</p>
 <p><strong>Language:</strong> JavaScript<br />
 <strong>Last updated:</strong> 2026-07-02</p>
 <details>
@@ -678,6 +721,7 @@ ORCID: https://orcid.org/0000-0002-1774-532X</p>
 <p><a rel="external" href="https://github.com/CGutt-hub/5ha99y">View on GitHub →</a></p>
 <hr />
 <h3 id="tvns-deviceplan">tVNS_deviceplan</h3>
+<p>Device plan for transcutaneous vagus nerve stimulation (tVNS).</p>
 <p><strong>Language:</strong> Unknown<br />
 <strong>Last updated:</strong> 2026-06-10</p>
 <details>
@@ -687,6 +731,7 @@ ORCID: https://orcid.org/0000-0002-1774-532X</p>
 <p><a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan">View on GitHub →</a></p>
 <hr />
 <h3 id="gitref">GitRef</h3>
+<p>Reference management with Git version control for literature.</p>
 <p><strong>Language:</strong> Python<br />
 <strong>Last updated:</strong> 2026-04-15</p>
 <details>
@@ -783,6 +828,7 @@ ORCID: https://orcid.org/0000-0002-1774-532X</p>
 <p><a rel="external" href="https://github.com/CGutt-hub/GitRef">View on GitHub →</a></p>
 <hr />
 <h3 id="labouraivolt">labourAIVolt</h3>
+<p>Volt-related project on labour and AI policy.</p>
 <p><strong>Language:</strong> Python<br />
 <strong>Last updated:</strong> 2026-03-18</p>
 <details>
@@ -1082,6 +1128,7 @@ Jobs to Computerisation?</em> Oxford Martin School Working Paper.</li>
 <p><a rel="external" href="https://github.com/CGutt-hub/labourAIVolt">View on GitHub →</a></p>
 <hr />
 <h3 id="paperfinder">paperFinder</h3>
+<p>Literature search and discovery tool for finding relevant papers.</p>
 <p><strong>Language:</strong> Python<br />
 <strong>Last updated:</strong> 2026-02-18</p>
 <details>

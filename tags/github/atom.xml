@@ -8,31 +8,6 @@
     <updated>2026-12-19T00:00:00+00:00</updated>
     <id>https://cgutt-hub.github.io/5ha99y/tags/github/atom.xml</id>
     <entry xml:lang="en">
-        <title>New Project: distillwire</title>
-        <published>2026-12-19T00:00:00+00:00</published>
-        <updated>2026-12-19T00:00:00+00:00</updated>
-        
-        <author>
-          <name>
-            
-              Unknown
-            
-          </name>
-        </author>
-        
-        <link rel="alternate" type="text/html" href="https://cgutt-hub.github.io/5ha99y/blog/new-project-distillwire/"/>
-        <id>https://cgutt-hub.github.io/5ha99y/blog/new-project-distillwire/</id>
-        
-        <content type="html" xml:base="https://cgutt-hub.github.io/5ha99y/blog/new-project-distillwire/">&lt;p&gt;A new project is now available in my &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&quot;&gt;GitHub backoffice&lt;&#x2F;a&gt;:&lt;&#x2F;p&gt;
-&lt;h2 id=&quot;distillwire&quot;&gt;distillwire&lt;&#x2F;h2&gt;
-&lt;p&gt;No description&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;strong&gt;Language:&lt;&#x2F;strong&gt; Python&lt;&#x2F;p&gt;
-&lt;p&gt;This project contains analysis pipelines, data, and documentation following my commitment to open and transparent science.&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;distillwire&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a href=&quot;&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
-</content>
-        
-    </entry>
-    <entry xml:lang="en">
         <title>Project Update: AnalysisToolbox</title>
         <published>2026-12-19T00:00:00+00:00</published>
         <updated>2026-12-19T00:00:00+00:00</updated>
@@ -51,14 +26,14 @@
         <content type="html" xml:base="https://cgutt-hub.github.io/5ha99y/blog/update-analysistoolbox/">&lt;p&gt;Recent activity in &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;AnalysisToolbox&quot;&gt;AnalysisToolbox&lt;&#x2F;a&gt;:&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;recent-commits&quot;&gt;Recent Commits&lt;&#x2F;h2&gt;
 &lt;ul&gt;
+&lt;li&gt;&lt;code&gt;8fea379&lt;&#x2F;code&gt; Merge pull request #2 from CGutt-hub&#x2F;muse&#x2F;atbx-perfektion-20261219&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;ca7fa2c&lt;&#x2F;code&gt; Container statt VM: Profile, Dockerfile&#x2F;Apptainer, Packaging-Fixes, CI&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;f9d6234&lt;&#x2F;code&gt; Add new processors and analyzers for mediation analysis and data processing&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;d421657&lt;&#x2F;code&gt; feat: Enhance t-test analyzer with one-sample tests and improved input handling&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;1321b58&lt;&#x2F;code&gt; Standardize signal emission across workflows and processes&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;350f0ac&lt;&#x2F;code&gt; Refactor workflows and processes for improved signal handling and finalization&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;02034d9&lt;&#x2F;code&gt; Add new utilities and processes for data discovery and finalization&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;p&gt;This project is actively maintained as part of my commitment to open and transparent science.&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;AnalysisToolbox&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a href=&quot;&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;AnalysisToolbox&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
 </content>
         
     </entry>
@@ -84,14 +59,39 @@
 &lt;li&gt;&lt;code&gt;e27bc6c&lt;&#x2F;code&gt; Deploy: Sync public files from private repository CGutt-hub&#x2F;EmotiViewPrivate@215&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;p&gt;This project is actively maintained as part of my commitment to open and transparent science.&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;EmotiView&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a href=&quot;&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;EmotiView&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>New Project: distillwire</title>
+        <published>2026-11-23T00:00:00+00:00</published>
+        <updated>2026-11-23T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://cgutt-hub.github.io/5ha99y/blog/new-project-distillwire/"/>
+        <id>https://cgutt-hub.github.io/5ha99y/blog/new-project-distillwire/</id>
+        
+        <content type="html" xml:base="https://cgutt-hub.github.io/5ha99y/blog/new-project-distillwire/">&lt;p&gt;A new project is now available in my &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&quot;&gt;GitHub backoffice&lt;&#x2F;a&gt;:&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;distillwire&quot;&gt;distillwire&lt;&#x2F;h2&gt;
+&lt;p&gt;Ambient news ticker and salience monitor: separates how loud a story is (salience) from how independently it is corroborated, with Fermi-decomposed forecast questions and Brier-scored calibration.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;strong&gt;Language:&lt;&#x2F;strong&gt; Python&lt;&#x2F;p&gt;
+&lt;p&gt;This project contains analysis pipelines, data, and documentation following my commitment to open and transparent science.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;distillwire&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
 </content>
         
     </entry>
     <entry xml:lang="en">
         <title>Project Update: surveyWorkbench</title>
-        <published>2026-12-19T00:00:00+00:00</published>
-        <updated>2026-12-19T00:00:00+00:00</updated>
+        <published>2026-11-20T00:00:00+00:00</published>
+        <updated>2026-11-20T00:00:00+00:00</updated>
         
         <author>
           <name>
@@ -114,7 +114,7 @@
 &lt;li&gt;&lt;code&gt;48b6ba6&lt;&#x2F;code&gt; Add sheet name sanitization for Excel export; ensure compliance with naming rule&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;p&gt;This project is actively maintained as part of my commitment to open and transparent science.&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;surveyWorkbench&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a href=&quot;&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;surveyWorkbench&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
 </content>
         
     </entry>
