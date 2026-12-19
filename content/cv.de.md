@@ -4,8 +4,6 @@ title = "Lebenslauf"
 
 *Berufserfahrung und Qualifikationen.*
 
-[PDF-Version herunterladen →](#) *(Demnächst verfügbar)*
-
 ---
 
 ## Bildung
@@ -34,8 +32,6 @@ title = "Lebenslauf"
 **Qualifikation:** Staatlich geprüfter Chemisch-technischer Assistent (CTA)
 
 **Schwerpunkt:** Chemische und naturwissenschaftliche Laborarbeit
-
-**Facharbeit:** *(Titel noch zu ergänzen)*
 
 ---
 
@@ -142,21 +138,17 @@ Deutsch (Muttersprache) · Englisch (Fließend)
 
 ### Masterarbeit
 **Neural-Autonome Synchronie und Verkörperte Integration**  
-M.Sc. Kognitionswissenschaft, Ruhr-Universität Bochum (2024)
+M.Sc. Kognitionswissenschaft, Ruhr-Universität Bochum (laufend)
 
-[PDF herunterladen →](#) *(Demnächst verfügbar)*
 
 ### Bachelorarbeit
 **Einfluss des Proteininhibitors Leupeptin auf funktionelle Inhibitoren der sauren Sphingomyelinase im Rahmen der Angiogenese**  
 B.Sc. Molekularbiologie, Westfälische Hochschule (2022) | Note: 2,6
 
-[PDF herunterladen →](#) *(Demnächst verfügbar)*
 
 ### Facharbeit
-***(Titel noch zu ergänzen)***  
 CTA-Ausbildung, Technische Berufliche Schule 1, Bochum (2017)
 
-[PDF herunterladen →](#) *(Demnächst verfügbar)*
 
 ---
 
@@ -172,7 +164,7 @@ Aktives Mitglied mit Fokus auf Politikentwicklung und datengesteuerter Entscheid
 - Arbeit an Rahmenbedingungen für transparente, zugängliche und gemeinschaftsgetriebene Systeme, die monopolistische Barrieren reduzieren und breite Teilhabe ermöglichen
 - Forschung und Entwurf von Policys, die offene Innovation fördern, Gatekeeping bekämpfen und Startup-Ökosysteme rund um kollaborative, offene Modelle unterstützen
 - Bearbeitung von Herausforderungen im Bereich Wirtschaft und Innovation mit besonderem Schwerpunkt auf Zugänglichkeit und wirtschaftlicher Gleichheit
-- Policy-Dokumente und Vorschläge *(Demnächst verfügbar - vorbehaltlich Genehmigung für öffentliche Transparenz)*
+- Policy-Dokumente und Vorschläge (in Vorbereitung; Veröffentlichung vorbehaltlich Genehmigung)
 
 **Datenanalyse & Evidenzbasierte Politik**
 - Durchführung quantitativer Datenanalysen zur Unterstützung evidenzbasierter Politikentscheidungen

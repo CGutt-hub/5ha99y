@@ -4,8 +4,6 @@ title = "Curriculum Vitae"
 
 *Professional experience and qualifications.*
 
-[Download PDF version →](#) *(Coming soon)*
-
 ---
 
 ## Education
@@ -34,8 +32,6 @@ title = "Curriculum Vitae"
 **Qualification:** State-certified Chemical Technical Assistant (CTA)
 
 **Focus Area:** Chemical and Natural Sciences Laboratory Work
-
-**Vocational Thesis:** *(Title to be added)*
 
 ---
 
@@ -142,21 +138,14 @@ German (Native) · English (Fluent)
 
 ### Master's Thesis
 **Neural-Autonomic Synchrony and Embodied Integration**  
-M.Sc. Cognitive Science, Ruhr University Bochum (2024)
-
-[Download PDF →](#) *(Coming soon)*
+M.Sc. Cognitive Science, Ruhr University Bochum (ongoing)
 
 ### Bachelor's Thesis
 **Einfluss des Proteininhibitors Leupeptin auf funktionelle Inhibitoren der sauren Sphingomyelinase im Rahmen der Angiogenese**  
 B.Sc. Molecular Biology, Westphalian University of Applied Sciences (2022) | Grade: 2.6
 
-[Download PDF →](#) *(Coming soon)*
-
 ### Vocational Thesis
-***(Title to be added)***  
 CTA Apprenticeship, Technische Berufliche Schule 1, Bochum (2017)
-
-[Download PDF →](#) *(Coming soon)*
 
 ---
 
@@ -172,7 +161,7 @@ Active member focused on policy development and data-driven decision-making for 
 - Working on frameworks for transparent, accessible, and community-driven systems that reduce monopolistic barriers and enable broad participation
 - Researching and drafting policies that foster open innovation, combat gatekeeping, and support startup ecosystems around collaborative, open models
 - Addressing challenges in the Economy and Innovation sector with particular emphasis on accessibility and economic equality
-- Policy documents and proposals *(Coming soon - pending approval for public transparency)*
+- Policy documents and proposals (in preparation; publication pending approval)
 
 **Data Analysis & Evidence-Based Policy**
 - Conducting quantitative data analysis to support evidence-based policy decisions
