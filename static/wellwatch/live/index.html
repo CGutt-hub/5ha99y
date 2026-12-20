@@ -19,8 +19,9 @@
         .mide-panel { background:var(--mide-bg); color:var(--mide-text); border:1px solid #2c2c2c; border-radius:12px; padding:1rem; margin:1rem 0; }
         .mide-panel h2, .mide-panel h3 { color:var(--mide-accent); margin-top:0; }
         .mide-meta { color:var(--mide-muted); font-size:.9em; }
-        .mide-sonar-wrap { display:flex; justify-content:center; }
-        canvas.mide-sonar, canvas.mide-trends { max-width:100%; height:auto; }
+        .mide-scatter-wrap { position:relative; display:flex; justify-content:center; }
+        canvas.mide-scatter, canvas.mide-trends { max-width:100%; height:auto; }
+        .mide-tooltip { position:absolute; pointer-events:none; background:#1a1a1a; color:var(--mide-text); border:1px solid var(--mide-accent); border-radius:8px; padding:.3rem .55rem; font-size:.85em; white-space:nowrap; z-index:2; }
         table.mide-table { width:100%; border-collapse:collapse; font-size:.95em; }
         table.mide-table th, table.mide-table td { text-align:left; padding:.45rem .5rem; border-bottom:1px solid #2c2c2c; vertical-align:top; }
         tr.too-deep td.depth { color:var(--mide-deep); font-weight:700; }
@@ -89,13 +90,13 @@
         .mide-sim input[type="range"] { flex:1 1 160px; min-width:0; accent-color:var(--mide-accent); }
         .mide-sim .mide-sim-out { font-size:1.05em; margin:.6rem 0 .2rem; }
         .mide-sim button { background:#1a1a1a; color:var(--mide-accent); border:1px solid #3a3a3a; border-radius:8px; padding:.35rem .65rem; font:inherit; cursor:pointer; margin:.15rem .3rem .15rem 0; }
-        /* Desktop HUD: sonar + trends side by side, dense table below.
+        /* Desktop HUD: scatter + trends side by side, dense table below.
            Mobile stays stacked in DOM order. */
         @media (min-width:1100px){
             .mide-live { display:grid; grid-template-columns:1fr 1fr; gap:0 1rem; align-items:start; }
             .mide-live > * { grid-column:1 / -1; min-width:0; }
             #mide-detail-panel { order:1; }
-            #mide-sonar-panel { grid-column:1; order:2; }
+            #mide-scatter-panel { grid-column:1; order:2; }
             #mide-trends-panel { grid-column:2; order:3; }
             #mide-list-panel { order:4; }
             .mide-panel { padding:.85rem; margin:.6rem 0; }
@@ -116,10 +117,10 @@
                 <div id="mide-detail">Loading…</div>
             </section>
 
-            <section class="mide-panel" id="mide-sonar-panel" aria-label="Sonar view of incentive wells">
-                <h2>Sonar</h2>
-                <div class="mide-sonar-wrap"><canvas class="mide-sonar" id="mide-sonar" width="560" height="560"></canvas></div>
-                <p class="mide-formula">r = 1 − P_escape (centre = trapped) · colour = verdict · label = A</p>
+            <section class="mide-panel" id="mide-scatter-panel" aria-label="Depth versus escape probability">
+                <h2>Depth vs escape</h2>
+                <div class="mide-scatter-wrap"><canvas class="mide-scatter" id="mide-scatter" width="640" height="440"></canvas><div class="mide-tooltip mide-hidden" id="mide-scatter-tip"></div></div>
+                <p class="mide-formula">x = A [band] · y = P_escape [band] · size = signals · colour = verdict · click → detail</p>
             </section>
 
             <section class="mide-panel" id="mide-list-panel" aria-label="All wells found">
@@ -159,7 +160,7 @@
                     <p><span class="mide-tag">Measured</span> Incentive-mechanic signals read from live internet sources discovered at measurement time — no predefined wells, categories or source list. Every well crystallised in the latest measurement is listed, no top-N cut. A GitHub Action re-measures every 30 minutes; this page polls every 60 seconds and updates in place. Wells form from the live signals each time, so one can disappear when its mechanic stops showing up — an honest absence, not missing data. Trend gaps stay gaps; nothing is interpolated.</p>
                     <p><span class="mide-tag">Proxy</span> Depth A is estimated from visible mechanic signals, not from observed behaviour: A = 2.6 × (0.30 prevalence + 0.25 intensity + 0.20 attention + 0.25 exposure breadth). Uncertainty bands are heuristics.</p>
                     <p><span class="mide-tag">Model</span> Escape probability P_escape follows the MiDe paper formulas (Kramers escape over the well barrier). ε = 50% is the normative Ethical Escape Velocity threshold from the MiDe paper, not a measured constant; the corresponding depth cap is A ≤ 0.878. The intervention simulation re-runs the same Kramers formula with the measured depth/width and the snapshot's parameters (σ, horizon T, ε shown in the simulator): an intervention is a change to the topology of the field — flatten the well (depth cap A_max), weaken the algorithmic pull θ, or switch the feed off part of the time (pauses). Simulated values never overwrite the measured ones.</p>
-                    <p><span class="mide-tag">Verdict</span> <strong>Red — dangerous:</strong> P_escape below ε (escape criterion missed), or health level “high concern”. <strong>Yellow — borderline:</strong> P_escape only just above ε (within 10 percentage points), or the uncertainty band crosses ε (band low end below 50%), or health level “concern”. <strong>Green — within criterion:</strong> P_escape at or above ε including its uncertainty band. In the sonar, distance from centre = 1 − P_escape (centre = trapped), colour = verdict, labels show A.</p>
+                    <p><span class="mide-tag">Verdict</span> <strong>Red — dangerous:</strong> P_escape below ε (escape criterion missed), or health level “high concern”. <strong>Yellow — borderline:</strong> P_escape only just above ε (within 10 percentage points), or the uncertainty band crosses ε (band low end below 50%), or health level “concern”. <strong>Green — within criterion:</strong> P_escape at or above ε including its uncertainty band. The scatter plots depth A (x) against P_escape (y) with uncertainty whiskers; background zones are the P_escape bands (red below ε, yellow ε…ε+10 pp, green above), the dashed vertical is the depth cap A = 0.878, point size = signal count, colour = full verdict (incl. health level, so a point can be red inside the yellow zone). It replaced an earlier sonar view whose angle carried no measured meaning — no angular semantics is invented here. Click a point for the well's detail page.</p>
                     <p><span class="mide-tag">Proxy / model</span> Hazard load H = Σ max(0, ε − P_escape) over all wells: how far the field as a whole falls short of the escape velocity criterion (H = 0 means every well lets at least ε out). Lethargy L = ½·(share of signals in too-deep wells) + ½·(1 − min P_escape): how strongly the field holds people in place, from 0 (everyone can leave) towards 1. Both are indices derived from the measurement, not behavioural measurements. Lethargy trend points exist only where signal shares were recorded.</p>
                     <p><span class="mide-tag">Assessment</span> Health notes and semantic readings are interpretations of the measurement, marked with their uncertainty — not clinical findings. Evidence name and semantic interpretation are separate layers; the alternative reading is shown where one exists.</p>
                     <p><span class="mide-tag">Use</span> Click a column header to sort (default: depth, deepest first; rank numbers follow the chosen order). Expand a row to investigate in place, or click a well's name for its detail page — a shareable deep link (<code>#well/&lt;id&gt;</code>) that updates in place when a new measurement arrives.</p>
@@ -177,35 +178,102 @@
         const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
         const pct = x => Math.round((x ?? 0) * 100) + '%';
 
-        function drawSonar(wells){
-            const cv = $('mide-sonar'), ctx = cv.getContext('2d');
-            const W = cv.width, C = W/2, R = W/2 - 46;
-            ctx.clearRect(0,0,W,W);
-            ctx.fillStyle = '#0f0f0f'; ctx.fillRect(0,0,W,W);
-            ctx.strokeStyle = '#333'; ctx.fillStyle = '#9a958a'; ctx.font = '12px sans-serif';
-            [0.25,0.5,0.75,1].forEach(f=>{
-                ctx.beginPath(); ctx.arc(C,C,R*f,0,Math.PI*2); ctx.stroke();
-                ctx.fillText('P_escape ' + Math.round((1-f)*100) + '%', C+4, C-R*f+14);
+        // Depth-vs-escape scatter. Both axes are measured/model
+        // quantities; no angular semantics is invented. Zones are
+        // P_escape bands, point colour is the full verdict.
+        let scatterPoints = [];  // {x,y,r,well} in canvas coords
+        function drawScatter(wells){
+            const cv = $('mide-scatter'), ctx = cv.getContext('2d');
+            const W = cv.width, H = cv.height;
+            const padL = 46, padR = 14, padT = 14, padB = 38;
+            const eps = modelParams().epsilon;
+            const maxA = Math.max(2.6, ...wells.map(w => w.depth_high ?? w.depth)) * 1.05;
+            const X = a => padL + (a / maxA) * (W - padL - padR);
+            const Y = p => H - padB - p * (H - padT - padB);
+            ctx.clearRect(0,0,W,H);
+            ctx.fillStyle = '#0f0f0f'; ctx.fillRect(0,0,W,H);
+            // P_escape zones: red < eps, yellow eps..eps+.10, green above
+            ctx.fillStyle = 'rgba(229,72,77,.13)';  ctx.fillRect(padL, Y(eps), W-padL-padR, Y(0)-Y(eps));
+            ctx.fillStyle = 'rgba(255,214,10,.10)'; ctx.fillRect(padL, Y(eps+0.10), W-padL-padR, Y(eps)-Y(eps+0.10));
+            ctx.fillStyle = 'rgba(127,176,105,.08)';ctx.fillRect(padL, Y(1), W-padL-padR, Y(eps+0.10)-Y(1));
+            ctx.font = '12px sans-serif';
+            // y grid + labels
+            [0,0.25,0.5,0.75,1].forEach(p=>{
+                ctx.strokeStyle = p === eps ? '#e5484d' : '#2c2c2c';
+                ctx.beginPath(); ctx.moveTo(padL,Y(p)); ctx.lineTo(W-padR,Y(p)); ctx.stroke();
+                ctx.fillStyle = '#9a958a'; ctx.textAlign = 'right';
+                ctx.fillText(Math.round(p*100)+'%', padL-6, Y(p)+4);
             });
-            ctx.beginPath(); ctx.moveTo(C-R,C); ctx.lineTo(C+R,C); ctx.moveTo(C,C-R); ctx.lineTo(C,C+R); ctx.stroke();
-            wells.forEach((w,i)=>{
-                const ang = (i / Math.max(wells.length,1)) * Math.PI*2 - Math.PI/2;
-                const dist = R * (1 - Math.min(Math.max(w.p_escape,0),1));
-                const x = C + Math.cos(ang)*dist, y = C + Math.sin(ang)*dist;
-                const rad = 10 + Math.min(w.depth,2.6) * 9;
-                ctx.beginPath(); ctx.arc(x,y,rad,0,Math.PI*2);
-                ctx.fillStyle = VERDICT_COLOR[verdictOf(w)];
-                ctx.fill();
+            ctx.fillStyle = '#e5484d'; ctx.textAlign = 'left';
+            ctx.fillText('ε = ' + pct(eps), padL+6, Y(eps)-6);
+            // x grid + labels
+            ctx.textAlign = 'center';
+            for (let a=0; a<=maxA; a+=0.5){
+                ctx.strokeStyle = '#242424';
+                ctx.beginPath(); ctx.moveTo(X(a),padT); ctx.lineTo(X(a),H-padB); ctx.stroke();
+                ctx.fillStyle = '#9a958a';
+                ctx.fillText(a.toFixed(1), X(a), H-padB+18);
+            }
+            ctx.fillText('depth A', (padL+W-padR)/2, H-6);
+            ctx.save(); ctx.translate(13,(padT+H-padB)/2); ctx.rotate(-Math.PI/2);
+            ctx.fillText('P_escape', 0, 0); ctx.restore();
+            // depth cap
+            ctx.strokeStyle = '#e07b2a'; ctx.setLineDash([5,5]);
+            ctx.beginPath(); ctx.moveTo(X(0.878),padT); ctx.lineTo(X(0.878),H-padB); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = '#e07b2a'; ctx.textAlign = 'left';
+            ctx.fillText('A cap 0.878', X(0.878)+5, padT+12);
+            scatterPoints = wells.map(w=>{
+                const x = X(w.depth), y = Y(Math.min(Math.max(w.p_escape,0),1));
+                const r = 7 + Math.min(13, Math.sqrt(w.n_items || 1) * 2.2);
+                // uncertainty whiskers (bands, where present)
+                ctx.strokeStyle = 'rgba(232,228,216,.55)'; ctx.lineWidth = 1.5;
+                if (typeof w.depth_low === 'number' && typeof w.depth_high === 'number'){
+                    ctx.beginPath(); ctx.moveTo(X(w.depth_low),y); ctx.lineTo(X(w.depth_high),y); ctx.stroke();
+                }
+                if (typeof w.p_escape_low === 'number' && typeof w.p_escape_high === 'number'){
+                    ctx.beginPath(); ctx.moveTo(x,Y(w.p_escape_low)); ctx.lineTo(x,Y(w.p_escape_high)); ctx.stroke();
+                }
+                ctx.lineWidth = 1;
+                ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+                ctx.fillStyle = VERDICT_COLOR[verdictOf(w)]; ctx.fill();
+                ctx.strokeStyle = '#0f0f0f'; ctx.stroke();
                 ctx.fillStyle = '#e8e4d8'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText(w.semantic_interpretation || w.evidence_name, x, y - rad - 6);
+                ctx.fillText(w.semantic_interpretation || w.evidence_name, x, y - r - 6);
                 ctx.font = '12px sans-serif'; ctx.fillStyle = '#9a958a';
-                ctx.fillText('A=' + w.depth.toFixed(2), x, y + rad + 16);
-                ctx.textAlign = 'left';
+                ctx.fillText('A=' + w.depth.toFixed(2) + ' · ' + pct(w.p_escape), x, y + r + 16);
+                return {x, y, r: Math.max(r,14), well: w};
             });
             if (!wells.length){
-                ctx.fillStyle = '#e8e4d8'; ctx.font = '15px sans-serif'; ctx.textAlign='center';
-                ctx.fillText('No incentive well crystallised in this measurement.', C, C);
+                ctx.fillStyle = '#e8e4d8'; ctx.font = '15px sans-serif'; ctx.textAlign = 'center';
+                ctx.fillText('No wells in this measurement.', W/2, H/2);
             }
+        }
+        function scatterHit(ev){
+            const cv = $('mide-scatter'), rect = cv.getBoundingClientRect();
+            const x = (ev.clientX - rect.left) * cv.width / rect.width;
+            const y = (ev.clientY - rect.top) * cv.height / rect.height;
+            return scatterPoints.find(pt => (x-pt.x)**2 + (y-pt.y)**2 <= pt.r**2) || null;
+        }
+        function wireScatter(){
+            const cv = $('mide-scatter'), tip = $('mide-scatter-tip');
+            cv.addEventListener('click', ev => {
+                const hit = scatterHit(ev);
+                if (hit) location.hash = '#well/' + encodeURIComponent(hit.well.concept_id || '');
+            });
+            cv.addEventListener('mousemove', ev => {
+                const hit = scatterHit(ev);
+                cv.style.cursor = hit ? 'pointer' : '';
+                if (!hit){ tip.classList.add('mide-hidden'); return; }
+                const w = hit.well, rect = cv.getBoundingClientRect();
+                tip.textContent = (w.semantic_interpretation || w.evidence_name) +
+                    ' · A=' + num(w.depth) + ' · P_escape ' + pct(w.p_escape) +
+                    ' · ' + (w.n_items ?? '–') + ' signals · ' + verdictOf(w);
+                tip.classList.remove('mide-hidden');
+                tip.style.left = (ev.clientX - rect.left + 12) + 'px';
+                tip.style.top = (ev.clientY - rect.top + 12) + 'px';
+            });
+            cv.addEventListener('mouseleave', () => tip.classList.add('mide-hidden'));
         }
 
         const num = (x, d=2) => (typeof x === 'number' && isFinite(x)) ? x.toFixed(d) : '–';
@@ -609,7 +677,7 @@
             const id = routeWellId();
             const show = !!id;
             $('mide-detail-panel').classList.toggle('mide-hidden', !show);
-            ['mide-sonar-panel','mide-list-panel','mide-trends-panel']
+            ['mide-scatter-panel','mide-list-panel','mide-trends-panel']
                 .forEach(pid => $(pid).classList.toggle('mide-hidden', show));
             if (!show) return;
             const w = wellsCache.find(x => x.concept_id === id);
@@ -757,7 +825,7 @@
             $('mide-status').textContent = statusText(latest);
             $('mide-source-info').textContent = latest.source_info || '';
             $('mide-wells-title').textContent = `Wells (${nWells})`;
-            drawSonar(wells);
+            drawScatter(wells);
             // Sort order, expanded wells, search term and verdict filter
             // all survive: they live in state / untouched controls.
             rerenderList();
@@ -793,6 +861,7 @@
 
         wireWellControls();
         wireSim();
+        wireScatter();
         loadData(true);
         setInterval(() => { if (!document.hidden) loadData(false); }, REFRESH_MS);
         document.addEventListener('visibilitychange', () => {
