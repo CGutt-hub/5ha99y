@@ -54,8 +54,12 @@
         .mide-badge.red { border-color:var(--mide-red); color:var(--mide-red); font-weight:700; }
         .mide-badge.yellow { border-color:var(--mide-yellow); color:var(--mide-yellow); font-weight:700; }
         .mide-badge.green { border-color:var(--mide-green); color:var(--mide-green); }
-        .mide-verdict-legend { display:flex; flex-direction:column; gap:.3rem; font-size:.92em; margin:.6rem 0; }
-        .mide-verdict-legend span::before { content:""; display:inline-block; width:.75em; height:.75em; border-radius:50%; margin-right:.45em; background:var(--c,#888); }
+        .mide-verdict-legend { display:flex; flex-wrap:wrap; gap:.35rem .9rem; font-size:.88em; margin:.5rem 0; color:var(--mide-muted); }
+        .mide-verdict-legend span::before { content:""; display:inline-block; width:.7em; height:.7em; border-radius:50%; margin-right:.35em; background:var(--c,#888); }
+        .mide-tag { display:inline-block; padding:.02rem .4rem; border:1px solid #3a3a3a; border-radius:999px; font-size:.75em; color:var(--mide-muted); vertical-align:middle; text-transform:uppercase; letter-spacing:.04em; }
+        details.mide-method summary { cursor:pointer; color:var(--mide-accent); font-weight:700; }
+        details.mide-method p { font-size:.92em; margin:.5rem 0; }
+        .mide-formula { font-family:ui-monospace,monospace; font-size:.88em; color:var(--mide-muted); margin:.35rem 0 0; }
         .mide-table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
         table.mide-sortable { min-width:660px; }
         table.mide-sortable th button { background:none; border:none; color:var(--mide-muted); font:inherit; font-weight:700; cursor:pointer; padding:.2rem .1rem; white-space:nowrap; }
@@ -104,7 +108,7 @@
     <main>
         <div class="content mide-live">
             <h1>wellwatch — Incentive Wells, Measured Live</h1>
-            <p>wellwatch identifies incentive wells that are too deep — and its simulations show what happens when you intervene. The social gravity field, measured from the live internet: which wells exist right now, how deep they are, and whether people can still get out. Interventions are changes to the topology of that field — flatten a well, weaken the pull, build in pauses — and the simulation makes their effect visible: does escape become realistic again? A GitHub Action re-measures every 30 minutes; this page shows the latest real measurement and the trend of every well over time. <a href="../">What is wellwatch?</a> The theory behind it is <a href="../../mide/">MiDe (Mindful Incentive Design)</a>.</p>
+            <p class="mide-meta">Live measurement · re-measured every 30 min · depth A / P_escape / verdict per well. <a href="../">What is wellwatch?</a> · <a href="../../mide/">MiDe theory</a> · <a href="#mide-method">Methodology ↓</a></p>
             <p class="mide-meta" id="mide-status">Loading latest measurement…</p>
 
             <section class="mide-panel mide-hidden" id="mide-detail-panel" aria-label="Well detail">
@@ -115,18 +119,17 @@
             <section class="mide-panel" id="mide-sonar-panel" aria-label="Sonar view of incentive wells">
                 <h2>Sonar</h2>
                 <div class="mide-sonar-wrap"><canvas class="mide-sonar" id="mide-sonar" width="560" height="560"></canvas></div>
-                <p class="mide-meta">Distance from centre = escape probability (centre = trapped). Colour = verdict: red dangerous (too deep), yellow borderline, green within criterion (see legend below). Ring labels show depth A.</p>
+                <p class="mide-formula">r = 1 − P_escape (centre = trapped) · colour = verdict · label = A</p>
             </section>
 
             <section class="mide-panel" id="mide-list-panel" aria-label="All wells found">
-                <h2 id="mide-wells-title">All wells found — expand to investigate</h2>
-                <p class="mide-meta">Every well crystallised in the latest measurement, deepest first — no top-N cut. Click a column header to sort (positions move with the chosen order; default: depth, deepest first). Expand a row to investigate in place, or click a well's name for its own detail page (shareable deep link).</p>
+                <h2 id="mide-wells-title">Wells</h2>
                 <div id="mide-hazard" aria-label="Hazard load and lethargy"></div>
                 <div class="mide-verdict-legend" aria-label="Colour legend">
-                    <span style="--c:#e5484d"><strong>Red — dangerous:</strong> too deep, escape probability P_escape below ε = 50% (escape criterion missed), or health level “high concern”.</span>
-                    <span style="--c:#ffd60a"><strong>Yellow — borderline:</strong> P_escape only just above ε (within 10 percentage points), or the uncertainty band crosses ε (band low end below 50%), or health level “concern”.</span>
-                    <span style="--c:#7fb069"><strong>Green — within criterion:</strong> P_escape at or above ε including its uncertainty band.</span>
-                    <span class="mide-meta">ε = 50% is the normative Ethical Escape Velocity threshold from the MiDe paper, not a measured constant.</span>
+                    <span style="--c:#e5484d" title="P_escape below ε, or health level high concern">red · P_escape &lt; ε</span>
+                    <span style="--c:#ffd60a" title="P_escape within 10 pp above ε, uncertainty band crosses ε, or health level concern">yellow · near ε</span>
+                    <span style="--c:#7fb069" title="P_escape at/above ε including uncertainty band">green · ≥ ε incl. band</span>
+                    <span>ε = 50%</span>
                 </div>
                 <div class="mide-controls">
                     <input type="search" id="mide-search" placeholder="Search wells, evidence, domains, signals…" aria-label="Search wells">
@@ -144,18 +147,24 @@
             </section>
 
             <section class="mide-panel" id="mide-trends-panel" aria-label="Well depth trends">
-                <h2>Trends — depth over time</h2>
+                <h2>Trends — A(t)</h2>
                 <canvas class="mide-trends" id="mide-trends" width="860" height="340"></canvas>
                 <div class="mide-legend" id="mide-legend"></div>
                 <p class="mide-meta" id="mide-trend-note"></p>
             </section>
 
-            <section class="mide-panel" aria-label="Method and honest limits">
-                <h2>Measured, proxy, assessment</h2>
-                <p><strong>Measured:</strong> incentive-mechanic signals read from live internet sources discovered at measurement time — no predefined wells, categories or source list.</p>
-                <p><strong>Proxy:</strong> depth A is estimated from visible mechanic signals (prevalence, intensity, attention, exposure breadth), not from observed behaviour. Escape probability follows the MiDe paper formulas (Kramers). Uncertainty bands are heuristics.</p>
-                <p><strong>Assessment:</strong> health notes and semantic readings are interpretations of the measurement, marked with their uncertainty — not clinical findings.</p>
-                <p class="mide-meta" id="mide-source-info"></p>
+            <section class="mide-panel" aria-label="Methodology and honest limits">
+                <details class="mide-method" id="mide-method">
+                    <summary>Methodology — measured / proxy / model / assessment</summary>
+                    <p><span class="mide-tag">Measured</span> Incentive-mechanic signals read from live internet sources discovered at measurement time — no predefined wells, categories or source list. Every well crystallised in the latest measurement is listed, no top-N cut. A GitHub Action re-measures every 30 minutes; this page polls every 60 seconds and updates in place. Wells form from the live signals each time, so one can disappear when its mechanic stops showing up — an honest absence, not missing data. Trend gaps stay gaps; nothing is interpolated.</p>
+                    <p><span class="mide-tag">Proxy</span> Depth A is estimated from visible mechanic signals, not from observed behaviour: A = 2.6 × (0.30 prevalence + 0.25 intensity + 0.20 attention + 0.25 exposure breadth). Uncertainty bands are heuristics.</p>
+                    <p><span class="mide-tag">Model</span> Escape probability P_escape follows the MiDe paper formulas (Kramers escape over the well barrier). ε = 50% is the normative Ethical Escape Velocity threshold from the MiDe paper, not a measured constant; the corresponding depth cap is A ≤ 0.878. The intervention simulation re-runs the same Kramers formula with the measured depth/width and the snapshot's parameters (σ, horizon T, ε shown in the simulator): an intervention is a change to the topology of the field — flatten the well (depth cap A_max), weaken the algorithmic pull θ, or switch the feed off part of the time (pauses). Simulated values never overwrite the measured ones.</p>
+                    <p><span class="mide-tag">Verdict</span> <strong>Red — dangerous:</strong> P_escape below ε (escape criterion missed), or health level “high concern”. <strong>Yellow — borderline:</strong> P_escape only just above ε (within 10 percentage points), or the uncertainty band crosses ε (band low end below 50%), or health level “concern”. <strong>Green — within criterion:</strong> P_escape at or above ε including its uncertainty band. In the sonar, distance from centre = 1 − P_escape (centre = trapped), colour = verdict, labels show A.</p>
+                    <p><span class="mide-tag">Proxy / model</span> Hazard load H = Σ max(0, ε − P_escape) over all wells: how far the field as a whole falls short of the escape velocity criterion (H = 0 means every well lets at least ε out). Lethargy L = ½·(share of signals in too-deep wells) + ½·(1 − min P_escape): how strongly the field holds people in place, from 0 (everyone can leave) towards 1. Both are indices derived from the measurement, not behavioural measurements. Lethargy trend points exist only where signal shares were recorded.</p>
+                    <p><span class="mide-tag">Assessment</span> Health notes and semantic readings are interpretations of the measurement, marked with their uncertainty — not clinical findings. Evidence name and semantic interpretation are separate layers; the alternative reading is shown where one exists.</p>
+                    <p><span class="mide-tag">Use</span> Click a column header to sort (default: depth, deepest first; rank numbers follow the chosen order). Expand a row to investigate in place, or click a well's name for its detail page — a shareable deep link (<code>#well/&lt;id&gt;</code>) that updates in place when a new measurement arrives.</p>
+                    <p class="mide-meta" id="mide-source-info"></p>
+                </details>
             </section>
         </div>
     </main>
@@ -242,7 +251,7 @@
         function sparkline(tr, big){
             const pts = (tr.series || []).filter(p => typeof p.depth === 'number');
             if (pts.length < 2)
-                return '<p class="mide-meta">Only one measurement point so far — the trend line appears once this well has been measured again. Nothing is interpolated.</p>';
+                return '<p class="mide-meta">1 point — no trend yet.</p>';
             const W = big ? 640 : 320, H = big ? 170 : 72, pad = 8;
             const maxA = Math.max(1, ...pts.map(p => p.depth)) * 1.1;
             const t0 = Date.parse(pts[0].t), t1 = Math.max(Date.parse(pts[pts.length-1].t), t0 + 1);
@@ -253,7 +262,7 @@
             return `<svg class="mide-spark" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Depth trend sparkline">` +
                 `<line x1="${pad}" y1="${capY.toFixed(1)}" x2="${W-pad}" y2="${capY.toFixed(1)}" stroke="#e07b2a" stroke-dasharray="4 4"/>` +
                 `<path d="${line}" fill="none" stroke="#c9a227" stroke-width="2"/>${dots}</svg>` +
-                `<p class="mide-meta">${pts.length} measurement point(s), ${esc(new Date(pts[0].t).toLocaleString())} → ${esc(new Date(pts[pts.length-1].t).toLocaleString())}. Dashed = escape-criterion depth cap (A=0.878). Gaps stay gaps.</p>`;
+                `<p class="mide-meta">${pts.length} pts · ${esc(new Date(pts[0].t).toLocaleString())} → ${esc(new Date(pts[pts.length-1].t).toLocaleString())} · dashed A=0.878</p>`;
         }
 
         function stat(k, v){ return `<div><span class="k">${esc(k)}</span>${v}</div>`; }
@@ -315,15 +324,15 @@
         function renderHazard(wells, history){
             const el = $('mide-hazard');
             if (!wells.length){
-                el.innerHTML = '<div class="mide-hazard"><h3>Hazard load &amp; lethargy</h3>' +
-                    '<p class="mide-meta">No well crystallised in this measurement, so there is no hazard load to report — an honest empty result.</p></div>';
+                el.innerHTML = '<div class="mide-hazard"><h3>Hazard load H · Lethargy L</h3>' +
+                    '<p class="mide-meta">No wells — H = 0, L n/a.</p></div>';
                 return;
             }
             const m = frameMetrics(wells);
             const eps = modelParams().epsilon;
             const series = frameTrendSeries(history);
             const lethSeries = series.map(s => s.lethargy);
-            el.innerHTML = `<div class="mide-hazard"><h3>Hazard load &amp; lethargy — escape velocity frame</h3>
+            el.innerHTML = `<div class="mide-hazard"><h3>Hazard load H · Lethargy L <span class="mide-tag">proxy / model</span></h3>
                 <div class="mide-stats">
                     ${stat('Hazard load H', `<span class="big">${num(m.hazardLoad,3)}</span>`)}
                     ${stat('Lethargy L', `<span class="big">${num(m.lethargy,3)}</span>`)}
@@ -331,11 +340,9 @@
                     ${stat('Min P_escape vs ε', `${pct(m.minP)} vs ${pct(eps)}`)}
                     ${stat('Signals in too-deep wells', pct(m.shareTooDeep))}
                 </div>
-                <p class="mide-meta">Hazard load H = Σ max(0, ε − P_escape) over all wells: how far the field as a whole falls short of the escape velocity criterion (H = 0 means every well lets at least ε = ${pct(eps)} out).
-                Lethargy L = ½·(share of signals in too-deep wells) + ½·(1 − min P_escape): how strongly the field holds people in place, from 0 (everyone can leave) towards 1.
-                Both are proxy/model indices derived from the measurement, not behavioural measurements.</p>
-                ${series.length >= 2 ? `<p class="mide-meta">Hazard load trend (${series.length} measurements):</p>` + miniSpark(series.map(s=>s.hazardLoad), '#e5484d') : ''}
-                ${lethSeries.filter(v=>typeof v==='number').length >= 2 ? `<p class="mide-meta">Lethargy trend:</p>` + miniSpark(lethSeries, '#c9a227') : '<p class="mide-meta">Lethargy trend accumulates from now on (signal shares are recorded per measurement).</p>'}
+                <p class="mide-formula">H = Σ max(0, ε − P_escape) · L = ½·share<sub>too-deep</sub> + ½·(1 − min P_escape) · ε = ${pct(eps)}</p>
+                ${series.length >= 2 ? `<p class="mide-meta">H trend (${series.length} pts):</p>` + miniSpark(series.map(s=>s.hazardLoad), '#e5484d') : ''}
+                ${lethSeries.filter(v=>typeof v==='number').length >= 2 ? `<p class="mide-meta">L trend:</p>` + miniSpark(lethSeries, '#c9a227') : '<p class="mide-meta">L trend: accumulating.</p>'}
             </div>`;
         }
 
@@ -376,15 +383,15 @@
                 simState = {conceptId: w.concept_id, cap: w.depth, theta: mp.theta, pause: 0};
             const capMax = Math.max(2.6, w.depth);
             return `<div class="mide-sim" aria-label="Intervention simulation">
-                <h3>Intervention simulation — see what happens</h3>
-                <p class="mide-meta">An intervention is a change to the topology of the field. Move the levers — flatten this well (depth cap A_max), weaken the algorithmic pull θ, or switch the feed off part of the time (pauses) — and see what happens: whether people could get out again. Shown with the MiDe Kramers formula and this measurement's parameters (σ=${mp.sigma}, horizon T=${mp.horizon}, ε=${pct(mp.epsilon)}); a model of the field, not a new measurement — the measured values on this page stay untouched.</p>
+                <h3>Intervention simulation <span class="mide-tag">model</span></h3>
+                <p class="mide-formula">Kramers · σ=${mp.sigma} · T=${mp.horizon} · ε=${pct(mp.epsilon)} · measured values unchanged</p>
                 <label><span class="k">Depth cap A_max</span><input type="range" data-sim="cap" min="0.1" max="${capMax.toFixed(2)}" step="0.01" value="${simState.cap}"><span data-sim-val="cap"></span></label>
                 <label><span class="k">Pull θ</span><input type="range" data-sim="theta" min="0" max="1.5" step="0.01" value="${simState.theta}"><span data-sim-val="theta"></span></label>
                 <label><span class="k">Pauses (feed off)</span><input type="range" data-sim="pause" min="0" max="0.8" step="0.01" value="${simState.pause}"><span data-sim-val="pause"></span></label>
                 <p>
-                    <button type="button" data-preset="cap">Recommended cap A ≤ 0.878</button>
-                    <button type="button" data-preset="mindful">Mindful preset (θ=0.32, pauses 25%, cap 0.85)</button>
-                    <button type="button" data-preset="reset">Reset to measured</button>
+                    <button type="button" data-preset="cap">Cap A ≤ 0.878</button>
+                    <button type="button" data-preset="mindful">Mindful (θ=0.32 · pause 25% · cap 0.85)</button>
+                    <button type="button" data-preset="reset">Reset</button>
                 </p>
                 <p class="mide-sim-out" data-sim-out></p>
             </div>`;
@@ -402,11 +409,10 @@
             const setVal = (k, txt) => { const el = document.querySelector(`[data-sim-val="${k}"]`); if (el) el.textContent = txt; };
             setVal('cap', 'A ≤ ' + num(simState.cap) + (simState.cap >= w.depth ? ' (no cap effect)' : ''));
             setVal('theta', 'θ = ' + num(simState.theta));
-            setVal('pause', pct(simState.pause) + ' of the time');
-            out.innerHTML = `What happens: P_escape before (measured): <strong>${pct(w.p_escape)}</strong> → ` +
-                `after the intervention (simulated): <strong>${pct(pAfter)}</strong> ` +
+            setVal('pause', pct(simState.pause));
+            out.innerHTML = `P_escape measured <strong>${pct(w.p_escape)}</strong> → simulated <strong>${pct(pAfter)}</strong> ` +
                 `<span class="mide-badge ${verdictAfter}">${VERDICT_LABEL[verdictAfter]}</span>` +
-                `<br><span class="mide-meta">Effective depth A=${num(depthAfter)}, effective pull θ=${num(thetaEff)}; escape criterion ε=${pct(mp.epsilon)}.</span>` +
+                `<br><span class="mide-meta">A_eff=${num(depthAfter)} · θ_eff=${num(thetaEff)} · ε=${pct(mp.epsilon)}</span>` +
                 hazardSimLine(w, pAfter);
         }
         function hazardSimLine(w, pAfter){
@@ -415,7 +421,7 @@
             const after = frameMetrics(wellsCache, {conceptId: w.concept_id, pEscape: pAfter});
             return `<br>Hazard load H: <strong>${num(before.hazardLoad,3)}</strong> → <strong>${num(after.hazardLoad,3)}</strong>` +
                    ` · Lethargy L: <strong>${num(before.lethargy,3)}</strong> → <strong>${num(after.lethargy,3)}</strong>` +
-                   ` <span class="mide-meta">(this well's hazard contribution ${num(hazardContribution(w),3)} → ${num(Math.max(0, modelParams().epsilon - pAfter),3)})</span>`;
+                   ` <span class="mide-meta">(own H contribution ${num(hazardContribution(w),3)} → ${num(Math.max(0, modelParams().epsilon - pAfter),3)})</span>`;
         }
         function wireSim(){
             const panel = $('mide-detail-panel');
@@ -454,25 +460,25 @@
                 (hn.recommended_intervention ? `<p class="mide-meta">${esc(hn.recommended_intervention)}</p>` : '') +
                 `</div>`;
             if (big) b += simHtml(w);
-            b += `<h3>Reading</h3><p><strong>${esc(title)}</strong> — semantic interpretation, uncertainty ${pct(w.semantic_uncertainty)}` +
-                (w.semantic_alternative ? `; alternative reading: <strong>${esc(w.semantic_alternative)}</strong>` : '') + `.</p>` +
-                `<p class="mide-meta">Evidence name (generated from the signals, naming uncertainty ${pct(w.label_uncertainty)}): ${esc(w.evidence_name || '')}</p>` +
-                (w.description ? `<p>${esc(w.description)}</p>` : '');
-            b += `<h3>Health note (${esc(hn.level || 'assessment')})</h3>` +
+            b += `<h3>Reading <span class="mide-tag">assessment</span></h3><p><strong>${esc(title)}</strong> · uncertainty ${pct(w.semantic_uncertainty)}` +
+                (w.semantic_alternative ? ` · alt: <strong>${esc(w.semantic_alternative)}</strong>` : '') + `</p>` +
+                `<p class="mide-meta">Evidence: ${esc(w.evidence_name || '')} · naming uncertainty ${pct(w.label_uncertainty)}</p>` +
+                (w.description ? `<details class="mide-health"><summary>Evidence description</summary><p class="mide-meta">${esc(w.description)}</p></details>` : '');
+            b += `<h3>Health note — ${esc(hn.level || 'assessment')} <span class="mide-tag">assessment</span></h3>` +
                 (hn.summary ? `<p>${esc(hn.summary)}</p>` : '') +
                 (hn.who_is_affected ? `<p><strong>Who is affected:</strong> ${esc(hn.who_is_affected)}</p>` : '') +
                 (hn.exit_costs ? `<p><strong>Exit costs:</strong> ${esc(hn.exit_costs)}</p>` : '') +
-                (hn.kind ? `<p class="mide-meta">${esc(hn.kind)}</p>` : '');
+                (hn.kind ? `<p class="mide-meta" title="${esc(hn.kind)}">not a clinical finding</p>` : '');
             b += `<h3>Trend</h3><p>${trendBadge(tr)}` +
                 (tr.previous_depth !== null && tr.previous_depth !== undefined
-                    ? ` <span class="mide-meta">previous A=${num(tr.previous_depth)} at ${esc(new Date(tr.previous_at).toLocaleString())}, now A=${num(w.depth)}</span>` : '') +
+                    ? ` <span class="mide-meta">A ${num(tr.previous_depth)} (${esc(new Date(tr.previous_at).toLocaleString())}) → ${num(w.depth)}</span>` : '') +
                 `</p>` + sparkline(tr, big);
             const comp = w.indicator_components || {};
             const compRows = [['prevalence', comp.prevalence], ['intensity', comp.intensity],
                               ['attention', comp.attention], ['exposure breadth', comp.breadth]]
                 .filter(([,v]) => typeof v === 'number')
                 .map(([k,v]) => `<div class="mide-bar-row"><span class="k">${esc(k)}</span><span class="mide-bar"><i style="width:${Math.max(0,Math.min(100,v*100)).toFixed(0)}%"></i></span><span>${num(v,3)}</span></div>`).join('');
-            b += `<h3>Measurement</h3>` + (compRows ? compRows + '<p class="mide-meta">Depth A = 2.6 × (0.30 prevalence + 0.25 intensity + 0.20 attention + 0.25 exposure breadth).</p>' : '') +
+            b += `<h3>Measurement <span class="mide-tag">proxy</span></h3>` + (compRows ? compRows + '<p class="mide-formula">A = 2.6 × (0.30·prev + 0.25·inten + 0.20·attn + 0.25·breadth)</p>' : '') +
                 '<div class="mide-stats">' +
                 stat('Depth A [band]', `${num(w.depth)} [${num(w.depth_low)}–${num(w.depth_high)}]`) +
                 stat('P_escape [band]', `${pct(w.p_escape)} [${pct(w.p_escape_low)}–${pct(w.p_escape_high)}]`) +
@@ -482,10 +488,10 @@
                 stat('Echo ratio', pct(w.echo_ratio)) +
                 stat('Dominance / effective members', `${pct(w.dominance)} / ${num(w.effective_members,1)}`) +
                 stat('Mean assignment strength', num(w.mean_assignment_strength,3)) +
-                stat('Hazard load contribution', `${num(hazardContribution(w),3)} of H=${num(frameMetrics(wellsCache.length ? wellsCache : [w]).hazardLoad,3)}`) +
-                stat('Lethargy contribution', w.too_deep
-                    ? `${num(0.5*(w.share_of_signals||0),3)} via trapped signal share${wellsCache.length && w.p_escape === Math.min(...wellsCache.map(x=>x.p_escape)) ? ' + sets the min P_escape term' : ''}`
-                    : 'none (within criterion)') +
+                stat('H contribution', `${num(hazardContribution(w),3)} / H=${num(frameMetrics(wellsCache.length ? wellsCache : [w]).hazardLoad,3)}`) +
+                stat('L contribution', w.too_deep
+                    ? `${num(0.5*(w.share_of_signals||0),3)} (trapped share)${wellsCache.length && w.p_escape === Math.min(...wellsCache.map(x=>x.p_escape)) ? ' + min-P term' : ''}`
+                    : '0') +
                 (w.breadth ? stat('Carried', esc(w.breadth)) : '') +
                 ((w.strata||[]).length ? stat('Strata', esc(w.strata.join(', '))) : '') +
                 '</div>';
@@ -498,12 +504,12 @@
             if ((w.channels||[]).length)
                 b += `<p class="mide-meta">Channels: ${esc(w.channels.join(', '))}</p>`;
             if (!domainList.length && !(w.channels||[]).length)
-                b += '<p class="mide-meta">Source detail is not in this snapshot (older measurement format) — the next measurement includes it.</p>';
+                b += '<p class="mide-meta">Not in this snapshot.</p>';
             b += `<h3>Signals feeding this well${members ? ' ('+members.length+')' : ''}</h3>`;
             if (!members) {
-                b += '<p class="mide-meta">Signal-level detail is not in this snapshot (older measurement format) — the next measurement includes every signal with its evidence hits. No substitute data is shown.</p>';
+                b += '<p class="mide-meta">Not in this snapshot — no substitute data.</p>';
             } else if (!members.length) {
-                b += '<p class="mide-meta">No member signals recorded for this well in this measurement.</p>';
+                b += '<p class="mide-meta">No member signals recorded.</p>';
             } else {
                 b += '<ul class="mide-signals">' + members.map(m => {
                     const url = safeUrl(m.url);
@@ -563,7 +569,7 @@
         }
 
         function ranking(wells, history){
-            if (!wells.length) return '<p>No well crystallised in the latest measurement — an honest empty result, not missing data.</p>';
+            if (!wells.length) return '<p>No wells in the latest measurement.</p>';
             const head = SORT_COLUMNS.map(([key,label])=>{
                 const active = sortState.key === key;
                 const arrow = active ? (sortState.dir === 1 ? ' ▲' : ' ▼') : '';
@@ -588,7 +594,7 @@
                     `<td><button type="button" class="mide-expand" data-expand="${esc(w.concept_id || '')}" aria-expanded="${open}">${open ? '▾' : '▸'} Investigate</button></td></tr>` +
                     `<tr class="mide-detail-row${open ? '' : ' mide-hidden'}" data-concept-id="${esc(w.concept_id || '')}"><td colspan="9">` +
                     wellBody(w, history, false) +
-                    `<p><a href="#well/${esc(encodeURIComponent(w.concept_id || ''))}">Open this well's detail page →</a></p></td></tr>`;
+                    `<p><a href="#well/${esc(encodeURIComponent(w.concept_id || ''))}">Detail page →</a></p></td></tr>`;
             }).join('');
             return `<div class="mide-table-wrap"><table class="mide-table mide-sortable"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
         }
@@ -613,10 +619,9 @@
                 historyCache.forEach(pt => { if (pt.wells && pt.wells[id]) last = {t: pt.t, ...pt.wells[id]}; });
                 $('mide-detail').innerHTML =
                     `<div class="mide-detail-head"><h2>Well not in the latest measurement</h2></div>` +
-                    `<p>No well with id <code>${esc(id)}</code> crystallised in the latest measurement. ` +
-                    `Wells form from the live signals each time, so one can disappear when its mechanic stops showing up — this is an honest absence, not missing data.</p>` +
-                    (last ? `<p class="mide-meta">Last measured: ${esc(new Date(last.t).toLocaleString())} as “${esc(last.label || id)}” with depth A=${num(last.depth)}, P_escape ${pct(last.p_escape)}.</p>`
-                          : '<p class="mide-meta">It also does not appear in the accumulated trend history.</p>') +
+                    `<p>No well <code>${esc(id)}</code> in the latest measurement.</p>` +
+                    (last ? `<p class="mide-meta">Last measured ${esc(new Date(last.t).toLocaleString())} as “${esc(last.label || id)}” · A=${num(last.depth)} · P_escape ${pct(last.p_escape)}</p>`
+                          : '<p class="mide-meta">Not in trend history either.</p>') +
                     `<p><a href="#">← Back to all wells</a></p>`;
                 return;
             }
@@ -626,8 +631,7 @@
                 `<div class="mide-detail-head"><h2>${esc(title)} <span class="mide-badge ${verdict}">${VERDICT_LABEL[verdict]}</span></h2>` +
                 `<p class="mide-meta">Evidence: ${esc(w.evidence_name || '')} · depth A=${num(w.depth)} [${num(w.depth_low)}–${num(w.depth_high)}] · ` +
                 `P_escape ${pct(w.p_escape)} [${pct(w.p_escape_low)}–${pct(w.p_escape_high)}] · ${w.n_items ?? '–'} signals · ${w.origins ?? '–'} domains` +
-                (lastLatest ? ` · measured ${esc(new Date(lastLatest.generated_at).toLocaleString())}` : '') + `</p>` +
-                `<p class="mide-meta">This page is a shareable deep link: the well id is in the URL hash. It updates in place when a new measurement arrives.</p></div>` +
+                (lastLatest ? ` · measured ${esc(new Date(lastLatest.generated_at).toLocaleString())}` : '') + `</p></div>` +
                 wellBody(w, historyCache, true);
             updateSim();
         }
@@ -646,7 +650,7 @@
                 if (detail) detail.classList.toggle('mide-hidden', !(ok && openIds.has(r.dataset.conceptId)));
                 if (ok) shown++;
             });
-            $('mide-shown').textContent = `Showing ${shown} of ${totalWells} wells.`;
+            $('mide-shown').textContent = `${shown} / ${totalWells} wells`;
         }
         function rerenderList(){
             $('mide-ranking').innerHTML = ranking(wellsCache, historyCache);
@@ -687,9 +691,7 @@
             const W = cv.width, H = cv.height, pad = 44;
             ctx.clearRect(0,0,W,H); ctx.fillStyle = '#0f0f0f'; ctx.fillRect(0,0,W,H);
             const ids = [...new Set(history.flatMap(p => Object.keys(p.wells)))];
-            $('mide-trend-note').textContent = history.length < 2
-                ? `Trend history is accumulating: ${history.length} measurement point(s) so far, one every 30 minutes. Gaps stay gaps — nothing is interpolated.`
-                : `${history.length} measurements accumulated. Gaps stay gaps — nothing is interpolated.`;
+            $('mide-trend-note').textContent = `${history.length} measurement(s) · gaps = not interpolated`;
             if (!ids.length) return;
             const t0 = Date.parse(history[0].t), t1 = Math.max(Date.parse(history[history.length-1].t), t0 + 1);
             const maxA = Math.max(2.6, ...history.flatMap(p => Object.values(p.wells).map(w => w.depth)));
@@ -702,7 +704,7 @@
             const capY = H - pad - (0.878/maxA)*(H-2*pad);
             ctx.strokeStyle = '#e07b2a'; ctx.setLineDash([5,5]);
             ctx.beginPath(); ctx.moveTo(pad,capY); ctx.lineTo(W-12,capY); ctx.stroke(); ctx.setLineDash([]);
-            ctx.fillStyle = '#e07b2a'; ctx.fillText('escape-criterion depth cap', pad+6, capY-6);
+            ctx.fillStyle = '#e07b2a'; ctx.fillText('A cap 0.878', pad+6, capY-6);
             $('mide-legend').innerHTML = ids.map((id,i)=>{
                 const label = [...history].reverse().find(p=>p.wells[id])?.wells[id].label || id;
                 return `<span style="--c:${COLORS[i%COLORS.length]}">${esc(label)}</span>`;
@@ -741,9 +743,8 @@
         function statusText(latest){
             const when = new Date(latest.generated_at);
             const ageMin = Math.max(0, Math.round((Date.now()-when.getTime())/60000));
-            return `Latest measurement: ${when.toLocaleString()} (${ageMin} min ago) · engine v${latest.engine_version} · ` +
-                `new measurements every 30 minutes by GitHub Action; this page checks for a newer one every 60 seconds and updates in place.` +
-                (ageMin > 90 ? ' This measurement is stale — the scheduled action may not be active yet.' : '');
+            return `Measured ${when.toLocaleString()} (${ageMin} min ago) · engine v${latest.engine_version} · re-measure 30 min / poll 60 s` +
+                (ageMin > 90 ? ' · STALE — scheduled action may be inactive' : '');
         }
 
         function renderAll(latest, history){
@@ -755,7 +756,7 @@
             lastLatest = latest;
             $('mide-status').textContent = statusText(latest);
             $('mide-source-info').textContent = latest.source_info || '';
-            $('mide-wells-title').textContent = `All wells found (${nWells}) — expand to investigate`;
+            $('mide-wells-title').textContent = `Wells (${nWells})`;
             drawSonar(wells);
             // Sort order, expanded wells, search term and verdict filter
             // all survive: they live in state / untouched controls.
@@ -780,12 +781,12 @@
                 renderAll(latest, history);
             }).catch(err=>{
                 if (isInitial){
-                    $('mide-status').textContent = 'Measurement data could not be loaded (' + err.message + '). No substitute data is shown.';
-                    $('mide-ranking').innerHTML = '<p>Honest error state: no data, no fake wells.</p>';
+                    $('mide-status').textContent = 'Data load failed (' + err.message + ') — no substitute data.';
+                    $('mide-ranking').innerHTML = '<p>No data.</p>';
                 } else if (lastLatest){
                     // Keep showing the last real measurement.
                     $('mide-status').textContent = statusText(lastLatest) +
-                        ' (Last refresh check failed: ' + err.message + '.)';
+                        ' (refresh failed: ' + err.message + ')';
                 }
             });
         }
