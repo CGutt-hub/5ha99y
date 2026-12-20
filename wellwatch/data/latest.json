@@ -1,12 +1,30 @@
 {
- "generated_at": "2026-12-20T16:39:29+00:00",
+ "generated_at": "2026-12-20T16:43:45+00:00",
  "engine_version": "0.12.0",
  "n_wells": 1,
- "source_info": "Live topology [Global], fetched 20.12.2026 16:39 · 129 items in slice from 9/13 discovered sources (effective 6.64; registry 27 sources, cycle 1, languages {'?': 2, 'bi': 1, 'de': 1, 'en': 1, 'es': 1, 'fr': 2, 'fur': 1, 'kg': 1, 'myv': 1, 'ru': 1, 'sc': 1, 'uz': 1, 'zh': 1}, Trust {'standard': 15}) · 1 incentive wells from retention mechanics read (8/129 signals with a mechanic signature) · no predefined categories/labels/sources, seeds are only indexes/directories · indicators are proxies, not a behavioural measurement.",
+ "model": {
+  "theta": 1.05,
+  "sigma": 0.65,
+  "horizon": 20.0,
+  "epsilon": 0.5,
+  "pause_fraction": 0.0
+ },
+ "source_info": "Live topology [Global], fetched 20.12.2026 16:43 · 140 items in slice from 10/13 discovered sources (effective 7.46; registry 27 sources, cycle 1, languages {'?': 2, 'bi': 1, 'de': 1, 'en': 2, 'es': 1, 'fr': 2, 'fur': 1, 'kg': 1, 'myv': 1, 'ru': 1, 'sc': 1, 'uz': 1, 'zh': 1}, Trust {'standard': 16}) · 1 incentive wells from retention mechanics read (8/140 signals with a mechanic signature) · no predefined categories/labels/sources, seeds are only indexes/directories · indicators are proxies, not a behavioural measurement.",
  "methodology": {
   "note": "",
   "honesty": "Depth is a proxy from visible incentive-mechanic signals, not a behavioural measurement. Uncertainty bands are heuristics.",
   "trend": "Per-well delta vs. the previous measurement of the same concept_id in history.json; |delta| <= 0.05 counts as stable. Series are real measurement points, gaps stay gaps."
+ },
+ "hazard": {
+  "epsilon": 0.5,
+  "n_red": 1,
+  "n_yellow": 0,
+  "n_green": 0,
+  "min_p_escape": 0.0532,
+  "signal_share_too_deep": 0.043,
+  "hazard_load": 0.4468,
+  "lethargy": 0.4949,
+  "formula": "hazard load = sum max(0, epsilon - P_escape); lethargy = 0.5*signal share in too-deep wells + 0.5*(1 - min P_escape). Proxy/model indices, not behavioural measurements."
  },
  "wells": [
   {
@@ -22,19 +40,19 @@
      "relevance": 1.0
     }
    ],
-   "depth": 1.631,
-   "depth_low": 1.377,
-   "depth_high": 1.885,
-   "p_escape": 0.0493,
-   "p_escape_low": 0.0194,
-   "p_escape_high": 0.1194,
+   "depth": 1.61,
+   "depth_low": 1.36,
+   "depth_high": 1.86,
+   "p_escape": 0.0532,
+   "p_escape_low": 0.0213,
+   "p_escape_high": 0.1264,
    "too_deep": true,
    "verdict": "red",
    "epsilon": 0.5,
    "confidence": 0.874,
    "n_items": 6,
    "origins": 4,
-   "share_of_signals": 0.047,
+   "share_of_signals": 0.043,
    "channels": [
     "education.fr",
     "greatview.video",
@@ -57,7 +75,7 @@
     }
    ],
    "indicator_components": {
-    "prevalence": 0.441,
+    "prevalence": 0.415,
     "intensity": 1.0,
     "attention": 0.435,
     "breadth": 0.632
@@ -68,19 +86,20 @@
    "breadth": "broadly carried",
    "label_uncertainty": 0.067,
    "mean_assignment_strength": 1.0,
+   "width": 0.24,
    "assignment_uncertainty": 0.0,
    "gate": "Indicators from 4 independent domains",
-   "barrier": 1.481,
-   "intervention": "Depth cap A_max <= 0.878 (instead of 1.631) or lower pull theta / increase pauses until P_escape >= 50%.",
+   "barrier": 1.462,
+   "intervention": "Depth cap A_max <= 0.878 (instead of 1.61) or lower pull theta / increase pauses until P_escape >= 50%.",
    "health_notes": {
-    "level": "high concern",
-    "summary": "Deep well (curiosity gap): escape probability is very low, so people drawn in are unlikely to leave without a topology change.",
+    "level": "concern",
+    "summary": "Well (curiosity gap) is deeper than the escape criterion allows; leaving requires more agency than the current design leaves room for.",
     "who_is_affected": "People repeatedly exposed to this mechanic in everyday interfaces; exposure breadth in this measurement: 4 independent domains, 6 signals.",
     "exit_costs": "Attention, time and habit reversal; exit costs rise with echo/repetition and with how broadly the mechanic is carried.",
     "recommended_intervention": "Flatten the well (depth cap), add friction/pauses, and strengthen alternatives/agency rather than appealing to individual willpower.",
     "kind": "assessment (interpretation of the measurement, not a clinical finding)"
    },
-   "reason": "Incentive well “question-title pattern” + “secret” signals read from live signals (name generated from evidence terms, naming uncertainty 7%). Existing incentive well read from retention mechanics in live signals; not predefined. Evidence terms: question-title pattern, secret Indicators: question-title pattern×0.601, secret×0.399. Components [X]: prevalence 0.441, intensity 1.0, attention 0.435, exposure breadth 0.632 -> Score Psi=0.627, A_k=2.6*Psi=1.631. 6 signals (5% of all), 4 independent domains, echo 0%, dominance 17%, effective 6.0 members. Semantic interpretation (separate from the evidence name, uncertainty 30%): curiosity gap; alternative reading: sensationalism. Proxy for visible incentive mechanics, not a behavioural measurement.",
+   "reason": "Incentive well “question-title pattern” + “secret” signals read from live signals (name generated from evidence terms, naming uncertainty 7%). Existing incentive well read from retention mechanics in live signals; not predefined. Evidence terms: question-title pattern, secret Indicators: question-title pattern×0.601, secret×0.399. Components [X]: prevalence 0.415, intensity 1.0, attention 0.435, exposure breadth 0.632 -> Score Psi=0.619, A_k=2.6*Psi=1.61. 6 signals (4% of all), 4 independent domains, echo 0%, dominance 17%, effective 6.0 members. Semantic interpretation (separate from the evidence name, uncertainty 30%): curiosity gap; alternative reading: sensationalism. Proxy for visible incentive mechanics, not a behavioural measurement.",
    "semantic_alternative": "sensationalism",
    "semantic_alternatives": [
     {
@@ -224,10 +243,10 @@
    ],
    "trend": {
     "label": "stable",
-    "delta_depth": 0.021,
+    "delta_depth": 0.0,
     "previous_depth": 1.61,
-    "previous_at": "2026-12-20T16:38:23+00:00",
-    "n_points": 3,
+    "previous_at": "2026-12-20T16:42:45+00:00",
+    "n_points": 6,
     "series": [
      {
       "t": "2026-12-20T16:30:08+00:00",
@@ -243,6 +262,21 @@
       "t": "2026-12-20T16:39:29+00:00",
       "depth": 1.631,
       "p_escape": 0.0493
+     },
+     {
+      "t": "2026-12-20T16:42:06+00:00",
+      "depth": 1.61,
+      "p_escape": 0.0532
+     },
+     {
+      "t": "2026-12-20T16:42:45+00:00",
+      "depth": 1.61,
+      "p_escape": 0.0532
+     },
+     {
+      "t": "2026-12-20T16:43:45+00:00",
+      "depth": 1.61,
+      "p_escape": 0.0532
      }
     ]
    }
