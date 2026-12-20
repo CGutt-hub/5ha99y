@@ -17,11 +17,11 @@
           <description xml:base="https://cgutt-hub.github.io/5ha99y/blog/website-update/">&lt;p&gt;This website has been updated with the following changes:&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;recent-changes&quot;&gt;Recent Changes&lt;&#x2F;h2&gt;
 &lt;ul&gt;
+&lt;li&gt;&lt;code&gt;706b731&lt;&#x2F;code&gt; wellwatch live: replace decorative sonar with depth-vs-escape scatter (epsilon z&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;caf1235&lt;&#x2F;code&gt; wellwatch live: declutter — function over explanation, methodology collapsed&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;3ed1585&lt;&#x2F;code&gt; wellwatch live: intervention simulation (see what happens), hazard load + lethar&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;796febc&lt;&#x2F;code&gt; wellwatch live: all wells sortable&#x2F;investigable table, red&#x2F;yellow&#x2F;green verdicts&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;d98701f&lt;&#x2F;code&gt; wellwatch product page and live measurement (MiDe theory behind it)&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;7ec4168&lt;&#x2F;code&gt; MiDe live page: sonar, ranking, trends from periodic measurement JSON&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;p&gt;The site continues to sync automatically with GitHub (projects) and ORCID (publications).&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;5ha99y&quot;&gt;View source on GitHub →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
