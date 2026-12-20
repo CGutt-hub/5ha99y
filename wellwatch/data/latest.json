@@ -1,7 +1,7 @@
 {
- "generated_at": "2026-12-20T16:43:45+00:00",
+ "generated_at": "2026-12-20T17:19:15+00:00",
  "engine_version": "0.12.0",
- "n_wells": 1,
+ "n_wells": 3,
  "model": {
   "theta": 1.05,
   "sigma": 0.65,
@@ -9,7 +9,7 @@
   "epsilon": 0.5,
   "pause_fraction": 0.0
  },
- "source_info": "Live topology [Global], fetched 20.12.2026 16:43 · 140 items in slice from 10/13 discovered sources (effective 7.46; registry 27 sources, cycle 1, languages {'?': 2, 'bi': 1, 'de': 1, 'en': 2, 'es': 1, 'fr': 2, 'fur': 1, 'kg': 1, 'myv': 1, 'ru': 1, 'sc': 1, 'uz': 1, 'zh': 1}, Trust {'standard': 16}) · 1 incentive wells from retention mechanics read (8/140 signals with a mechanic signature) · no predefined categories/labels/sources, seeds are only indexes/directories · indicators are proxies, not a behavioural measurement.",
+ "source_info": "Live topology [Global], fetched 20.12.2026 17:19 · 311 items in slice from 25/32 discovered sources (effective 21.0; registry 106 sources, cycle 4, languages {'?': 8, 'ar': 1, 'arc': 1, 'ban': 1, 'bi': 1, 'ca': 1, 'cbk-zam': 1, 'cs': 2, 'de': 7, 'dsb': 1, 'en': 9, 'es': 3, 'eu': 1, 'fa': 1, 'fr': 11, 'fur': 1, 'gpe': 1, 'hr': 1, 'ie': 1, 'it': 1, 'ja': 2, 'jam': 1, 'kg': 1, 'ks': 1, 'lzh': 1, 'mn': 1, 'myv': 1, 'nn': 1, 'pih': 1, 'pt': 1, 'rn': 1, 'ru': 5, 'sc': 1, 'sk': 1, 'tet': 1, 'th': 1, 'trv': 1, 'uk': 1, 'uz': 1, 'xh': 1, 'zh': 2}, Trust {'standard': 81}) · 3 incentive wells from retention mechanics (thin-sample expansion: 3 extra discovery cycle(s) in this measurement) read (19/311 signals with a mechanic signature) · no predefined categories/labels/sources, seeds are only indexes/directories · indicators are proxies, not a behavioural measurement.",
  "methodology": {
   "note": "",
   "honesty": "Depth is a proxy from visible incentive-mechanic signals, not a behavioural measurement. Uncertainty bands are heuristics.",
@@ -17,47 +17,50 @@
  },
  "hazard": {
   "epsilon": 0.5,
-  "n_red": 1,
-  "n_yellow": 0,
+  "n_red": 2,
+  "n_yellow": 1,
   "n_green": 0,
-  "min_p_escape": 0.0532,
-  "signal_share_too_deep": 0.043,
-  "hazard_load": 0.4468,
-  "lethargy": 0.4949,
+  "min_p_escape": 0.0607,
+  "signal_share_too_deep": 0.045,
+  "hazard_load": 0.8188,
+  "lethargy": 0.4922,
   "formula": "hazard load = sum max(0, epsilon - P_escape); lethargy = 0.5*signal share in too-deep wells + 0.5*(1 - min P_escape). Proxy/model indices, not behavioural measurements."
  },
  "wells": [
   {
    "concept_id": "well-question-title-pattern-secret",
    "evidence_name": "“question-title pattern” + “secret” signals",
-   "description": "Incentive well read from live signals; name generated from dominant evidence terms in its member signals (naming uncertainty 7%): “question-title pattern” (60%, 5 signals), “secret” (40%, 1 signals). Examples: What is PeerTube?; Tutoriel : Comment se connecter au Livret de Parcours Inclus; kill streamer spotted liveleak poster??",
+   "description": "Incentive well read from live signals; name generated from dominant evidence terms in its member signals (naming uncertainty 4%): “question-title pattern” (71%, 8 signals), “secret” (29%, 1 signals). Examples: What is PeerTube?; What is PeerTube?; What is PeerTube?",
    "semantic_interpretation": "curiosity gap",
-   "semantic_uncertainty": 0.298,
+   "semantic_uncertainty": 0.282,
    "semantic_basis": [
     {
      "dimension": "sig_11",
-     "profile_weight": 0.378,
+     "profile_weight": 0.366,
      "relevance": 1.0
     }
    ],
-   "depth": 1.61,
-   "depth_low": 1.36,
-   "depth_high": 1.86,
-   "p_escape": 0.0532,
-   "p_escape_low": 0.0213,
-   "p_escape_high": 0.1264,
+   "depth": 1.63,
+   "depth_low": 1.479,
+   "depth_high": 1.781,
+   "p_escape": 0.0607,
+   "p_escape_low": 0.0351,
+   "p_escape_high": 0.1031,
    "too_deep": true,
    "verdict": "red",
    "epsilon": 0.5,
-   "confidence": 0.874,
-   "n_items": 6,
-   "origins": 4,
-   "share_of_signals": 0.043,
+   "confidence": 0.901,
+   "n_items": 9,
+   "origins": 5,
+   "share_of_signals": 0.029,
    "channels": [
     "education.fr",
+    "fediverse.tv",
     "greatview.video",
+    "lokalmedial.de",
     "p2p.legal",
-    "spook.tube"
+    "spook.tube",
+    "tchncs.de"
    ],
    "strata": [
     "video"
@@ -65,41 +68,41 @@
    "indicators": [
     {
      "term": "question-title pattern",
-     "weight": 0.601,
-     "items": 5
+     "weight": 0.707,
+     "items": 8
     },
     {
      "term": "secret",
-     "weight": 0.399,
+     "weight": 0.293,
      "items": 1
     }
    ],
    "indicator_components": {
-    "prevalence": 0.415,
+    "prevalence": 0.304,
     "intensity": 1.0,
-    "attention": 0.435,
-    "breadth": 0.632
+    "attention": 0.538,
+    "breadth": 0.713
    },
-   "echo_ratio": 0.0,
-   "dominance": 0.167,
-   "effective_members": 6.0,
+   "echo_ratio": 0.222,
+   "dominance": 0.111,
+   "effective_members": 9.0,
    "breadth": "broadly carried",
-   "label_uncertainty": 0.067,
+   "label_uncertainty": 0.044,
    "mean_assignment_strength": 1.0,
-   "width": 0.24,
+   "width": 0.2156,
    "assignment_uncertainty": 0.0,
-   "gate": "Indicators from 4 independent domains",
-   "barrier": 1.462,
-   "intervention": "Depth cap A_max <= 0.878 (instead of 1.61) or lower pull theta / increase pauses until P_escape >= 50%.",
+   "gate": "Indicators from 5 independent domains",
+   "barrier": 1.48,
+   "intervention": "Depth cap A_max <= 0.944 (instead of 1.63) or lower pull theta / increase pauses until P_escape >= 50%.",
    "health_notes": {
     "level": "concern",
     "summary": "Well (curiosity gap) is deeper than the escape criterion allows; leaving requires more agency than the current design leaves room for.",
-    "who_is_affected": "People repeatedly exposed to this mechanic in everyday interfaces; exposure breadth in this measurement: 4 independent domains, 6 signals.",
+    "who_is_affected": "People repeatedly exposed to this mechanic in everyday interfaces; exposure breadth in this measurement: 5 independent domains, 9 signals.",
     "exit_costs": "Attention, time and habit reversal; exit costs rise with echo/repetition and with how broadly the mechanic is carried.",
     "recommended_intervention": "Flatten the well (depth cap), add friction/pauses, and strengthen alternatives/agency rather than appealing to individual willpower.",
     "kind": "assessment (interpretation of the measurement, not a clinical finding)"
    },
-   "reason": "Incentive well “question-title pattern” + “secret” signals read from live signals (name generated from evidence terms, naming uncertainty 7%). Existing incentive well read from retention mechanics in live signals; not predefined. Evidence terms: question-title pattern, secret Indicators: question-title pattern×0.601, secret×0.399. Components [X]: prevalence 0.415, intensity 1.0, attention 0.435, exposure breadth 0.632 -> Score Psi=0.619, A_k=2.6*Psi=1.61. 6 signals (4% of all), 4 independent domains, echo 0%, dominance 17%, effective 6.0 members. Semantic interpretation (separate from the evidence name, uncertainty 30%): curiosity gap; alternative reading: sensationalism. Proxy for visible incentive mechanics, not a behavioural measurement.",
+   "reason": "Incentive well “question-title pattern” + “secret” signals read from live signals (name generated from evidence terms, naming uncertainty 4%). Existing incentive well read from retention mechanics in live signals; not predefined. Evidence terms: question-title pattern, secret Indicators: question-title pattern×0.707, secret×0.293. Components [X]: prevalence 0.304, intensity 1.0, attention 0.538, exposure breadth 0.713 -> Score Psi=0.627, A_k=2.6*Psi=1.63. 9 signals (3% of all), 5 independent domains, echo 22%, dominance 11%, effective 9.0 members. Semantic interpretation (separate from the evidence name, uncertainty 28%): curiosity gap; alternative reading: sensationalism. Proxy for visible incentive mechanics, not a behavioural measurement.",
    "semantic_alternative": "sensationalism",
    "semantic_alternatives": [
     {
@@ -119,6 +122,50 @@
      "source_type": "video",
      "stratum": "video",
      "echo": false,
+     "attention_norm": 0.958,
+     "assignment_strength": 1.0,
+     "assignment_uncertainty": 0.0,
+     "hits": [
+      {
+       "term": "question-title pattern",
+       "weight": 0.5,
+       "kind": "pattern"
+      }
+     ]
+    },
+    {
+     "title": "What is PeerTube?",
+     "channel": "tchncs.de",
+     "domain": "tube.tchncs.de",
+     "url": "https://tube.tchncs.de",
+     "trust_tier": "standard",
+     "language": "en",
+     "region": "europe",
+     "source_type": "video",
+     "stratum": "video",
+     "echo": true,
+     "attention_norm": 0.958,
+     "assignment_strength": 1.0,
+     "assignment_uncertainty": 0.0,
+     "hits": [
+      {
+       "term": "question-title pattern",
+       "weight": 0.5,
+       "kind": "pattern"
+      }
+     ]
+    },
+    {
+     "title": "What is PeerTube?",
+     "channel": "fediverse.tv",
+     "domain": "fediverse.tv",
+     "url": "https://fediverse.tv",
+     "trust_tier": "standard",
+     "language": "ca",
+     "region": "europe",
+     "source_type": "video",
+     "stratum": "video",
+     "echo": true,
      "attention_norm": 0.958,
      "assignment_strength": 1.0,
      "assignment_uncertainty": 0.0,
@@ -197,6 +244,28 @@
      ]
     },
     {
+     "title": "Wie schützen wir Forschung, Lehre und studentische Selbstverwaltung, wenn die AFD regiert?",
+     "channel": "lokalmedial.de",
+     "domain": "lokalmedial.de",
+     "url": "https://lokalmedial.de",
+     "trust_tier": "standard",
+     "language": "de",
+     "region": "europe",
+     "source_type": "video",
+     "stratum": "video",
+     "echo": false,
+     "attention_norm": 0.318,
+     "assignment_strength": 1.0,
+     "assignment_uncertainty": 0.0,
+     "hits": [
+      {
+       "term": "question-title pattern",
+       "weight": 0.5,
+       "kind": "pattern"
+      }
+     ]
+    },
+    {
      "title": "Conférence – Stratégie du numérique pour l’éducation : quel bilan et quelles perspectives pour 2028-2032 ?",
      "channel": "education.fr",
      "domain": "tube-institutionnel.apps.education.fr",
@@ -243,10 +312,10 @@
    ],
    "trend": {
     "label": "stable",
-    "delta_depth": 0.0,
+    "delta_depth": 0.02,
     "previous_depth": 1.61,
-    "previous_at": "2026-12-20T16:42:45+00:00",
-    "n_points": 6,
+    "previous_at": "2026-12-20T16:43:45+00:00",
+    "n_points": 7,
     "series": [
      {
       "t": "2026-12-20T16:30:08+00:00",
@@ -277,6 +346,347 @@
       "t": "2026-12-20T16:43:45+00:00",
       "depth": 1.61,
       "p_escape": 0.0532
+     },
+     {
+      "t": "2026-12-20T17:19:15+00:00",
+      "depth": 1.63,
+      "p_escape": 0.0607
+     }
+    ]
+   }
+  },
+  {
+   "concept_id": "well-free",
+   "evidence_name": "“free” signals",
+   "description": "Incentive well read from live signals; name generated from dominant evidence terms in its member signals (naming uncertainty 0%): “free” (100%, 5 signals). Examples: KDE: The Documentary — The Story of Free Software Underdogs; KDE: The Documentary — The Story of Free Software Underdogs; Sxmo: Freedom on mobile devices through simplicity and hacka",
+   "semantic_interpretation": "subscription trap / default lock-in",
+   "semantic_uncertainty": 0.217,
+   "semantic_basis": [
+    {
+     "dimension": "sig_05",
+     "profile_weight": 0.393,
+     "relevance": 1.0
+    }
+   ],
+   "depth": 1.428,
+   "depth_low": 1.23,
+   "depth_high": 1.626,
+   "p_escape": 0.1205,
+   "p_escape_low": 0.0605,
+   "p_escape_high": 0.2282,
+   "too_deep": true,
+   "verdict": "red",
+   "epsilon": 0.5,
+   "confidence": 0.81,
+   "n_items": 5,
+   "origins": 3,
+   "share_of_signals": 0.016,
+   "channels": [
+    "fediverse.tv",
+    "garr.tv",
+    "peertube.org",
+    "spook.tube"
+   ],
+   "strata": [
+    "video"
+   ],
+   "indicators": [
+    {
+     "term": "free",
+     "weight": 1.0,
+     "items": 5
+    }
+   ],
+   "indicator_components": {
+    "prevalence": 0.182,
+    "intensity": 1.0,
+    "attention": 0.563,
+    "breadth": 0.528
+   },
+   "echo_ratio": 0.2,
+   "dominance": 0.2,
+   "effective_members": 5.0,
+   "breadth": "broadly carried",
+   "label_uncertainty": 0.0,
+   "mean_assignment_strength": 1.0,
+   "width": 0.218,
+   "assignment_uncertainty": 0.0,
+   "gate": "Indicators from 3 independent domains",
+   "barrier": 1.296,
+   "intervention": "Depth cap A_max <= 0.938 (instead of 1.428) or lower pull theta / increase pauses until P_escape >= 50%.",
+   "health_notes": {
+    "level": "concern",
+    "summary": "Well (subscription trap / default lock-in) is deeper than the escape criterion allows; leaving requires more agency than the current design leaves room for.",
+    "who_is_affected": "People repeatedly exposed to this mechanic in everyday interfaces; exposure breadth in this measurement: 3 independent domains, 5 signals.",
+    "exit_costs": "Attention, time and habit reversal; exit costs rise with echo/repetition and with how broadly the mechanic is carried.",
+    "recommended_intervention": "Flatten the well (depth cap), add friction/pauses, and strengthen alternatives/agency rather than appealing to individual willpower.",
+    "kind": "assessment (interpretation of the measurement, not a clinical finding)"
+   },
+   "reason": "Incentive well “free” signals read from live signals (name generated from evidence terms, naming uncertainty 0%). Existing incentive well read from retention mechanics in live signals; not predefined. Evidence terms: free Indicators: free×1.0. Components [X]: prevalence 0.182, intensity 1.0, attention 0.563, exposure breadth 0.528 -> Score Psi=0.549, A_k=2.6*Psi=1.428. 5 signals (2% of all), 3 independent domains, echo 20%, dominance 20%, effective 5.0 members. Semantic interpretation (separate from the evidence name, uncertainty 22%): subscription trap / default lock-in; alternative reading: convenience / effort saving. Proxy for visible incentive mechanics, not a behavioural measurement.",
+   "semantic_alternative": "convenience / effort saving",
+   "semantic_alternatives": [
+    {
+     "concept": "convenience / effort saving",
+     "score": 0.31
+    }
+   ],
+   "members": [
+    {
+     "title": "KDE: The Documentary — The Story of Free Software Underdogs",
+     "channel": "peertube.org",
+     "domain": "peertube.org",
+     "url": "https://peertube.org",
+     "trust_tier": "standard",
+     "language": "fr",
+     "region": "europe",
+     "source_type": "video",
+     "stratum": "video",
+     "echo": false,
+     "attention_norm": 0.875,
+     "assignment_strength": 1.0,
+     "assignment_uncertainty": 0.0,
+     "hits": [
+      {
+       "term": "free",
+       "weight": 0.6,
+       "kind": "term"
+      }
+     ]
+    },
+    {
+     "title": "KDE: The Documentary — The Story of Free Software Underdogs",
+     "channel": "fediverse.tv",
+     "domain": "fediverse.tv",
+     "url": "https://fediverse.tv",
+     "trust_tier": "standard",
+     "language": "ca",
+     "region": "europe",
+     "source_type": "video",
+     "stratum": "video",
+     "echo": true,
+     "attention_norm": 0.792,
+     "assignment_strength": 1.0,
+     "assignment_uncertainty": 0.0,
+     "hits": [
+      {
+       "term": "free",
+       "weight": 0.6,
+       "kind": "term"
+      }
+     ]
+    },
+    {
+     "title": "Sxmo: Freedom on mobile devices through simplicity and hackability",
+     "channel": "garr.tv",
+     "domain": "garr.tv",
+     "url": "https://garr.tv",
+     "trust_tier": "standard",
+     "language": "it",
+     "region": "europe",
+     "source_type": "video",
+     "stratum": "video",
+     "echo": false,
+     "attention_norm": 0.65,
+     "assignment_strength": 1.0,
+     "assignment_uncertainty": 0.0,
+     "hits": [
+      {
+       "term": "free",
+       "weight": 0.6,
+       "kind": "term"
+      }
+     ]
+    },
+    {
+     "title": "Rating FOUR Mods. | CW Missing - Super_Stamina - Infinite Camera - and FreeShop |",
+     "channel": "spook.tube",
+     "domain": "spook.tube",
+     "url": "https://spook.tube",
+     "trust_tier": "standard",
+     "language": "en",
+     "region": "north-america",
+     "source_type": "video",
+     "stratum": "video",
+     "echo": false,
+     "attention_norm": 0.35,
+     "assignment_strength": 1.0,
+     "assignment_uncertainty": 0.0,
+     "hits": [
+      {
+       "term": "free",
+       "weight": 0.6,
+       "kind": "term"
+      }
+     ]
+    },
+    {
+     "title": "Richard M. Stallman (RMS) - Freedom, encryption, and privacy",
+     "channel": "garr.tv",
+     "domain": "garr.tv",
+     "url": "https://garr.tv",
+     "trust_tier": "standard",
+     "language": "it",
+     "region": "europe",
+     "source_type": "video",
+     "stratum": "video",
+     "echo": false,
+     "attention_norm": 0.15,
+     "assignment_strength": 1.0,
+     "assignment_uncertainty": 0.0,
+     "hits": [
+      {
+       "term": "free",
+       "weight": 0.6,
+       "kind": "term"
+      }
+     ]
+    }
+   ],
+   "trend": {
+    "label": "new",
+    "delta_depth": null,
+    "previous_depth": null,
+    "previous_at": null,
+    "n_points": 1,
+    "series": [
+     {
+      "t": "2026-12-20T17:19:15+00:00",
+      "depth": 1.428,
+      "p_escape": 0.1205
+     }
+    ]
+   }
+  },
+  {
+   "concept_id": "well-sale",
+   "evidence_name": "“sale” signals",
+   "description": "Incentive well read from live signals; name generated from dominant evidence terms in its member signals (naming uncertainty 0%): “sale” (100%, 2 signals). Examples: TEN 610 | EV Sales Grow Globally, LiveWire's Chapter 11, LG ; TEN 610 | EV Sales Grow Globally, LiveWire's Chapter 11, LG ",
+   "semantic_interpretation": "purchase pressure / price anchoring",
+   "semantic_uncertainty": 0.217,
+   "semantic_basis": [
+    {
+     "dimension": "sig_08",
+     "profile_weight": 0.565,
+     "relevance": 1.0
+    }
+   ],
+   "depth": 0.897,
+   "depth_low": 0.378,
+   "depth_high": 1.416,
+   "p_escape": 0.6662,
+   "p_escape_low": 0.1698,
+   "p_escape_high": 0.9865,
+   "too_deep": false,
+   "verdict": "yellow",
+   "epsilon": 0.5,
+   "confidence": 0.461,
+   "n_items": 2,
+   "origins": 1,
+   "share_of_signals": 0.006,
+   "channels": [
+    "fediverse.tv",
+    "in.ua"
+   ],
+   "strata": [
+    "video"
+   ],
+   "indicators": [
+    {
+     "term": "sale",
+     "weight": 1.0,
+     "items": 2
+    }
+   ],
+   "indicator_components": {
+    "prevalence": 0.077,
+    "intensity": 1.0,
+    "attention": 0.083,
+    "breadth": 0.221
+   },
+   "echo_ratio": 0.5,
+   "dominance": 0.5,
+   "effective_members": 2.0,
+   "breadth": "dominated by a peak item",
+   "label_uncertainty": 0.0,
+   "mean_assignment_strength": 1.0,
+   "width": 0.185,
+   "assignment_uncertainty": 0.0,
+   "gate": "Indicators from 1 independent domains",
+   "barrier": 0.814,
+   "intervention": "Criterion met; keep observing, no intervention needed. High echo share: friction/pauses against the repetition loop.",
+   "health_notes": {
+    "level": "within criterion",
+    "summary": "Well (purchase pressure / price anchoring) currently meets the escape criterion; keep observing.",
+    "who_is_affected": "People repeatedly exposed to this mechanic in everyday interfaces; exposure breadth in this measurement: 1 independent domains, 2 signals.",
+    "exit_costs": "Attention, time and habit reversal; exit costs rise with echo/repetition and with how broadly the mechanic is carried.",
+    "recommended_intervention": "Flatten the well (depth cap), add friction/pauses, and strengthen alternatives/agency rather than appealing to individual willpower.",
+    "kind": "assessment (interpretation of the measurement, not a clinical finding)"
+   },
+   "reason": "Incentive well “sale” signals read from live signals (name generated from evidence terms, naming uncertainty 0%). Existing incentive well read from retention mechanics in live signals; not predefined. Evidence terms: sale Indicators: sale×1.0. Components [X]: prevalence 0.077, intensity 1.0, attention 0.083, exposure breadth 0.221 -> Score Psi=0.345, A_k=2.6*Psi=0.897. 2 signals (1% of all), 1 independent domains, echo 50%, dominance 50%, effective 2.0 members. Semantic interpretation (separate from the evidence name, uncertainty 22%): purchase pressure / price anchoring; alternative reading: urgency / scarcity pressure. Proxy for visible incentive mechanics, not a behavioural measurement.",
+   "semantic_alternative": "urgency / scarcity pressure",
+   "semantic_alternatives": [
+    {
+     "concept": "urgency / scarcity pressure",
+     "score": 0.31
+    }
+   ],
+   "members": [
+    {
+     "title": "TEN 610 | EV Sales Grow Globally, LiveWire's Chapter 11, LG Energy Solution Hacked",
+     "channel": "fediverse.tv",
+     "domain": "fediverse.tv",
+     "url": "https://fediverse.tv",
+     "trust_tier": "standard",
+     "language": "ca",
+     "region": "europe",
+     "source_type": "video",
+     "stratum": "video",
+     "echo": false,
+     "attention_norm": 0.125,
+     "assignment_strength": 1.0,
+     "assignment_uncertainty": 0.0,
+     "hits": [
+      {
+       "term": "sale",
+       "weight": 1.0,
+       "kind": "term"
+      }
+     ]
+    },
+    {
+     "title": "TEN 610 | EV Sales Grow Globally, LiveWire's Chapter 11, LG Energy Solution Hacked",
+     "channel": "in.ua",
+     "domain": "peertube.in.ua",
+     "url": "https://peertube.in.ua",
+     "trust_tier": "standard",
+     "language": "uk",
+     "region": "europe",
+     "source_type": "video",
+     "stratum": "video",
+     "echo": true,
+     "attention_norm": 0.042,
+     "assignment_strength": 1.0,
+     "assignment_uncertainty": 0.0,
+     "hits": [
+      {
+       "term": "sale",
+       "weight": 1.0,
+       "kind": "term"
+      }
+     ]
+    }
+   ],
+   "trend": {
+    "label": "new",
+    "delta_depth": null,
+    "previous_depth": null,
+    "previous_at": null,
+    "n_points": 1,
+    "series": [
+     {
+      "t": "2026-12-20T17:19:15+00:00",
+      "depth": 0.897,
+      "p_escape": 0.6662
      }
     ]
    }
