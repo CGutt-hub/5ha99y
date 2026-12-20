@@ -28,6 +28,50 @@
         .mide-badge.deep { border-color:var(--mide-deep); color:var(--mide-deep); }
         details.mide-health { margin-top:.35rem; }
         details.mide-health summary { cursor:pointer; color:var(--mide-accent); }
+        .mide-controls { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.6rem 0; }
+        .mide-controls input[type="search"] { flex:1 1 180px; min-width:0; background:#1a1a1a; color:var(--mide-text); border:1px solid #3a3a3a; border-radius:8px; padding:.45rem .6rem; font:inherit; }
+        .mide-controls button { background:#1a1a1a; color:var(--mide-accent); border:1px solid #3a3a3a; border-radius:8px; padding:.45rem .7rem; font:inherit; cursor:pointer; }
+        .mide-controls label { color:var(--mide-muted); font-size:.9em; display:flex; gap:.35rem; align-items:center; }
+        .mide-trend-up { color:var(--mide-deep); }
+        .mide-trend-down { color:#7fb069; }
+        .mide-well-body { margin-top:.6rem; border-top:1px solid #2c2c2c; padding-top:.6rem; overflow-wrap:anywhere; }
+        .mide-well-body h3 { font-size:1em; margin:.9rem 0 .35rem; }
+        .mide-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr)); gap:.45rem .9rem; font-size:.92em; }
+        .mide-stats div { min-width:0; }
+        .mide-stats .k { color:var(--mide-muted); display:block; font-size:.85em; }
+        .mide-chip { display:inline-block; padding:.05rem .45rem; margin:.12rem .15rem .12rem 0; border:1px solid #3a3a3a; border-radius:999px; font-size:.85em; color:var(--mide-text); }
+        .mide-chip.hit { border-color:#4a4020; color:var(--mide-accent); }
+        .mide-bar-row { display:flex; align-items:center; gap:.6rem; font-size:.9em; margin:.2rem 0; }
+        .mide-bar-row .k { flex:0 0 8.5em; color:var(--mide-muted); }
+        .mide-bar { flex:1 1 auto; height:.55em; background:#262626; border-radius:999px; overflow:hidden; min-width:0; }
+        .mide-bar i { display:block; height:100%; background:var(--mide-accent); }
+        ul.mide-signals { list-style:none; margin:.3rem 0; padding:0; }
+        ul.mide-signals li { border-top:1px solid #242424; padding:.5rem 0; min-width:0; }
+        ul.mide-signals a { color:var(--mide-text); }
+        .mide-spark { max-width:100%; height:auto; display:block; }
+        .mide-hidden { display:none !important; }
+        .mide-live { --mide-red:#e5484d; --mide-yellow:#ffd60a; --mide-green:#7fb069; }
+        .mide-badge.red { border-color:var(--mide-red); color:var(--mide-red); font-weight:700; }
+        .mide-badge.yellow { border-color:var(--mide-yellow); color:var(--mide-yellow); font-weight:700; }
+        .mide-badge.green { border-color:var(--mide-green); color:var(--mide-green); }
+        .mide-verdict-legend { display:flex; flex-direction:column; gap:.3rem; font-size:.92em; margin:.6rem 0; }
+        .mide-verdict-legend span::before { content:""; display:inline-block; width:.75em; height:.75em; border-radius:50%; margin-right:.45em; background:var(--c,#888); }
+        .mide-table-wrap { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+        table.mide-sortable { min-width:660px; }
+        table.mide-sortable th button { background:none; border:none; color:var(--mide-muted); font:inherit; font-weight:700; cursor:pointer; padding:.2rem .1rem; white-space:nowrap; }
+        table.mide-sortable th button:hover { color:var(--mide-accent); }
+        table.mide-sortable th[aria-sort] button { color:var(--mide-accent); }
+        tr.mide-well-row.verdict-red { box-shadow:inset 6px 0 0 var(--mide-red); background:#1d1214; }
+        tr.mide-well-row.verdict-yellow { box-shadow:inset 6px 0 0 var(--mide-yellow); background:#1d1a10; }
+        tr.mide-well-row.verdict-green { box-shadow:inset 6px 0 0 var(--mide-green); }
+        tr.mide-well-row.verdict-red .depth { color:var(--mide-red); font-weight:700; }
+        tr.mide-well-row.verdict-yellow .depth { color:var(--mide-yellow); font-weight:700; }
+        tr.mide-well-row.verdict-green .depth { color:var(--mide-green); font-weight:700; }
+        tr.mide-well-row a { color:var(--mide-text); }
+        button.mide-expand { background:#1a1a1a; color:var(--mide-accent); border:1px solid #3a3a3a; border-radius:8px; padding:.25rem .55rem; font:inherit; cursor:pointer; white-space:nowrap; }
+        tr.mide-detail-row > td { background:#101010; }
+        .mide-detail-head h2 { margin-bottom:.2rem; overflow-wrap:anywhere; }
+        .mide-controls select { background:#1a1a1a; color:var(--mide-text); border:1px solid #3a3a3a; border-radius:8px; padding:.45rem .6rem; font:inherit; }
         .mide-legend { display:flex; flex-wrap:wrap; gap:.8rem; font-size:.85em; color:var(--mide-muted); }
         .mide-legend span::before { content:""; display:inline-block; width:.7em; height:.7em; border-radius:50%; margin-right:.35em; background:var(--c,#888); }
         @media (max-width:640px){ table.mide-table{font-size:.85em} .mide-panel{padding:.7rem} }
@@ -41,18 +85,42 @@
             <p>The social gravity field, measured from the live internet: which incentive wells exist right now, how deep they are, and whether people can still get out. A GitHub Action re-measures every 30 minutes; this page shows the latest real measurement and the trend of every well over time. <a href="../">What is wellwatch?</a> The theory behind it is <a href="../../mide/">MiDe (Mindful Incentive Design)</a>.</p>
             <p class="mide-meta" id="mide-status">Loading latest measurement…</p>
 
-            <section class="mide-panel" aria-label="Sonar view of incentive wells">
-                <h2>Sonar</h2>
-                <div class="mide-sonar-wrap"><canvas class="mide-sonar" id="mide-sonar" width="560" height="560"></canvas></div>
-                <p class="mide-meta">Distance from centre = escape probability (centre = trapped). Orange = too deep (escape criterion violated). Ring labels show depth A.</p>
+            <section class="mide-panel mide-hidden" id="mide-detail-panel" aria-label="Well detail">
+                <p><a href="#" id="mide-detail-back">← Back to all wells</a></p>
+                <div id="mide-detail">Loading…</div>
             </section>
 
-            <section class="mide-panel" aria-label="Well ranking">
-                <h2>Deepest wells right now</h2>
+            <section class="mide-panel" id="mide-sonar-panel" aria-label="Sonar view of incentive wells">
+                <h2>Sonar</h2>
+                <div class="mide-sonar-wrap"><canvas class="mide-sonar" id="mide-sonar" width="560" height="560"></canvas></div>
+                <p class="mide-meta">Distance from centre = escape probability (centre = trapped). Colour = verdict: red dangerous (too deep), yellow borderline, green within criterion (see legend below). Ring labels show depth A.</p>
+            </section>
+
+            <section class="mide-panel" id="mide-list-panel" aria-label="All wells found">
+                <h2 id="mide-wells-title">All wells found — expand to investigate</h2>
+                <p class="mide-meta">Every well crystallised in the latest measurement, deepest first — no top-N cut. Click a column header to sort (positions move with the chosen order; default: depth, deepest first). Expand a row to investigate in place, or click a well's name for its own detail page (shareable deep link).</p>
+                <div class="mide-verdict-legend" aria-label="Colour legend">
+                    <span style="--c:#e5484d"><strong>Red — dangerous:</strong> too deep, escape probability P_escape below ε = 50% (escape criterion missed), or health level “high concern”.</span>
+                    <span style="--c:#ffd60a"><strong>Yellow — borderline:</strong> P_escape only just above ε (within 10 percentage points), or the uncertainty band crosses ε (band low end below 50%), or health level “concern”.</span>
+                    <span style="--c:#7fb069"><strong>Green — within criterion:</strong> P_escape at or above ε including its uncertainty band.</span>
+                    <span class="mide-meta">ε = 50% is the normative Ethical Escape Velocity threshold from the MiDe paper, not a measured constant.</span>
+                </div>
+                <div class="mide-controls">
+                    <input type="search" id="mide-search" placeholder="Search wells, evidence, domains, signals…" aria-label="Search wells">
+                    <select id="mide-verdict-filter" aria-label="Filter by verdict">
+                        <option value="all">All verdicts</option>
+                        <option value="red">Red only</option>
+                        <option value="red-yellow">Red + yellow</option>
+                        <option value="green">Green only</option>
+                    </select>
+                    <button type="button" id="mide-expand-all">Expand all</button>
+                    <button type="button" id="mide-collapse-all">Collapse all</button>
+                </div>
+                <p class="mide-meta" id="mide-shown"></p>
                 <div id="mide-ranking">Loading…</div>
             </section>
 
-            <section class="mide-panel" aria-label="Well depth trends">
+            <section class="mide-panel" id="mide-trends-panel" aria-label="Well depth trends">
                 <h2>Trends — depth over time</h2>
                 <canvas class="mide-trends" id="mide-trends" width="860" height="340"></canvas>
                 <div class="mide-legend" id="mide-legend"></div>
@@ -94,7 +162,7 @@
                 const x = C + Math.cos(ang)*dist, y = C + Math.sin(ang)*dist;
                 const rad = 10 + Math.min(w.depth,2.6) * 9;
                 ctx.beginPath(); ctx.arc(x,y,rad,0,Math.PI*2);
-                ctx.fillStyle = w.too_deep ? 'rgba(224,123,42,.85)' : 'rgba(201,162,39,.85)';
+                ctx.fillStyle = VERDICT_COLOR[verdictOf(w)];
                 ctx.fill();
                 ctx.fillStyle = '#e8e4d8'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
                 ctx.fillText(w.semantic_interpretation || w.evidence_name, x, y - rad - 6);
@@ -108,23 +176,298 @@
             }
         }
 
-        function ranking(wells){
-            if (!wells.length) return '<p>No well crystallised in the latest measurement — an honest empty result, not missing data.</p>';
-            let h = '<table class="mide-table"><thead><tr><th>Well</th><th>Depth A</th><th>P_escape</th><th>Signals</th><th></th></tr></thead><tbody>';
-            wells.forEach(w=>{
-                const hn = w.health_notes || {};
-                h += `<tr class="${w.too_deep?'too-deep':''}"><td><strong>${esc(w.semantic_interpretation || w.evidence_name)}</strong>` +
-                    `<br><span class="mide-meta">Evidence: ${esc(w.evidence_name)} · reading uncertainty ${pct(w.semantic_uncertainty)}${w.semantic_alternative ? ' · alternative: '+esc(w.semantic_alternative) : ''}</span>` +
-                    `<details class="mide-health"><summary>Health note (${esc(hn.level||'assessment')})</summary>` +
-                    `<p>${esc(hn.summary||'')}</p><p><strong>Who is affected:</strong> ${esc(hn.who_is_affected||'')}</p>` +
-                    `<p><strong>Exit costs:</strong> ${esc(hn.exit_costs||'')}</p>` +
-                    `<p><strong>Intervention:</strong> ${esc(w.intervention||'')}</p>` +
-                    `<p class="mide-meta">${esc(hn.kind||'')}</p></details></td>` +
-                    `<td class="depth">${w.depth.toFixed(2)}<br><span class="mide-meta">[${w.depth_low.toFixed(2)}–${w.depth_high.toFixed(2)}]</span></td>` +
-                    `<td>${pct(w.p_escape)}</td><td>${w.n_items} · ${w.origins} domains</td>` +
-                    `<td>${w.too_deep ? '<span class="mide-badge deep">too deep</span>' : '<span class="mide-badge">escapable</span>'}</td></tr>`;
+        const num = (x, d=2) => (typeof x === 'number' && isFinite(x)) ? x.toFixed(d) : '–';
+        const safeUrl = u => /^https?:\/\//i.test(String(u ?? '')) ? String(u) : null;
+
+        // Traffic-light verdict. The engine exports it; older snapshots
+        // get the identical logic mirrored here (epsilon = 50%).
+        function verdictOf(w){
+            if (['red','yellow','green'].includes(w.verdict)) return w.verdict;
+            const eps = typeof w.epsilon === 'number' ? w.epsilon : 0.5;
+            const level = (w.health_notes || {}).level || '';
+            if (w.p_escape < eps || level === 'high concern') return 'red';
+            if ((typeof w.p_escape_low === 'number' && w.p_escape_low < eps) ||
+                w.p_escape < eps + 0.10 || level === 'concern') return 'yellow';
+            return 'green';
+        }
+        const VERDICT_LABEL = {red:'● dangerous — too deep', yellow:'● borderline', green:'● within criterion'};
+        const VERDICT_COLOR = {red:'rgba(229,72,77,.88)', yellow:'rgba(255,214,10,.85)', green:'rgba(127,176,105,.88)'};
+
+        // Trend from the snapshot; older snapshots without it fall back to
+        // deriving the same thing from history.json (real points only).
+        function wellTrend(w, history){
+            if (w.trend && Array.isArray(w.trend.series)) return w.trend;
+            const series = (history || []).filter(p => p.wells && p.wells[w.concept_id])
+                .map(p => ({t: p.t, depth: p.wells[w.concept_id].depth, p_escape: p.wells[w.concept_id].p_escape}));
+            if (!series.length) return {label:'new', delta_depth:null, previous_depth:null, previous_at:null, n_points:1, series:[{t:null, depth:w.depth, p_escape:w.p_escape}]};
+            const prev = series.length > 1 ? series[series.length-2] : null;
+            const delta = prev ? Math.round((w.depth - prev.depth)*1000)/1000 : null;
+            return {label: delta === null ? 'new' : delta > 0.05 ? 'deepening' : delta < -0.05 ? 'flattening' : 'stable',
+                    delta_depth: delta, previous_depth: prev ? prev.depth : null,
+                    previous_at: prev ? prev.t : null, n_points: series.length, series};
+        }
+
+        function trendBadge(tr){
+            if (!tr || tr.delta_depth === null || tr.delta_depth === undefined)
+                return '<span class="mide-badge">new</span>';
+            const arrow = tr.label === 'deepening' ? '▲' : tr.label === 'flattening' ? '▼' : '■';
+            const cls = tr.label === 'deepening' ? 'mide-trend-up' : tr.label === 'flattening' ? 'mide-trend-down' : '';
+            const sign = tr.delta_depth > 0 ? '+' : '';
+            return `<span class="${cls}">${arrow} ${esc(tr.label)} ΔA ${sign}${num(tr.delta_depth)}</span>`;
+        }
+
+        function sparkline(tr, big){
+            const pts = (tr.series || []).filter(p => typeof p.depth === 'number');
+            if (pts.length < 2)
+                return '<p class="mide-meta">Only one measurement point so far — the trend line appears once this well has been measured again. Nothing is interpolated.</p>';
+            const W = big ? 640 : 320, H = big ? 170 : 72, pad = 8;
+            const maxA = Math.max(1, ...pts.map(p => p.depth)) * 1.1;
+            const t0 = Date.parse(pts[0].t), t1 = Math.max(Date.parse(pts[pts.length-1].t), t0 + 1);
+            const xy = pts.map(p => [pad + ((Date.parse(p.t)-t0)/(t1-t0))*(W-2*pad), H-pad-(p.depth/maxA)*(H-2*pad)]);
+            const capY = H-pad-(0.878/maxA)*(H-2*pad);
+            const line = xy.map((c,i)=>(i?'L':'M')+c[0].toFixed(1)+' '+c[1].toFixed(1)).join(' ');
+            const dots = xy.map(c=>`<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="2.5" fill="#c9a227"/>`).join('');
+            return `<svg class="mide-spark" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Depth trend sparkline">` +
+                `<line x1="${pad}" y1="${capY.toFixed(1)}" x2="${W-pad}" y2="${capY.toFixed(1)}" stroke="#e07b2a" stroke-dasharray="4 4"/>` +
+                `<path d="${line}" fill="none" stroke="#c9a227" stroke-width="2"/>${dots}</svg>` +
+                `<p class="mide-meta">${pts.length} measurement point(s), ${esc(new Date(pts[0].t).toLocaleString())} → ${esc(new Date(pts[pts.length-1].t).toLocaleString())}. Dashed = escape-criterion depth cap (A=0.878). Gaps stay gaps.</p>`;
+        }
+
+        function stat(k, v){ return `<div><span class="k">${esc(k)}</span>${v}</div>`; }
+
+        // Shared investigate body: used in the expandable table row and
+        // on the well's own detail page (#well/<concept_id>).
+        function wellBody(w, history, big){
+            const hn = w.health_notes || {};
+            const tr = wellTrend(w, history);
+            const members = Array.isArray(w.members) ? w.members : null;
+            const domains = {};
+            (members || []).forEach(m => { const d = m.domain || m.channel; if (d) domains[d] = (domains[d]||0)+1; });
+            const domainList = Object.entries(domains).sort((a,b)=>b[1]-a[1]);
+            const title = w.semantic_interpretation || w.evidence_name || 'unnamed well';
+
+            let b = '<div class="mide-well-body">';
+            b += `<h3>Reading</h3><p><strong>${esc(title)}</strong> — semantic interpretation, uncertainty ${pct(w.semantic_uncertainty)}` +
+                (w.semantic_alternative ? `; alternative reading: <strong>${esc(w.semantic_alternative)}</strong>` : '') + `.</p>` +
+                `<p class="mide-meta">Evidence name (generated from the signals, naming uncertainty ${pct(w.label_uncertainty)}): ${esc(w.evidence_name || '')}</p>` +
+                (w.description ? `<p>${esc(w.description)}</p>` : '');
+            b += `<h3>Health note (${esc(hn.level || 'assessment')})</h3>` +
+                (hn.summary ? `<p>${esc(hn.summary)}</p>` : '') +
+                (hn.who_is_affected ? `<p><strong>Who is affected:</strong> ${esc(hn.who_is_affected)}</p>` : '') +
+                (hn.exit_costs ? `<p><strong>Exit costs:</strong> ${esc(hn.exit_costs)}</p>` : '') +
+                (w.intervention ? `<p><strong>Intervention:</strong> ${esc(w.intervention)}</p>` : '') +
+                (hn.kind ? `<p class="mide-meta">${esc(hn.kind)}</p>` : '');
+            b += `<h3>Trend</h3><p>${trendBadge(tr)}` +
+                (tr.previous_depth !== null && tr.previous_depth !== undefined
+                    ? ` <span class="mide-meta">previous A=${num(tr.previous_depth)} at ${esc(new Date(tr.previous_at).toLocaleString())}, now A=${num(w.depth)}</span>` : '') +
+                `</p>` + sparkline(tr, big);
+            const comp = w.indicator_components || {};
+            const compRows = [['prevalence', comp.prevalence], ['intensity', comp.intensity],
+                              ['attention', comp.attention], ['exposure breadth', comp.breadth]]
+                .filter(([,v]) => typeof v === 'number')
+                .map(([k,v]) => `<div class="mide-bar-row"><span class="k">${esc(k)}</span><span class="mide-bar"><i style="width:${Math.max(0,Math.min(100,v*100)).toFixed(0)}%"></i></span><span>${num(v,3)}</span></div>`).join('');
+            b += `<h3>Measurement</h3>` + (compRows ? compRows + '<p class="mide-meta">Depth A = 2.6 × (0.30 prevalence + 0.25 intensity + 0.20 attention + 0.25 exposure breadth).</p>' : '') +
+                '<div class="mide-stats">' +
+                stat('Depth A [band]', `${num(w.depth)} [${num(w.depth_low)}–${num(w.depth_high)}]`) +
+                stat('P_escape [band]', `${pct(w.p_escape)} [${pct(w.p_escape_low)}–${pct(w.p_escape_high)}]`) +
+                stat('Signals / domains', `${w.n_items ?? '–'} · ${w.origins ?? '–'} domains`) +
+                stat('Share of all signals', pct(w.share_of_signals)) +
+                stat('Confidence', pct(w.confidence)) +
+                stat('Echo ratio', pct(w.echo_ratio)) +
+                stat('Dominance / effective members', `${pct(w.dominance)} / ${num(w.effective_members,1)}`) +
+                stat('Mean assignment strength', num(w.mean_assignment_strength,3)) +
+                (w.breadth ? stat('Carried', esc(w.breadth)) : '') +
+                ((w.strata||[]).length ? stat('Strata', esc(w.strata.join(', '))) : '') +
+                '</div>';
+            if ((w.indicators||[]).length)
+                b += '<h3>Evidence indicators</h3><p>' + w.indicators.map(x =>
+                    `<span class="mide-chip hit">${esc(x.term)}${typeof x.weight==='number' ? ' ×'+num(x.weight,3) : ''}${x.items ? ' · '+x.items+' signals' : ''}</span>`).join('') + '</p>';
+            b += '<h3>Sources</h3>';
+            if (domainList.length)
+                b += '<p>' + domainList.map(([d,n]) => `<span class="mide-chip">${esc(d)} · ${n}</span>`).join('') + '</p>';
+            if ((w.channels||[]).length)
+                b += `<p class="mide-meta">Channels: ${esc(w.channels.join(', '))}</p>`;
+            if (!domainList.length && !(w.channels||[]).length)
+                b += '<p class="mide-meta">Source detail is not in this snapshot (older measurement format) — the next measurement includes it.</p>';
+            b += `<h3>Signals feeding this well${members ? ' ('+members.length+')' : ''}</h3>`;
+            if (!members) {
+                b += '<p class="mide-meta">Signal-level detail is not in this snapshot (older measurement format) — the next measurement includes every signal with its evidence hits. No substitute data is shown.</p>';
+            } else if (!members.length) {
+                b += '<p class="mide-meta">No member signals recorded for this well in this measurement.</p>';
+            } else {
+                b += '<ul class="mide-signals">' + members.map(m => {
+                    const url = safeUrl(m.url);
+                    const t = esc(m.title || '(untitled signal)');
+                    const meta = [m.channel, m.domain, m.trust_tier ? 'trust: '+m.trust_tier : null,
+                                  m.language, m.echo ? 'echo' : null,
+                                  typeof m.assignment_strength === 'number' ? 'assignment '+num(m.assignment_strength,2) : null]
+                                  .filter(Boolean).join(' · ');
+                    const hits = (m.hits||[]).map(x =>
+                        `<span class="mide-chip hit">${esc(x.term)}${typeof x.weight==='number' ? ' ×'+num(x.weight,2) : ''}</span>`).join('');
+                    return `<li>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${t}</a>` : t}` +
+                        `<br><span class="mide-meta">${esc(meta)}</span>` +
+                        (hits ? `<br>${hits}` : '') + '</li>';
+                }).join('') + '</ul>';
+            }
+            if (w.reason) b += `<details class="mide-health"><summary>Full rationale</summary><p class="mide-meta">${esc(w.reason)}</p></details>`;
+            return b + '</div>';
+        }
+
+        function searchTextOf(w){
+            const members = Array.isArray(w.members) ? w.members : [];
+            const verdict = verdictOf(w);
+            return [w.semantic_interpretation, w.evidence_name, w.concept_id, w.description,
+                verdict, VERDICT_LABEL[verdict], (w.health_notes||{}).level,
+                ...(w.channels || []),
+                ...(w.indicators || []).map(x=>x.term),
+                ...members.flatMap(m=>[m.title, m.channel, m.domain])]
+                .filter(Boolean).join(' ').toLowerCase();
+        }
+
+        // Sortable table state. Default: depth, deepest first. Positions
+        // (rank numbers) follow the chosen order; state survives the
+        // 60-second refresh, search and verdict filter.
+        let sortState = {key:'depth', dir:-1};
+        let wellsCache = [], historyCache = [];
+        const openIds = new Set();
+        const VERDICT_RANK = {red:0, yellow:1, green:2};
+        const SORT_COLUMNS = [
+            ['name', 'Well'], ['depth', 'Depth A'], ['p_escape', 'P_escape'],
+            ['trend', 'Trend Δ'], ['n_items', 'Signals'], ['origins', 'Domains'],
+            ['confidence', 'Confidence'], ['verdict', 'Verdict']];
+        function sortValue(w, key, history){
+            switch(key){
+                case 'name': return (w.semantic_interpretation || w.evidence_name || '').toLowerCase();
+                case 'trend': { const d = wellTrend(w, history).delta_depth; return d === null || d === undefined ? -Infinity : d; }
+                case 'verdict': return VERDICT_RANK[verdictOf(w)];
+                default: return typeof w[key] === 'number' ? w[key] : -Infinity;
+            }
+        }
+        function sortedWells(wells, history){
+            const {key, dir} = sortState;
+            return [...wells].sort((a,b)=>{
+                const va = sortValue(a,key,history), vb = sortValue(b,key,history);
+                const cmp = typeof va === 'string' ? va.localeCompare(vb) : (va < vb ? -1 : va > vb ? 1 : 0);
+                return cmp * dir || (b.depth - a.depth);
             });
-            return h + '</tbody></table>';
+        }
+
+        function ranking(wells, history){
+            if (!wells.length) return '<p>No well crystallised in the latest measurement — an honest empty result, not missing data.</p>';
+            const head = SORT_COLUMNS.map(([key,label])=>{
+                const active = sortState.key === key;
+                const arrow = active ? (sortState.dir === 1 ? ' ▲' : ' ▼') : '';
+                return `<th${active ? ` aria-sort="${sortState.dir === 1 ? 'ascending' : 'descending'}"` : ''}>` +
+                    `<button type="button" data-sort="${key}" title="Sort by ${esc(label)}">${esc(label)}${arrow}</button></th>`;
+            }).join('') + '<th></th>';
+            const rows = sortedWells(wells, history).map((w,i)=>{
+                const verdict = verdictOf(w);
+                const tr = wellTrend(w, history);
+                const title = w.semantic_interpretation || w.evidence_name || 'unnamed well';
+                const open = openIds.has(w.concept_id);
+                return `<tr class="mide-well-row verdict-${verdict}" data-concept-id="${esc(w.concept_id || '')}" data-verdict="${verdict}" data-search="${esc(searchTextOf(w))}">` +
+                    `<td><span class="mide-meta">#${i+1}</span> <a href="#well/${esc(encodeURIComponent(w.concept_id || ''))}"><strong>${esc(title)}</strong></a>` +
+                    `<br><span class="mide-meta">Evidence: ${esc(w.evidence_name || '')}</span></td>` +
+                    `<td class="depth">${num(w.depth)}<br><span class="mide-meta">[${num(w.depth_low)}–${num(w.depth_high)}]</span></td>` +
+                    `<td>${pct(w.p_escape)}</td>` +
+                    `<td>${trendBadge(tr)}</td>` +
+                    `<td>${w.n_items ?? '–'}</td><td>${w.origins ?? '–'}</td>` +
+                    `<td>${pct(w.confidence)}</td>` +
+                    `<td><span class="mide-badge ${verdict}">${VERDICT_LABEL[verdict]}</span></td>` +
+                    `<td><button type="button" class="mide-expand" data-expand="${esc(w.concept_id || '')}" aria-expanded="${open}">${open ? '▾' : '▸'} Investigate</button></td></tr>` +
+                    `<tr class="mide-detail-row${open ? '' : ' mide-hidden'}" data-concept-id="${esc(w.concept_id || '')}"><td colspan="9">` +
+                    wellBody(w, history, false) +
+                    `<p><a href="#well/${esc(encodeURIComponent(w.concept_id || ''))}">Open this well's detail page →</a></p></td></tr>`;
+            }).join('');
+            return `<div class="mide-table-wrap"><table class="mide-table mide-sortable"><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>`;
+        }
+
+        // Detail subpage via hash route: live/#well/<concept_id>
+        // Deep-linkable, browser back works via hashchange.
+        function routeWellId(){
+            const m = /^#well\/(.+)$/.exec(location.hash || '');
+            return m ? decodeURIComponent(m[1]) : null;
+        }
+        function renderDetail(){
+            const id = routeWellId();
+            const show = !!id;
+            $('mide-detail-panel').classList.toggle('mide-hidden', !show);
+            ['mide-sonar-panel','mide-list-panel','mide-trends-panel']
+                .forEach(pid => $(pid).classList.toggle('mide-hidden', show));
+            if (!show) return;
+            const w = wellsCache.find(x => x.concept_id === id);
+            if (!w){
+                // Honest absence: say when it was last measured, invent nothing.
+                let last = null;
+                historyCache.forEach(pt => { if (pt.wells && pt.wells[id]) last = {t: pt.t, ...pt.wells[id]}; });
+                $('mide-detail').innerHTML =
+                    `<div class="mide-detail-head"><h2>Well not in the latest measurement</h2></div>` +
+                    `<p>No well with id <code>${esc(id)}</code> crystallised in the latest measurement. ` +
+                    `Wells form from the live signals each time, so one can disappear when its mechanic stops showing up — this is an honest absence, not missing data.</p>` +
+                    (last ? `<p class="mide-meta">Last measured: ${esc(new Date(last.t).toLocaleString())} as “${esc(last.label || id)}” with depth A=${num(last.depth)}, P_escape ${pct(last.p_escape)}.</p>`
+                          : '<p class="mide-meta">It also does not appear in the accumulated trend history.</p>') +
+                    `<p><a href="#">← Back to all wells</a></p>`;
+                return;
+            }
+            const verdict = verdictOf(w);
+            const title = w.semantic_interpretation || w.evidence_name || 'unnamed well';
+            $('mide-detail').innerHTML =
+                `<div class="mide-detail-head"><h2>${esc(title)} <span class="mide-badge ${verdict}">${VERDICT_LABEL[verdict]}</span></h2>` +
+                `<p class="mide-meta">Evidence: ${esc(w.evidence_name || '')} · depth A=${num(w.depth)} [${num(w.depth_low)}–${num(w.depth_high)}] · ` +
+                `P_escape ${pct(w.p_escape)} [${pct(w.p_escape_low)}–${pct(w.p_escape_high)}] · ${w.n_items ?? '–'} signals · ${w.origins ?? '–'} domains` +
+                (lastLatest ? ` · measured ${esc(new Date(lastLatest.generated_at).toLocaleString())}` : '') + `</p>` +
+                `<p class="mide-meta">This page is a shareable deep link: the well id is in the URL hash. It updates in place when a new measurement arrives.</p></div>` +
+                wellBody(w, historyCache, true);
+        }
+
+        let totalWells = 0;
+        function applyWellFilter(){
+            const q = ($('mide-search').value || '').trim().toLowerCase();
+            const vf = $('mide-verdict-filter').value || 'all';
+            let shown = 0;
+            document.querySelectorAll('tr.mide-well-row').forEach(r => {
+                const vOk = vf === 'all' || r.dataset.verdict === vf ||
+                            (vf === 'red-yellow' && (r.dataset.verdict === 'red' || r.dataset.verdict === 'yellow'));
+                const ok = (!q || r.dataset.search.includes(q)) && vOk;
+                r.classList.toggle('mide-hidden', !ok);
+                const detail = r.nextElementSibling;
+                if (detail) detail.classList.toggle('mide-hidden', !(ok && openIds.has(r.dataset.conceptId)));
+                if (ok) shown++;
+            });
+            $('mide-shown').textContent = `Showing ${shown} of ${totalWells} wells.`;
+        }
+        function rerenderList(){
+            $('mide-ranking').innerHTML = ranking(wellsCache, historyCache);
+            applyWellFilter();
+        }
+        function wireWellControls(){
+            $('mide-search').addEventListener('input', applyWellFilter);
+            $('mide-verdict-filter').addEventListener('change', applyWellFilter);
+            $('mide-expand-all').addEventListener('click', () => {
+                document.querySelectorAll('tr.mide-well-row').forEach(r => {
+                    if (!r.classList.contains('mide-hidden')) openIds.add(r.dataset.conceptId);
+                });
+                rerenderList();
+            });
+            $('mide-collapse-all').addEventListener('click', () => { openIds.clear(); rerenderList(); });
+            // Sort headers + expand buttons (delegated: table re-renders).
+            $('mide-ranking').addEventListener('click', ev => {
+                const sortBtn = ev.target.closest('[data-sort]');
+                if (sortBtn){
+                    const key = sortBtn.dataset.sort;
+                    if (sortState.key === key) sortState.dir *= -1;
+                    else sortState = {key, dir: (key === 'name' || key === 'verdict') ? 1 : -1};
+                    rerenderList();
+                    return;
+                }
+                const expBtn = ev.target.closest('[data-expand]');
+                if (expBtn){
+                    const id = expBtn.dataset.expand;
+                    if (openIds.has(id)) openIds.delete(id); else openIds.add(id);
+                    rerenderList();
+                }
+            });
+            window.addEventListener('hashchange', renderDetail);
         }
 
         function drawTrends(history){
@@ -172,22 +515,73 @@
             ctx.fillText(end, W-12-ctx.measureText(end).width, H-14);
         }
 
-        Promise.all([
-            fetch('../data/latest.json', {cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }),
-            fetch('../data/history.json', {cache:'no-cache'}).then(r=>r.ok ? r.json() : []).catch(()=>[])
-        ]).then(([latest, history])=>{
+        // Dynamic refresh: re-check latest.json/history.json every 60 s
+        // (paused while the tab is hidden, immediate check when it becomes
+        // visible again). Re-render only when generated_at actually
+        // changed — no flicker — and keep expanded wells, the search term
+        // and the verdict filter across re-renders. Honest cadence: new
+        // measurements arrive every 30 minutes via the GitHub Action; this
+        // page only picks them up without a manual reload.
+        let lastGeneratedAt = null;
+        let lastLatest = null;
+        const REFRESH_MS = 60000;
+
+        function statusText(latest){
             const when = new Date(latest.generated_at);
             const ageMin = Math.max(0, Math.round((Date.now()-when.getTime())/60000));
-            $('mide-status').textContent =
-                `Latest measurement: ${when.toLocaleString()} (${ageMin} min ago) · engine v${latest.engine_version} · re-measured every 30 minutes by GitHub Action.` +
+            return `Latest measurement: ${when.toLocaleString()} (${ageMin} min ago) · engine v${latest.engine_version} · ` +
+                `new measurements every 30 minutes by GitHub Action; this page checks for a newer one every 60 seconds and updates in place.` +
                 (ageMin > 90 ? ' This measurement is stale — the scheduled action may not be active yet.' : '');
+        }
+
+        function renderAll(latest, history){
+            const wells = latest.wells || [];
+            const nWells = typeof latest.n_wells === 'number' ? latest.n_wells : wells.length;
+            totalWells = wells.length;
+            wellsCache = wells;
+            historyCache = history;
+            lastLatest = latest;
+            $('mide-status').textContent = statusText(latest);
             $('mide-source-info').textContent = latest.source_info || '';
-            drawSonar(latest.wells || []);
-            $('mide-ranking').innerHTML = ranking(latest.wells || []);
-            drawTrends(Array.isArray(history) ? history : []);
-        }).catch(err=>{
-            $('mide-status').textContent = 'Measurement data could not be loaded (' + err.message + '). No substitute data is shown.';
-            $('mide-ranking').innerHTML = '<p>Honest error state: no data, no fake wells.</p>';
+            $('mide-wells-title').textContent = `All wells found (${nWells}) — expand to investigate`;
+            drawSonar(wells);
+            // Sort order, expanded wells, search term and verdict filter
+            // all survive: they live in state / untouched controls.
+            rerenderList();
+            drawTrends(history);
+            renderDetail();  // detail page (if open) updates in place too
+            lastGeneratedAt = latest.generated_at;
+        }
+
+        function loadData(isInitial){
+            return Promise.all([
+                fetch('../data/latest.json', {cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(r.status); return r.json(); }),
+                fetch('../data/history.json', {cache:'no-cache'}).then(r=>r.ok ? r.json() : []).catch(()=>[])
+            ]).then(([latest, history])=>{
+                history = Array.isArray(history) ? history : [];
+                if (!isInitial && latest.generated_at === lastGeneratedAt){
+                    // Nothing new: only refresh the age, never re-render.
+                    if (lastLatest) $('mide-status').textContent = statusText(lastLatest);
+                    return;
+                }
+                renderAll(latest, history);
+            }).catch(err=>{
+                if (isInitial){
+                    $('mide-status').textContent = 'Measurement data could not be loaded (' + err.message + '). No substitute data is shown.';
+                    $('mide-ranking').innerHTML = '<p>Honest error state: no data, no fake wells.</p>';
+                } else if (lastLatest){
+                    // Keep showing the last real measurement.
+                    $('mide-status').textContent = statusText(lastLatest) +
+                        ' (Last refresh check failed: ' + err.message + '.)';
+                }
+            });
+        }
+
+        wireWellControls();
+        loadData(true);
+        setInterval(() => { if (!document.hidden) loadData(false); }, REFRESH_MS);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) loadData(false);
         });
     })();
     </script>
