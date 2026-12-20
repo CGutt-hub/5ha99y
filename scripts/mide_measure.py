@@ -98,7 +98,7 @@ def slim_row(r: dict) -> dict:
             "confidence", "n_items", "origins", "share_of_signals",
             "channels", "strata", "indicators", "indicator_components",
             "echo_ratio", "dominance", "effective_members", "breadth",
-            "label_uncertainty", "mean_assignment_strength",
+            "label_uncertainty", "mean_assignment_strength", "width",
             "assignment_uncertainty", "gate", "barrier",
             "intervention", "health_notes", "reason"]
     out = {k: r.get(k) for k in keys}
@@ -107,6 +107,13 @@ def slim_row(r: dict) -> dict:
     out["semantic_alternatives"] = [
         {"concept": a.get("concept"), "score": a.get("score")}
         for a in alts if isinstance(a, dict)]
+    if out.get("width") is None:
+        # digest_rows does not export the Gaussian width; the engine sets
+        # it deterministically from the echo ratio for every well kind:
+        # width = 0.20 * (1.2 - 0.55 * echo_ratio). Exported so the
+        # website's intervention simulation runs the identical Kramers
+        # formula instead of approximating it.
+        out["width"] = round(0.20 * (1.2 - 0.55 * (r.get("echo_ratio") or 0.0)), 4)
     out["members"] = [slim_member(m) for m in (r.get("members") or [])]
     return out
 
@@ -168,7 +175,8 @@ def main() -> int:
     import mide_simulation as mide  # noqa: E402
 
     wells, info, method = mide.build_wells_with_methodology(mide.parse_scope("global"))
-    rows = mide.digest_rows(wells, mide.Params())
+    params = mide.Params()
+    rows = mide.digest_rows(wells, params)
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
     DATA_DIR.mkdir(parents=True, exist_ok=True)
@@ -178,10 +186,42 @@ def main() -> int:
     slim = [slim_row(r) for r in rows]  # all wells, no top-N cut
     attach_trends(slim, history, now)
 
+    # Frame metrics (proxy/model indices, formulas disclosed on the page):
+    #   hazard load H = sum over wells of max(0, epsilon - P_escape)
+    #   lethargy    L = 0.5 * (share of signals in too-deep wells)
+    #                 + 0.5 * (1 - min P_escape)
+    eps = params.epsilon
+    too_deep = [r for r in slim if r["too_deep"]]
+    signal_share_too_deep = round(
+        sum(r.get("share_of_signals") or 0.0 for r in too_deep), 4)
+    min_p_escape = min((r["p_escape"] for r in slim), default=None)
+    hazard = {
+        "epsilon": eps,
+        "n_red": sum(1 for r in slim if r.get("verdict") == "red"),
+        "n_yellow": sum(1 for r in slim if r.get("verdict") == "yellow"),
+        "n_green": sum(1 for r in slim if r.get("verdict") == "green"),
+        "min_p_escape": min_p_escape,
+        "signal_share_too_deep": signal_share_too_deep,
+        "hazard_load": round(sum(max(0.0, eps - r["p_escape"])
+                                 for r in slim), 4),
+        "lethargy": (round(0.5 * signal_share_too_deep
+                           + 0.5 * (1.0 - min_p_escape), 4)
+                     if min_p_escape is not None else None),
+        "formula": "hazard load = sum max(0, epsilon - P_escape); "
+                   "lethargy = 0.5*signal share in too-deep wells "
+                   "+ 0.5*(1 - min P_escape). Proxy/model indices, "
+                   "not behavioural measurements.",
+    }
+
     snapshot = {
         "generated_at": now,
         "engine_version": mide.VERSION,
         "n_wells": len(slim),
+        # Model parameters of this measurement, so the website's
+        # intervention simulation runs the identical Kramers formula.
+        "model": {"theta": params.theta, "sigma": params.sigma,
+                  "horizon": params.horizon, "epsilon": params.epsilon,
+                  "pause_fraction": params.pause_fraction},
         "source_info": info,
         "methodology": {
             "note": method.get("note") or method.get("summary") or "",
@@ -193,6 +233,7 @@ def main() -> int:
                      f"{TREND_EPS} counts as stable. Series are real "
                      "measurement points, gaps stay gaps.",
         },
+        "hazard": hazard,
         "wells": slim,
     }
 
@@ -204,6 +245,8 @@ def main() -> int:
         "wells": {well_key(r): {
             "depth": r["depth"], "p_escape": r["p_escape"],
             "label": r.get("semantic_interpretation") or r["evidence_name"],
+            "share_of_signals": r.get("share_of_signals"),
+            "too_deep": r.get("too_deep"), "verdict": r.get("verdict"),
         } for r in rows},
     })
     history = history[-HISTORY_CAP:]

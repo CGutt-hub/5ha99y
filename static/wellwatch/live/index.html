@@ -74,6 +74,28 @@
         .mide-controls select { background:#1a1a1a; color:var(--mide-text); border:1px solid #3a3a3a; border-radius:8px; padding:.45rem .6rem; font:inherit; }
         .mide-legend { display:flex; flex-wrap:wrap; gap:.8rem; font-size:.85em; color:var(--mide-muted); }
         .mide-legend span::before { content:""; display:inline-block; width:.7em; height:.7em; border-radius:50%; margin-right:.35em; background:var(--c,#888); }
+        .mide-hazard { border:1px solid #3a3a3a; border-left:6px solid var(--mide-red); border-radius:10px; padding:.6rem .8rem; margin:.6rem 0; background:#141010; }
+        .mide-hazard h3 { margin:0 0 .4rem; color:var(--mide-text); }
+        .mide-hazard .big { font-size:1.35em; font-weight:700; }
+        .mide-intervention { border:1px solid var(--mide-accent); border-left:6px solid var(--mide-accent); border-radius:10px; padding:.6rem .8rem; margin:.6rem 0; background:#171408; }
+        .mide-intervention h3 { margin-top:0; }
+        .mide-sim { border:1px solid #3a3a3a; border-radius:10px; padding:.7rem .8rem; margin:.6rem 0; background:#121212; }
+        .mide-sim label { display:flex; flex-wrap:wrap; gap:.4rem .8rem; align-items:center; margin:.45rem 0; font-size:.95em; }
+        .mide-sim label span.k { flex:0 0 11em; color:var(--mide-muted); }
+        .mide-sim input[type="range"] { flex:1 1 160px; min-width:0; accent-color:var(--mide-accent); }
+        .mide-sim .mide-sim-out { font-size:1.05em; margin:.6rem 0 .2rem; }
+        .mide-sim button { background:#1a1a1a; color:var(--mide-accent); border:1px solid #3a3a3a; border-radius:8px; padding:.35rem .65rem; font:inherit; cursor:pointer; margin:.15rem .3rem .15rem 0; }
+        /* Desktop HUD: sonar + trends side by side, dense table below.
+           Mobile stays stacked in DOM order. */
+        @media (min-width:1100px){
+            .mide-live { display:grid; grid-template-columns:1fr 1fr; gap:0 1rem; align-items:start; }
+            .mide-live > * { grid-column:1 / -1; min-width:0; }
+            #mide-detail-panel { order:1; }
+            #mide-sonar-panel { grid-column:1; order:2; }
+            #mide-trends-panel { grid-column:2; order:3; }
+            #mide-list-panel { order:4; }
+            .mide-panel { padding:.85rem; margin:.6rem 0; }
+        }
         @media (max-width:640px){ table.mide-table{font-size:.85em} .mide-panel{padding:.7rem} }
     </style>
 </head>
@@ -82,7 +104,7 @@
     <main>
         <div class="content mide-live">
             <h1>wellwatch — Incentive Wells, Measured Live</h1>
-            <p>The social gravity field, measured from the live internet: which incentive wells exist right now, how deep they are, and whether people can still get out. A GitHub Action re-measures every 30 minutes; this page shows the latest real measurement and the trend of every well over time. <a href="../">What is wellwatch?</a> The theory behind it is <a href="../../mide/">MiDe (Mindful Incentive Design)</a>.</p>
+            <p>wellwatch identifies incentive wells that are too deep — and its simulations show what happens when you intervene. The social gravity field, measured from the live internet: which wells exist right now, how deep they are, and whether people can still get out. Interventions are changes to the topology of that field — flatten a well, weaken the pull, build in pauses — and the simulation makes their effect visible: does escape become realistic again? A GitHub Action re-measures every 30 minutes; this page shows the latest real measurement and the trend of every well over time. <a href="../">What is wellwatch?</a> The theory behind it is <a href="../../mide/">MiDe (Mindful Incentive Design)</a>.</p>
             <p class="mide-meta" id="mide-status">Loading latest measurement…</p>
 
             <section class="mide-panel mide-hidden" id="mide-detail-panel" aria-label="Well detail">
@@ -99,6 +121,7 @@
             <section class="mide-panel" id="mide-list-panel" aria-label="All wells found">
                 <h2 id="mide-wells-title">All wells found — expand to investigate</h2>
                 <p class="mide-meta">Every well crystallised in the latest measurement, deepest first — no top-N cut. Click a column header to sort (positions move with the chosen order; default: depth, deepest first). Expand a row to investigate in place, or click a well's name for its own detail page (shareable deep link).</p>
+                <div id="mide-hazard" aria-label="Hazard load and lethargy"></div>
                 <div class="mide-verdict-legend" aria-label="Colour legend">
                     <span style="--c:#e5484d"><strong>Red — dangerous:</strong> too deep, escape probability P_escape below ε = 50% (escape criterion missed), or health level “high concern”.</span>
                     <span style="--c:#ffd60a"><strong>Yellow — borderline:</strong> P_escape only just above ε (within 10 percentage points), or the uncertainty band crosses ε (band low end below 50%), or health level “concern”.</span>
@@ -235,6 +258,185 @@
 
         function stat(k, v){ return `<div><span class="k">${esc(k)}</span>${v}</div>`; }
 
+        // Frame metrics: hazard load + lethargy (proxy/model indices,
+        // formulas disclosed in the UI; identical to the snapshot's
+        // `hazard` block, computed here so older snapshots work too).
+        //   hazard load H = Σ max(0, ε − P_escape) over all wells
+        //   lethargy    L = ½·(signal share in too-deep wells)
+        //                 + ½·(1 − min P_escape)
+        function frameMetrics(wells, pOverride){
+            const eps = modelParams().epsilon;
+            const pOf = w => (pOverride && pOverride.conceptId === w.concept_id)
+                ? pOverride.pEscape : w.p_escape;
+            const counts = {red:0, yellow:0, green:0};
+            wells.forEach(w => counts[verdictOf(w)]++);
+            const minP = wells.length ? Math.min(...wells.map(pOf)) : null;
+            const shareTooDeep = wells
+                .filter(w => pOf(w) < eps)
+                .reduce((a,w) => a + (w.share_of_signals || 0), 0);
+            return {
+                counts, minP, shareTooDeep,
+                hazardLoad: wells.reduce((a,w) => a + Math.max(0, eps - pOf(w)), 0),
+                lethargy: minP === null ? null
+                    : 0.5 * shareTooDeep + 0.5 * (1 - minP),
+            };
+        }
+        function hazardContribution(w){
+            return Math.max(0, modelParams().epsilon - w.p_escape);
+        }
+        // Trend series from history: hazard load per point (always
+        // computable); lethargy only where signal shares were recorded
+        // (older points stay honest gaps).
+        function frameTrendSeries(history){
+            const eps = modelParams().epsilon;
+            return (history || []).map(pt => {
+                const ws = Object.values(pt.wells || {});
+                if (!ws.length) return null;
+                const minP = Math.min(...ws.map(w => w.p_escape));
+                const hazardLoad = ws.reduce((a,w) => a + Math.max(0, eps - w.p_escape), 0);
+                const lethargy = ws.every(w => typeof w.share_of_signals === 'number')
+                    ? 0.5 * ws.filter(w => w.p_escape < eps)
+                              .reduce((a,w) => a + w.share_of_signals, 0)
+                      + 0.5 * (1 - minP)
+                    : null;
+                return {t: pt.t, hazardLoad, lethargy};
+            }).filter(Boolean);
+        }
+        function miniSpark(values, color){
+            const pts = values.filter(v => typeof v === 'number');
+            if (pts.length < 2) return '';
+            const W = 220, H = 44, pad = 5;
+            const max = Math.max(...pts, 0.01) * 1.15;
+            const xy = pts.map((v,i) => [pad + i/(pts.length-1)*(W-2*pad), H-pad-(v/max)*(H-2*pad)]);
+            const line = xy.map((c,i)=>(i?'L':'M')+c[0].toFixed(1)+' '+c[1].toFixed(1)).join(' ');
+            return `<svg class="mide-spark" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Trend sparkline">` +
+                `<path d="${line}" fill="none" stroke="${color}" stroke-width="2"/></svg>`;
+        }
+        function renderHazard(wells, history){
+            const el = $('mide-hazard');
+            if (!wells.length){
+                el.innerHTML = '<div class="mide-hazard"><h3>Hazard load &amp; lethargy</h3>' +
+                    '<p class="mide-meta">No well crystallised in this measurement, so there is no hazard load to report — an honest empty result.</p></div>';
+                return;
+            }
+            const m = frameMetrics(wells);
+            const eps = modelParams().epsilon;
+            const series = frameTrendSeries(history);
+            const lethSeries = series.map(s => s.lethargy);
+            el.innerHTML = `<div class="mide-hazard"><h3>Hazard load &amp; lethargy — escape velocity frame</h3>
+                <div class="mide-stats">
+                    ${stat('Hazard load H', `<span class="big">${num(m.hazardLoad,3)}</span>`)}
+                    ${stat('Lethargy L', `<span class="big">${num(m.lethargy,3)}</span>`)}
+                    ${stat('Wells red / yellow / green', `${m.counts.red} / ${m.counts.yellow} / ${m.counts.green}`)}
+                    ${stat('Min P_escape vs ε', `${pct(m.minP)} vs ${pct(eps)}`)}
+                    ${stat('Signals in too-deep wells', pct(m.shareTooDeep))}
+                </div>
+                <p class="mide-meta">Hazard load H = Σ max(0, ε − P_escape) over all wells: how far the field as a whole falls short of the escape velocity criterion (H = 0 means every well lets at least ε = ${pct(eps)} out).
+                Lethargy L = ½·(share of signals in too-deep wells) + ½·(1 − min P_escape): how strongly the field holds people in place, from 0 (everyone can leave) towards 1.
+                Both are proxy/model indices derived from the measurement, not behavioural measurements.</p>
+                ${series.length >= 2 ? `<p class="mide-meta">Hazard load trend (${series.length} measurements):</p>` + miniSpark(series.map(s=>s.hazardLoad), '#e5484d') : ''}
+                ${lethSeries.filter(v=>typeof v==='number').length >= 2 ? `<p class="mide-meta">Lethargy trend:</p>` + miniSpark(lethSeries, '#c9a227') : '<p class="mide-meta">Lethargy trend accumulates from now on (signal shares are recorded per measurement).</p>'}
+            </div>`;
+        }
+
+        // Intervention simulation: the identical Kramers formula the
+        // engine measured with (isolated-well approximation), fed with
+        // the measured depth/width and the model parameters exported in
+        // the snapshot. Model calculation, not a measurement.
+        function modelParams(){
+            const m = (lastLatest && lastLatest.model) || {};
+            return {theta: m.theta ?? 1.05, sigma: m.sigma ?? 0.65,
+                    horizon: m.horizon ?? 20, epsilon: m.epsilon ?? 0.5};
+        }
+        function wellWidth(w){
+            return typeof w.width === 'number' ? w.width
+                 : 0.20 * (1.2 - 0.55 * (w.echo_ratio || 0));
+        }
+        function kramersPescape(depth, width, thetaEff){
+            const {sigma, horizon} = modelParams();
+            const aEff = Math.max(0, thetaEff) * depth;
+            if (aEff <= 0) return 1;
+            const barrier = aEff * (1 - Math.exp(-2));
+            const cMin = aEff / (width * width), cSad = 0.35 * cMin;
+            const D = sigma * sigma / 2;
+            const rate = Math.sqrt(cMin * cSad) / (2 * Math.PI) * Math.exp(-barrier / D);
+            return Math.min(1, Math.max(0, 1 - Math.exp(-rate * horizon)));
+        }
+        function interventionHint(w){
+            if (!w.too_deep) return 'none needed — keep observing';
+            const m = /A_max <= ([0-9.]+)/.exec(w.intervention || '');
+            return (m ? `cap depth A ≤ ${m[1]}` : 'flatten the well') +
+                   ', or lower pull θ / add pauses';
+        }
+
+        let simState = null;  // {conceptId, cap, theta, pause}
+        function simHtml(w){
+            const mp = modelParams();
+            if (!simState || simState.conceptId !== w.concept_id)
+                simState = {conceptId: w.concept_id, cap: w.depth, theta: mp.theta, pause: 0};
+            const capMax = Math.max(2.6, w.depth);
+            return `<div class="mide-sim" aria-label="Intervention simulation">
+                <h3>Intervention simulation — see what happens</h3>
+                <p class="mide-meta">An intervention is a change to the topology of the field. Move the levers — flatten this well (depth cap A_max), weaken the algorithmic pull θ, or switch the feed off part of the time (pauses) — and see what happens: whether people could get out again. Shown with the MiDe Kramers formula and this measurement's parameters (σ=${mp.sigma}, horizon T=${mp.horizon}, ε=${pct(mp.epsilon)}); a model of the field, not a new measurement — the measured values on this page stay untouched.</p>
+                <label><span class="k">Depth cap A_max</span><input type="range" data-sim="cap" min="0.1" max="${capMax.toFixed(2)}" step="0.01" value="${simState.cap}"><span data-sim-val="cap"></span></label>
+                <label><span class="k">Pull θ</span><input type="range" data-sim="theta" min="0" max="1.5" step="0.01" value="${simState.theta}"><span data-sim-val="theta"></span></label>
+                <label><span class="k">Pauses (feed off)</span><input type="range" data-sim="pause" min="0" max="0.8" step="0.01" value="${simState.pause}"><span data-sim-val="pause"></span></label>
+                <p>
+                    <button type="button" data-preset="cap">Recommended cap A ≤ 0.878</button>
+                    <button type="button" data-preset="mindful">Mindful preset (θ=0.32, pauses 25%, cap 0.85)</button>
+                    <button type="button" data-preset="reset">Reset to measured</button>
+                </p>
+                <p class="mide-sim-out" data-sim-out></p>
+            </div>`;
+        }
+        function updateSim(){
+            const id = routeWellId();
+            const w = wellsCache.find(x => x.concept_id === id);
+            const out = document.querySelector('[data-sim-out]');
+            if (!w || !out || !simState) return;
+            const mp = modelParams();
+            const depthAfter = Math.min(w.depth, simState.cap);
+            const thetaEff = simState.theta * (1 - simState.pause);
+            const pAfter = kramersPescape(depthAfter, wellWidth(w), thetaEff);
+            const verdictAfter = pAfter < mp.epsilon ? 'red' : pAfter < mp.epsilon + 0.10 ? 'yellow' : 'green';
+            const setVal = (k, txt) => { const el = document.querySelector(`[data-sim-val="${k}"]`); if (el) el.textContent = txt; };
+            setVal('cap', 'A ≤ ' + num(simState.cap) + (simState.cap >= w.depth ? ' (no cap effect)' : ''));
+            setVal('theta', 'θ = ' + num(simState.theta));
+            setVal('pause', pct(simState.pause) + ' of the time');
+            out.innerHTML = `What happens: P_escape before (measured): <strong>${pct(w.p_escape)}</strong> → ` +
+                `after the intervention (simulated): <strong>${pct(pAfter)}</strong> ` +
+                `<span class="mide-badge ${verdictAfter}">${VERDICT_LABEL[verdictAfter]}</span>` +
+                `<br><span class="mide-meta">Effective depth A=${num(depthAfter)}, effective pull θ=${num(thetaEff)}; escape criterion ε=${pct(mp.epsilon)}.</span>` +
+                hazardSimLine(w, pAfter);
+        }
+        function hazardSimLine(w, pAfter){
+            if (!wellsCache.length) return '';
+            const before = frameMetrics(wellsCache);
+            const after = frameMetrics(wellsCache, {conceptId: w.concept_id, pEscape: pAfter});
+            return `<br>Hazard load H: <strong>${num(before.hazardLoad,3)}</strong> → <strong>${num(after.hazardLoad,3)}</strong>` +
+                   ` · Lethargy L: <strong>${num(before.lethargy,3)}</strong> → <strong>${num(after.lethargy,3)}</strong>` +
+                   ` <span class="mide-meta">(this well's hazard contribution ${num(hazardContribution(w),3)} → ${num(Math.max(0, modelParams().epsilon - pAfter),3)})</span>`;
+        }
+        function wireSim(){
+            const panel = $('mide-detail-panel');
+            panel.addEventListener('input', ev => {
+                const key = ev.target.dataset && ev.target.dataset.sim;
+                if (!key || !simState) return;
+                simState[key] = parseFloat(ev.target.value);
+                updateSim();
+            });
+            panel.addEventListener('click', ev => {
+                const preset = ev.target.dataset && ev.target.dataset.preset;
+                if (!preset || !simState) return;
+                const w = wellsCache.find(x => x.concept_id === routeWellId());
+                if (!w) return;
+                if (preset === 'cap') simState.cap = 0.878;
+                if (preset === 'mindful') Object.assign(simState, {cap:0.85, theta:0.32, pause:0.25});
+                if (preset === 'reset') Object.assign(simState, {cap:w.depth, theta:modelParams().theta, pause:0});
+                renderDetail();  // sliders pick up the new state
+            });
+        }
+
         // Shared investigate body: used in the expandable table row and
         // on the well's own detail page (#well/<concept_id>).
         function wellBody(w, history, big){
@@ -247,6 +449,11 @@
             const title = w.semantic_interpretation || w.evidence_name || 'unnamed well';
 
             let b = '<div class="mide-well-body">';
+            b += `<div class="mide-intervention"><h3>Recommended intervention</h3>` +
+                (w.intervention ? `<p>${esc(w.intervention)}</p>` : '') +
+                (hn.recommended_intervention ? `<p class="mide-meta">${esc(hn.recommended_intervention)}</p>` : '') +
+                `</div>`;
+            if (big) b += simHtml(w);
             b += `<h3>Reading</h3><p><strong>${esc(title)}</strong> — semantic interpretation, uncertainty ${pct(w.semantic_uncertainty)}` +
                 (w.semantic_alternative ? `; alternative reading: <strong>${esc(w.semantic_alternative)}</strong>` : '') + `.</p>` +
                 `<p class="mide-meta">Evidence name (generated from the signals, naming uncertainty ${pct(w.label_uncertainty)}): ${esc(w.evidence_name || '')}</p>` +
@@ -255,7 +462,6 @@
                 (hn.summary ? `<p>${esc(hn.summary)}</p>` : '') +
                 (hn.who_is_affected ? `<p><strong>Who is affected:</strong> ${esc(hn.who_is_affected)}</p>` : '') +
                 (hn.exit_costs ? `<p><strong>Exit costs:</strong> ${esc(hn.exit_costs)}</p>` : '') +
-                (w.intervention ? `<p><strong>Intervention:</strong> ${esc(w.intervention)}</p>` : '') +
                 (hn.kind ? `<p class="mide-meta">${esc(hn.kind)}</p>` : '');
             b += `<h3>Trend</h3><p>${trendBadge(tr)}` +
                 (tr.previous_depth !== null && tr.previous_depth !== undefined
@@ -276,6 +482,10 @@
                 stat('Echo ratio', pct(w.echo_ratio)) +
                 stat('Dominance / effective members', `${pct(w.dominance)} / ${num(w.effective_members,1)}`) +
                 stat('Mean assignment strength', num(w.mean_assignment_strength,3)) +
+                stat('Hazard load contribution', `${num(hazardContribution(w),3)} of H=${num(frameMetrics(wellsCache.length ? wellsCache : [w]).hazardLoad,3)}`) +
+                stat('Lethargy contribution', w.too_deep
+                    ? `${num(0.5*(w.share_of_signals||0),3)} via trapped signal share${wellsCache.length && w.p_escape === Math.min(...wellsCache.map(x=>x.p_escape)) ? ' + sets the min P_escape term' : ''}`
+                    : 'none (within criterion)') +
                 (w.breadth ? stat('Carried', esc(w.breadth)) : '') +
                 ((w.strata||[]).length ? stat('Strata', esc(w.strata.join(', '))) : '') +
                 '</div>';
@@ -367,7 +577,8 @@
                 const open = openIds.has(w.concept_id);
                 return `<tr class="mide-well-row verdict-${verdict}" data-concept-id="${esc(w.concept_id || '')}" data-verdict="${verdict}" data-search="${esc(searchTextOf(w))}">` +
                     `<td><span class="mide-meta">#${i+1}</span> <a href="#well/${esc(encodeURIComponent(w.concept_id || ''))}"><strong>${esc(title)}</strong></a>` +
-                    `<br><span class="mide-meta">Evidence: ${esc(w.evidence_name || '')}</span></td>` +
+                    `<br><span class="mide-meta">Evidence: ${esc(w.evidence_name || '')}</span>` +
+                    `<br><span class="mide-meta">Intervention: ${esc(interventionHint(w))}</span></td>` +
                     `<td class="depth">${num(w.depth)}<br><span class="mide-meta">[${num(w.depth_low)}–${num(w.depth_high)}]</span></td>` +
                     `<td>${pct(w.p_escape)}</td>` +
                     `<td>${trendBadge(tr)}</td>` +
@@ -418,6 +629,7 @@
                 (lastLatest ? ` · measured ${esc(new Date(lastLatest.generated_at).toLocaleString())}` : '') + `</p>` +
                 `<p class="mide-meta">This page is a shareable deep link: the well id is in the URL hash. It updates in place when a new measurement arrives.</p></div>` +
                 wellBody(w, historyCache, true);
+            updateSim();
         }
 
         let totalWells = 0;
@@ -548,6 +760,7 @@
             // Sort order, expanded wells, search term and verdict filter
             // all survive: they live in state / untouched controls.
             rerenderList();
+            renderHazard(wells, history);
             drawTrends(history);
             renderDetail();  // detail page (if open) updates in place too
             lastGeneratedAt = latest.generated_at;
@@ -578,6 +791,7 @@
         }
 
         wireWellControls();
+        wireSim();
         loadData(true);
         setInterval(() => { if (!document.hidden) loadData(false); }, REFRESH_MS);
         document.addEventListener('visibilitychange', () => {

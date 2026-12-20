@@ -31,6 +31,17 @@ says so honestly (with its last measured point from history) instead of
 showing substitute data. Sort order, expanded wells, search and filter
 survive the periodic refresh, including on the detail page.
 
+wellwatch is an intervention tool, not just a display — its simulations show
+what happens in the field when you intervene in its topology. Every well shows its
+recommended intervention (e.g. depth cap `A_max`) prominently in the list
+and on the detail page, and the detail page carries an intervention
+simulation — sliders for depth cap, pull θ and pause fraction recompute
+`P_escape` before/after with the identical Kramers formula and model
+parameters (`model` + per-well `width` in the snapshot) the measurement
+used. It is labelled as a model of the field, never as a measurement, and
+the measured values stay untouched. On desktop the live page is a HUD
+(sonar and trends side by side, dense table below); on mobile it stacks.
+
 GitHub Pages is static, so the measurement itself runs in a GitHub
 Action every 30 minutes (`scripts/mide_measure.py`) and commits fresh
 JSON. If a measurement fails, the previous real measurement stays
@@ -55,3 +66,14 @@ decision. Two options:
 
 Actions minutes: this repo is public, so standard runners are free and
 unlimited; a 30-minute cadence costs nothing.
+
+Frame metrics above the list (escape-velocity perspective, formulas
+disclosed on the page, `hazard` block in the snapshot): **hazard load**
+`H = Σ max(0, ε − P_escape)` over all wells, plus red/yellow/green counts,
+min `P_escape` vs ε and the share of signals in too-deep wells; and
+**lethargy** `L = ½·(signal share in too-deep wells) + ½·(1 − min P_escape)`.
+Both are proxy/model indices, not behavioural measurements. Hazard load
+trends over the accumulated history; lethargy trends from the point signal
+shares started being recorded per measurement (older points are gaps).
+Each well shows its hazard/lethargy contribution, and the intervention
+simulation shows H and L before/after.
