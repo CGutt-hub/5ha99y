@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="wellwatch">
+  <title>wellwatch — incentive well under sonar watch</title>
+  <defs>
+    <clipPath id="tile"><rect x="8" y="8" width="496" height="496" rx="84"/></clipPath>
+  </defs>
+  <rect x="8" y="8" width="496" height="496" rx="84" fill="#0f0f0f"/>
+  <g clip-path="url(#tile)">
+    <!-- sonar sweep -->
+    <path d="M256 344 L440 125 A286 286 0 0 0 381 87 Z" fill="#c9a227" opacity="0.16"/>
+    <line x1="256" y1="344" x2="440" y2="125" stroke="#c9a227" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+    <!-- sonar rings around the well bottom -->
+    <g fill="none">
+      <circle cx="256" cy="344" r="74" stroke="#b08e28" stroke-width="9"/>
+      <circle cx="256" cy="344" r="128" stroke="#7a6522" stroke-width="8"/>
+      <circle cx="256" cy="344" r="182" stroke="#5c5c59" stroke-width="7"/>
+      <circle cx="256" cy="344" r="236" stroke="#3e3e3c" stroke-width="6"/>
+    </g>
+    <!-- blips on the rings -->
+    <circle cx="344" cy="185" r="12" fill="#e8e6df"/>
+    <circle cx="127" cy="215" r="10" fill="#b4b2aa"/>
+    <circle cx="256" cy="108" r="10" fill="#c9a227"/>
+    <!-- the well: surface line dipping into a deep Mulde -->
+    <path d="M0 236 L40 236 C150 236 178 252 206 300 C226 334 238 352 256 352 C274 352 286 334 306 300 C334 252 362 236 472 236 L512 236 L512 512 L0 512 Z" fill="#1a1a1a"/>
+    <path d="M40 236 C150 236 178 252 206 300 C226 334 238 352 256 352 C274 352 286 334 306 300 C334 252 362 236 472 236" fill="none" stroke="#c9a227" stroke-width="20" stroke-linecap="round"/>
+    <!-- captured point at the bottom of the well -->
+    <circle cx="256" cy="344" r="17" fill="#c9a227" stroke="#0f0f0f" stroke-width="6"/>
+  </g>
+  <rect x="8" y="8" width="496" height="496" rx="84" fill="none" stroke="#333333" stroke-width="6"/>
+</svg>
