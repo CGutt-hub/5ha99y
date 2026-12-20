@@ -16,7 +16,7 @@
     <meta name="twitter:title" content="Çağatay Özcan Jagiello Gutt">
     <meta name="twitter:description" content="Kognitionswissenschaft-Student (M.Sc.) &amp; Molekularbiologe (B.Sc.) | Künstliche Intelligenz, BCI &amp; HMI Forschung | Physiologisches Computing &amp; KI">
     <link rel="icon" type="image/svg+xml" href="https://cgutt-hub.github.io/5ha99y/favicon.svg">
-    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1797770866">
+    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1797771887">
     <script>
         // Apply saved/system theme before first paint (no flash, no wrong size shift)
         (function() {
@@ -1299,7 +1299,15 @@ says so. An empty library is an honest empty state, never demo data.</p>
 <tr><td>arXiv</td><td>preprints, early warning</td><td>none</td></tr>
 <tr><td>PubMed</td><td>biomedical/neuro, MeSH keywords</td><td>optional</td></tr>
 <tr><td>Europe PMC</td><td>biomedical + bioRxiv/medRxiv preprints</td><td>none</td></tr>
+<tr><td>DOAJ</td><td>curated OA journals, peer-review criteria checked</td><td>none</td></tr>
+<tr><td>CORE</td><td>broad OA full-text aggregator (echo-prone)</td><td>none</td></tr>
+<tr><td>Zenodo</td><td>repository records, self-archiving possible</td><td>none</td></tr>
+<tr><td>PsyArXiv (OSF)</td><td>psychology preprints, no peer review</td><td>none</td></tr>
+<tr><td>bioRxiv / medRxiv</td><td>biology/medicine preprints, no peer review</td><td>none</td></tr>
 </tbody></table>
+<p>Each source carries a documented trust profile (curated / peer-reviewed /
+preprint / aggregator) in <code>paperfinder/screening.py</code>; aggregators count
+less for corroboration because their echoes are not independent evidence.</p>
 <p>All requests are polite: identifying User-Agent, size limits, timeouts,
 per-source error isolation, and rate-limit hygiene so HTTP 429 should
 not occur in normal operation:</p>
@@ -1330,14 +1338,32 @@ OpenAlex/Semantic Scholar 0.5 because they ingest overlapping
 feeds). This confirms existence and metadata, <strong>not</strong> the paper's
 claims. Two papers on a topic are thematic convergence, not
 replication.</li>
-<li><strong>Psi</strong> — relevance gated by corroboration; the inbox sorts by it
-and labels quadrants (<code>read-first</code>, <code>fresh-unconfirmed</code>, …).</li>
+<li><strong>Psi</strong> — relevance gated by corroboration <em>and</em> quality; the inbox
+sorts by it and labels quadrants (<code>read-first</code>, <code>fresh-unconfirmed</code>, …).</li>
 </ul>
+<h2 id="trust-slop-screening">Trust / slop screening</h2>
+<p>Every paper is pre-screened by an explainable heuristic — no black box.
+Criteria include peer-review/venue status, DOAJ/PubMed indexing,
+Crossref registration, retraction/correction signals (Crossref
+<code>update-to</code>, OpenAlex <code>is_retracted</code>), citations, author/institution
+plausibility, abstract substance, methods/transparency signals
+(preregistration, data/code links), hype language and predatory-venue
+signals. The result is a tier — <strong>vertrauenswürdig</strong> (trusted),
+<strong>prüfen</strong> (check) or <strong>wahrscheinlich Slop</strong> (likely slop) — with the
+reason for every criterion visible in the inbox, the GitRef surface,
+<code>paperfinder digest</code> and the BibTeX <code>note</code>/<code>keywords</code> of accepted
+papers. Likely slop is <strong>quarantined and labelled, never silently
+deleted and never auto-accepted</strong>; the human decides. Preprints are
+labelled as preprints, not punished as slop. Existing GitRef stock can
+be screened with <code>paperfinder library --screen</code>, including retraction
+warnings. Screening is a heuristic for triage, <strong>not a truth verdict</strong>:
+it cannot see methods quality, data integrity or field-internal
+reputation, and a trusted tier still needs reading.</p>
 <h2 id="limits">Limits</h2>
-<p>This does not find "all papers in the world". Coverage is what the six
+<p>This does not find "all papers in the world". Coverage is what the twelve
 APIs index: humanities/social-science and non-English literature are
 underrepresented, abstracts are often missing, indexing lags by days,
-and quality/retraction status is mostly invisible to APIs. Relevance
+and quality/retraction status is only partly visible to APIs. Relevance
 means "title/abstract fits the topic", not "the paper is good" — the
 review inbox exists precisely for that judgment.</p>
 <h2 id="legacy-modules">Legacy modules</h2>
@@ -1383,7 +1409,7 @@ crossover) with full variant documents in <code>docs/variants/</code>.</p>
         </div>
     </footer>
     
-    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1797770866"></script>
+    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1797771887"></script>
     <script>
         // Mobile navigation (hamburger)
         const navToggle = document.querySelector('.nav-toggle');

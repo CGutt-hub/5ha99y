@@ -8,6 +8,36 @@
     <updated>2026-12-20T00:00:00+00:00</updated>
     <id>https://cgutt-hub.github.io/5ha99y/atom.xml</id>
     <entry xml:lang="en">
+        <title>Project Update: paperFinder</title>
+        <published>2026-12-20T00:00:00+00:00</published>
+        <updated>2026-12-20T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://cgutt-hub.github.io/5ha99y/blog/update-paperfinder/"/>
+        <id>https://cgutt-hub.github.io/5ha99y/blog/update-paperfinder/</id>
+        
+        <content type="html" xml:base="https://cgutt-hub.github.io/5ha99y/blog/update-paperfinder/">&lt;p&gt;Recent activity in &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;paperFinder&quot;&gt;paperFinder&lt;&#x2F;a&gt;:&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;recent-commits&quot;&gt;Recent Commits&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;6186695&lt;&#x2F;code&gt; feat: trust&#x2F;slop screening + 12 sources (DOAJ, CORE, Zenodo, PsyArXiv, bioRxiv,&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;d904e2b&lt;&#x2F;code&gt; feat: shared GitRef surface — Zotero-style 3-column UI, resources browser, PDF i&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;f6f5b49&lt;&#x2F;code&gt; feat: Android APK (Chaquopy, autostart poll, review inbox, BibTeX export) + sqli&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;caeb4f1&lt;&#x2F;code&gt; fix: rate-limit hygiene — polite pools, per-source pacing, backoff+Retry-After,&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;2637713&lt;&#x2F;code&gt; feat: autostart live poll + browser UI, Nuitka desktop builds with icon, README&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;This project is actively maintained as part of my commitment to open and transparent science.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;paperFinder&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
         <title>Website Update</title>
         <published>2026-12-20T00:00:00+00:00</published>
         <updated>2026-12-20T00:00:00+00:00</updated>
@@ -90,36 +120,6 @@
 &lt;&#x2F;ul&gt;
 &lt;p&gt;This project is actively maintained as part of my commitment to open and transparent science.&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;EmotiView&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
-</content>
-        
-    </entry>
-    <entry xml:lang="en">
-        <title>Project Update: paperFinder</title>
-        <published>2026-12-19T00:00:00+00:00</published>
-        <updated>2026-12-19T00:00:00+00:00</updated>
-        
-        <author>
-          <name>
-            
-              Unknown
-            
-          </name>
-        </author>
-        
-        <link rel="alternate" type="text/html" href="https://cgutt-hub.github.io/5ha99y/blog/update-paperfinder/"/>
-        <id>https://cgutt-hub.github.io/5ha99y/blog/update-paperfinder/</id>
-        
-        <content type="html" xml:base="https://cgutt-hub.github.io/5ha99y/blog/update-paperfinder/">&lt;p&gt;Recent activity in &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;paperFinder&quot;&gt;paperFinder&lt;&#x2F;a&gt;:&lt;&#x2F;p&gt;
-&lt;h2 id=&quot;recent-commits&quot;&gt;Recent Commits&lt;&#x2F;h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;d904e2b&lt;&#x2F;code&gt; feat: shared GitRef surface — Zotero-style 3-column UI, resources browser, PDF i&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;f6f5b49&lt;&#x2F;code&gt; feat: Android APK (Chaquopy, autostart poll, review inbox, BibTeX export) + sqli&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;caeb4f1&lt;&#x2F;code&gt; fix: rate-limit hygiene — polite pools, per-source pacing, backoff+Retry-After,&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;2637713&lt;&#x2F;code&gt; feat: autostart live poll + browser UI, Nuitka desktop builds with icon, README&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;ed531ff&lt;&#x2F;code&gt; feat: continuous paperFinder engine with GitRef inbox (evolutionary redesign)&lt;&#x2F;li&gt;
-&lt;&#x2F;ul&gt;
-&lt;p&gt;This project is actively maintained as part of my commitment to open and transparent science.&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;paperFinder&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
 </content>
         
     </entry>
