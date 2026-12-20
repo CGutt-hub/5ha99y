@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""MiDe live measurement for the 5ha99y website.
+"""wellwatch live measurement for the 5ha99y website.
 
 Runs the MiDe engine once, writes a slim JSON snapshot for the website
-(static/mide/data/latest.json) and appends the measurement to the
-accumulated history (static/mide/data/history.json) so the website can
+(static/wellwatch/data/latest.json) and appends the measurement to the
+accumulated history (static/wellwatch/data/history.json) so the website can
 show well depth trends over time.
 
 The engine itself is NOT part of this public repository. It is located
@@ -25,7 +25,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = ROOT / "static" / "mide" / "data"
+DATA_DIR = ROOT / "static" / "wellwatch" / "data"
 HISTORY_CAP = 1000  # ~20 days at a 30-minute cadence
 
 

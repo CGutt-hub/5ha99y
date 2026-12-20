@@ -1,9 +1,9 @@
-# MiDe live on this website
+# wellwatch live on this website
 
-`/mide/live/` shows the latest MiDe measurement (sonar, ranking, health
+`/wellwatch/live/` shows the latest MiDe measurement (sonar, ranking, health
 notes) and the depth trend of every well over time. Data lives in
-`static/mide/data/latest.json` (latest measurement) and
-`static/mide/data/history.json` (accumulated trend points, one per
+`static/wellwatch/data/latest.json` (latest measurement) and
+`static/wellwatch/data/history.json` (accumulated trend points, one per
 measurement, gaps stay gaps).
 
 GitHub Pages is static, so the measurement itself runs in a GitHub
