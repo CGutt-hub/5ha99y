@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>wellwatch — Incentive Wells, Measured Live | 5ha99y</title>
-    <meta name="description" content="Live wellwatch measurement: incentive wells read from the internet, their depth, escape probability and trends over time.">
+    <meta name="description" content="Live wellwatch measurement: searchable list of incentive wells read from the internet, with depth, escape probability and verdict per well.">
     <link rel="stylesheet" href="../../style.css?v=20261220">
     <script>
         (function() {
@@ -19,9 +19,6 @@
         .mide-panel { background:var(--mide-bg); color:var(--mide-text); border:1px solid #2c2c2c; border-radius:12px; padding:1rem; margin:1rem 0; }
         .mide-panel h2, .mide-panel h3 { color:var(--mide-accent); margin-top:0; }
         .mide-meta { color:var(--mide-muted); font-size:.9em; }
-        .mide-scatter-wrap { position:relative; display:flex; justify-content:center; }
-        canvas.mide-scatter, canvas.mide-trends { max-width:100%; height:auto; }
-        .mide-tooltip { position:absolute; pointer-events:none; background:#1a1a1a; color:var(--mide-text); border:1px solid var(--mide-accent); border-radius:8px; padding:.3rem .55rem; font-size:.85em; white-space:nowrap; z-index:2; }
         table.mide-table { width:100%; border-collapse:collapse; font-size:.95em; }
         table.mide-table th, table.mide-table td { text-align:left; padding:.45rem .5rem; border-bottom:1px solid #2c2c2c; vertical-align:top; }
         tr.too-deep td.depth { color:var(--mide-deep); font-weight:700; }
@@ -30,7 +27,7 @@
         details.mide-health { margin-top:.35rem; }
         details.mide-health summary { cursor:pointer; color:var(--mide-accent); }
         .mide-controls { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin:.6rem 0; }
-        .mide-controls input[type="search"] { flex:1 1 180px; min-width:0; background:#1a1a1a; color:var(--mide-text); border:1px solid #3a3a3a; border-radius:8px; padding:.45rem .6rem; font:inherit; }
+        .mide-controls input[type="search"] { flex:1 1 260px; min-width:0; background:#1a1a1a; color:var(--mide-text); border:1px solid var(--mide-accent); border-radius:10px; padding:.7rem .85rem; font:inherit; font-size:1.05em; }
         .mide-controls button { background:#1a1a1a; color:var(--mide-accent); border:1px solid #3a3a3a; border-radius:8px; padding:.45rem .7rem; font:inherit; cursor:pointer; }
         .mide-controls label { color:var(--mide-muted); font-size:.9em; display:flex; gap:.35rem; align-items:center; }
         .mide-trend-up { color:var(--mide-deep); }
@@ -55,8 +52,6 @@
         .mide-badge.red { border-color:var(--mide-red); color:var(--mide-red); font-weight:700; }
         .mide-badge.yellow { border-color:var(--mide-yellow); color:var(--mide-yellow); font-weight:700; }
         .mide-badge.green { border-color:var(--mide-green); color:var(--mide-green); }
-        .mide-verdict-legend { display:flex; flex-wrap:wrap; gap:.35rem .9rem; font-size:.88em; margin:.5rem 0; color:var(--mide-muted); }
-        .mide-verdict-legend span::before { content:""; display:inline-block; width:.7em; height:.7em; border-radius:50%; margin-right:.35em; background:var(--c,#888); }
         .mide-tag { display:inline-block; padding:.02rem .4rem; border:1px solid #3a3a3a; border-radius:999px; font-size:.75em; color:var(--mide-muted); vertical-align:middle; text-transform:uppercase; letter-spacing:.04em; }
         details.mide-method summary { cursor:pointer; color:var(--mide-accent); font-weight:700; }
         details.mide-method p { font-size:.92em; margin:.5rem 0; }
@@ -77,11 +72,6 @@
         tr.mide-detail-row > td { background:#101010; }
         .mide-detail-head h2 { margin-bottom:.2rem; overflow-wrap:anywhere; }
         .mide-controls select { background:#1a1a1a; color:var(--mide-text); border:1px solid #3a3a3a; border-radius:8px; padding:.45rem .6rem; font:inherit; }
-        .mide-legend { display:flex; flex-wrap:wrap; gap:.8rem; font-size:.85em; color:var(--mide-muted); }
-        .mide-legend span::before { content:""; display:inline-block; width:.7em; height:.7em; border-radius:50%; margin-right:.35em; background:var(--c,#888); }
-        .mide-hazard { border:1px solid #3a3a3a; border-left:6px solid var(--mide-red); border-radius:10px; padding:.6rem .8rem; margin:.6rem 0; background:#141010; }
-        .mide-hazard h3 { margin:0 0 .4rem; color:var(--mide-text); }
-        .mide-hazard .big { font-size:1.35em; font-weight:700; }
         .mide-intervention { border:1px solid var(--mide-accent); border-left:6px solid var(--mide-accent); border-radius:10px; padding:.6rem .8rem; margin:.6rem 0; background:#171408; }
         .mide-intervention h3 { margin-top:0; }
         .mide-sim { border:1px solid #3a3a3a; border-radius:10px; padding:.7rem .8rem; margin:.6rem 0; background:#121212; }
@@ -90,17 +80,12 @@
         .mide-sim input[type="range"] { flex:1 1 160px; min-width:0; accent-color:var(--mide-accent); }
         .mide-sim .mide-sim-out { font-size:1.05em; margin:.6rem 0 .2rem; }
         .mide-sim button { background:#1a1a1a; color:var(--mide-accent); border:1px solid #3a3a3a; border-radius:8px; padding:.35rem .65rem; font:inherit; cursor:pointer; margin:.15rem .3rem .15rem 0; }
-        /* Desktop HUD: scatter + trends side by side, dense table below.
-           Mobile stays stacked in DOM order. */
-        @media (min-width:1100px){
-            .mide-live { display:grid; grid-template-columns:1fr 1fr; gap:0 1rem; align-items:start; }
-            .mide-live > * { grid-column:1 / -1; min-width:0; }
-            #mide-detail-panel { order:1; }
-            #mide-scatter-panel { grid-column:1; order:2; }
-            #mide-trends-panel { grid-column:2; order:3; }
-            #mide-list-panel { order:4; }
-            .mide-panel { padding:.85rem; margin:.6rem 0; }
-        }
+        .mide-summary { display:flex; flex-wrap:wrap; gap:.4rem; margin:.6rem 0; }
+        .mide-stat-chip { display:inline-block; padding:.3rem .65rem; border:1px solid #3a3a3a; border-radius:999px; background:#141414; color:var(--mide-muted); font-size:.92em; }
+        .mide-stat-chip strong { color:var(--mide-text); }
+        .mide-stat-chip.red { border-color:var(--mide-red); color:var(--mide-red); font-weight:700; }
+        .mide-stat-chip.yellow { border-color:var(--mide-yellow); color:var(--mide-yellow); font-weight:700; }
+        .mide-stat-chip.green { border-color:var(--mide-green); color:var(--mide-green); font-weight:700; }
         @media (max-width:640px){ table.mide-table{font-size:.85em} .mide-panel{padding:.7rem} }
     </style>
 </head>
@@ -111,27 +96,15 @@
             <h1>wellwatch — Incentive Wells, Measured Live</h1>
             <p class="mide-meta">Live measurement · re-measured every 30 min · depth A / P_escape / verdict per well. <a href="../">What is wellwatch?</a> · <a href="../../mide/">MiDe theory</a> · <a href="#mide-method">Methodology ↓</a></p>
             <p class="mide-meta" id="mide-status">Loading latest measurement…</p>
+            <div class="mide-summary" id="mide-summary" aria-label="Field summary: hazard load, lethargy, minimum escape probability, verdict counts"></div>
 
             <section class="mide-panel mide-hidden" id="mide-detail-panel" aria-label="Well detail">
                 <p><a href="#" id="mide-detail-back">← Back to all wells</a></p>
                 <div id="mide-detail">Loading…</div>
             </section>
 
-            <section class="mide-panel" id="mide-scatter-panel" aria-label="Depth versus escape probability">
-                <h2>Depth vs escape</h2>
-                <div class="mide-scatter-wrap"><canvas class="mide-scatter" id="mide-scatter" width="640" height="440"></canvas><div class="mide-tooltip mide-hidden" id="mide-scatter-tip"></div></div>
-                <p class="mide-formula">x = A [band] · y = P_escape [band] · size = signals · colour = verdict · click → detail</p>
-            </section>
-
             <section class="mide-panel" id="mide-list-panel" aria-label="All wells found">
                 <h2 id="mide-wells-title">Wells</h2>
-                <div id="mide-hazard" aria-label="Hazard load and lethargy"></div>
-                <div class="mide-verdict-legend" aria-label="Colour legend">
-                    <span style="--c:#e5484d" title="P_escape below ε, or health level high concern">red · P_escape &lt; ε</span>
-                    <span style="--c:#ffd60a" title="P_escape within 10 pp above ε, uncertainty band crosses ε, or health level concern">yellow · near ε</span>
-                    <span style="--c:#7fb069" title="P_escape at/above ε including uncertainty band">green · ≥ ε incl. band</span>
-                    <span>ε = 50%</span>
-                </div>
                 <div class="mide-controls">
                     <input type="search" id="mide-search" placeholder="Search wells, evidence, domains, signals…" aria-label="Search wells">
                     <select id="mide-verdict-filter" aria-label="Filter by verdict">
@@ -147,20 +120,13 @@
                 <div id="mide-ranking">Loading…</div>
             </section>
 
-            <section class="mide-panel" id="mide-trends-panel" aria-label="Well depth trends">
-                <h2>Trends — A(t)</h2>
-                <canvas class="mide-trends" id="mide-trends" width="860" height="340"></canvas>
-                <div class="mide-legend" id="mide-legend"></div>
-                <p class="mide-meta" id="mide-trend-note"></p>
-            </section>
-
             <section class="mide-panel" aria-label="Methodology and honest limits">
                 <details class="mide-method" id="mide-method">
                     <summary>Methodology — measured / proxy / model / assessment</summary>
                     <p><span class="mide-tag">Measured</span> Incentive-mechanic signals read from live internet sources discovered at measurement time — no predefined wells, categories or source list. Every well crystallised in the latest measurement is listed, no top-N cut. A GitHub Action re-measures every 30 minutes; this page polls every 60 seconds and updates in place. Wells form from the live signals each time, so one can disappear when its mechanic stops showing up — an honest absence, not missing data. Trend gaps stay gaps; nothing is interpolated.</p>
                     <p><span class="mide-tag">Proxy</span> Depth A is estimated from visible mechanic signals, not from observed behaviour: A = 2.6 × (0.30 prevalence + 0.25 intensity + 0.20 attention + 0.25 exposure breadth). Uncertainty bands are heuristics.</p>
                     <p><span class="mide-tag">Model</span> Escape probability P_escape follows the MiDe paper formulas (Kramers escape over the well barrier). ε = 50% is the normative Ethical Escape Velocity threshold from the MiDe paper, not a measured constant; the corresponding depth cap is A ≤ 0.878. The intervention simulation re-runs the same Kramers formula with the measured depth/width and the snapshot's parameters (σ, horizon T, ε shown in the simulator): an intervention is a change to the topology of the field — flatten the well (depth cap A_max), weaken the algorithmic pull θ, or switch the feed off part of the time (pauses). Simulated values never overwrite the measured ones.</p>
-                    <p><span class="mide-tag">Verdict</span> <strong>Red — dangerous:</strong> P_escape below ε (escape criterion missed), or health level “high concern”. <strong>Yellow — borderline:</strong> P_escape only just above ε (within 10 percentage points), or the uncertainty band crosses ε (band low end below 50%), or health level “concern”. <strong>Green — within criterion:</strong> P_escape at or above ε including its uncertainty band. The scatter plots depth A (x) against P_escape (y) with uncertainty whiskers; background zones are the P_escape bands (red below ε, yellow ε…ε+10 pp, green above), the dashed vertical is the depth cap A = 0.878, point size = signal count, colour = full verdict (incl. health level, so a point can be red inside the yellow zone). It replaced an earlier sonar view whose angle carried no measured meaning — no angular semantics is invented here. Click a point for the well's detail page.</p>
+                    <p><span class="mide-tag">Verdict</span> <strong>Red — dangerous:</strong> P_escape below ε (escape criterion missed), or health level “high concern”. <strong>Yellow — borderline:</strong> P_escape only just above ε (within 10 percentage points), or the uncertainty band crosses ε (band low end below 50%), or health level “concern”. <strong>Green — within criterion:</strong> P_escape at or above ε including its uncertainty band. Row and badge colours in the table carry the verdict; expand a row or click a well's name for its detail page.</p>
                     <p><span class="mide-tag">Proxy / model</span> Hazard load H = Σ max(0, ε − P_escape) over all wells: how far the field as a whole falls short of the escape velocity criterion (H = 0 means every well lets at least ε out). Lethargy L = ½·(share of signals in too-deep wells) + ½·(1 − min P_escape): how strongly the field holds people in place, from 0 (everyone can leave) towards 1. Both are indices derived from the measurement, not behavioural measurements. Lethargy trend points exist only where signal shares were recorded.</p>
                     <p><span class="mide-tag">Assessment</span> Health notes and semantic readings are interpretations of the measurement, marked with their uncertainty — not clinical findings. Evidence name and semantic interpretation are separate layers; the alternative reading is shown where one exists.</p>
                     <p><span class="mide-tag">Use</span> Click a column header to sort (default: depth, deepest first; rank numbers follow the chosen order). Expand a row to investigate in place, or click a well's name for its detail page — a shareable deep link (<code>#well/&lt;id&gt;</code>) that updates in place when a new measurement arrives.</p>
@@ -173,108 +139,9 @@
     <script src="../../site-chrome.js?v=20261220"></script>
     <script>
     (function(){
-        const COLORS = ['#c9a227','#e07b2a','#7fb069','#5aa9e6','#c86b98','#9b8cd9','#4ecdc4','#e6e05a'];
         const $ = id => document.getElementById(id);
         const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
         const pct = x => Math.round((x ?? 0) * 100) + '%';
-
-        // Depth-vs-escape scatter. Both axes are measured/model
-        // quantities; no angular semantics is invented. Zones are
-        // P_escape bands, point colour is the full verdict.
-        let scatterPoints = [];  // {x,y,r,well} in canvas coords
-        function drawScatter(wells){
-            const cv = $('mide-scatter'), ctx = cv.getContext('2d');
-            const W = cv.width, H = cv.height;
-            const padL = 46, padR = 14, padT = 14, padB = 38;
-            const eps = modelParams().epsilon;
-            const maxA = Math.max(2.6, ...wells.map(w => w.depth_high ?? w.depth)) * 1.05;
-            const X = a => padL + (a / maxA) * (W - padL - padR);
-            const Y = p => H - padB - p * (H - padT - padB);
-            ctx.clearRect(0,0,W,H);
-            ctx.fillStyle = '#0f0f0f'; ctx.fillRect(0,0,W,H);
-            // P_escape zones: red < eps, yellow eps..eps+.10, green above
-            ctx.fillStyle = 'rgba(229,72,77,.13)';  ctx.fillRect(padL, Y(eps), W-padL-padR, Y(0)-Y(eps));
-            ctx.fillStyle = 'rgba(255,214,10,.10)'; ctx.fillRect(padL, Y(eps+0.10), W-padL-padR, Y(eps)-Y(eps+0.10));
-            ctx.fillStyle = 'rgba(127,176,105,.08)';ctx.fillRect(padL, Y(1), W-padL-padR, Y(eps+0.10)-Y(1));
-            ctx.font = '12px sans-serif';
-            // y grid + labels
-            [0,0.25,0.5,0.75,1].forEach(p=>{
-                ctx.strokeStyle = p === eps ? '#e5484d' : '#2c2c2c';
-                ctx.beginPath(); ctx.moveTo(padL,Y(p)); ctx.lineTo(W-padR,Y(p)); ctx.stroke();
-                ctx.fillStyle = '#9a958a'; ctx.textAlign = 'right';
-                ctx.fillText(Math.round(p*100)+'%', padL-6, Y(p)+4);
-            });
-            ctx.fillStyle = '#e5484d'; ctx.textAlign = 'left';
-            ctx.fillText('ε = ' + pct(eps), padL+6, Y(eps)-6);
-            // x grid + labels
-            ctx.textAlign = 'center';
-            for (let a=0; a<=maxA; a+=0.5){
-                ctx.strokeStyle = '#242424';
-                ctx.beginPath(); ctx.moveTo(X(a),padT); ctx.lineTo(X(a),H-padB); ctx.stroke();
-                ctx.fillStyle = '#9a958a';
-                ctx.fillText(a.toFixed(1), X(a), H-padB+18);
-            }
-            ctx.fillText('depth A', (padL+W-padR)/2, H-6);
-            ctx.save(); ctx.translate(13,(padT+H-padB)/2); ctx.rotate(-Math.PI/2);
-            ctx.fillText('P_escape', 0, 0); ctx.restore();
-            // depth cap
-            ctx.strokeStyle = '#e07b2a'; ctx.setLineDash([5,5]);
-            ctx.beginPath(); ctx.moveTo(X(0.878),padT); ctx.lineTo(X(0.878),H-padB); ctx.stroke();
-            ctx.setLineDash([]);
-            ctx.fillStyle = '#e07b2a'; ctx.textAlign = 'left';
-            ctx.fillText('A cap 0.878', X(0.878)+5, padT+12);
-            scatterPoints = wells.map(w=>{
-                const x = X(w.depth), y = Y(Math.min(Math.max(w.p_escape,0),1));
-                const r = 7 + Math.min(13, Math.sqrt(w.n_items || 1) * 2.2);
-                // uncertainty whiskers (bands, where present)
-                ctx.strokeStyle = 'rgba(232,228,216,.55)'; ctx.lineWidth = 1.5;
-                if (typeof w.depth_low === 'number' && typeof w.depth_high === 'number'){
-                    ctx.beginPath(); ctx.moveTo(X(w.depth_low),y); ctx.lineTo(X(w.depth_high),y); ctx.stroke();
-                }
-                if (typeof w.p_escape_low === 'number' && typeof w.p_escape_high === 'number'){
-                    ctx.beginPath(); ctx.moveTo(x,Y(w.p_escape_low)); ctx.lineTo(x,Y(w.p_escape_high)); ctx.stroke();
-                }
-                ctx.lineWidth = 1;
-                ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
-                ctx.fillStyle = VERDICT_COLOR[verdictOf(w)]; ctx.fill();
-                ctx.strokeStyle = '#0f0f0f'; ctx.stroke();
-                ctx.fillStyle = '#e8e4d8'; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText(w.semantic_interpretation || w.evidence_name, x, y - r - 6);
-                ctx.font = '12px sans-serif'; ctx.fillStyle = '#9a958a';
-                ctx.fillText('A=' + w.depth.toFixed(2) + ' · ' + pct(w.p_escape), x, y + r + 16);
-                return {x, y, r: Math.max(r,14), well: w};
-            });
-            if (!wells.length){
-                ctx.fillStyle = '#e8e4d8'; ctx.font = '15px sans-serif'; ctx.textAlign = 'center';
-                ctx.fillText('No wells in this measurement.', W/2, H/2);
-            }
-        }
-        function scatterHit(ev){
-            const cv = $('mide-scatter'), rect = cv.getBoundingClientRect();
-            const x = (ev.clientX - rect.left) * cv.width / rect.width;
-            const y = (ev.clientY - rect.top) * cv.height / rect.height;
-            return scatterPoints.find(pt => (x-pt.x)**2 + (y-pt.y)**2 <= pt.r**2) || null;
-        }
-        function wireScatter(){
-            const cv = $('mide-scatter'), tip = $('mide-scatter-tip');
-            cv.addEventListener('click', ev => {
-                const hit = scatterHit(ev);
-                if (hit) location.hash = '#well/' + encodeURIComponent(hit.well.concept_id || '');
-            });
-            cv.addEventListener('mousemove', ev => {
-                const hit = scatterHit(ev);
-                cv.style.cursor = hit ? 'pointer' : '';
-                if (!hit){ tip.classList.add('mide-hidden'); return; }
-                const w = hit.well, rect = cv.getBoundingClientRect();
-                tip.textContent = (w.semantic_interpretation || w.evidence_name) +
-                    ' · A=' + num(w.depth) + ' · P_escape ' + pct(w.p_escape) +
-                    ' · ' + (w.n_items ?? '–') + ' signals · ' + verdictOf(w);
-                tip.classList.remove('mide-hidden');
-                tip.style.left = (ev.clientX - rect.left + 12) + 'px';
-                tip.style.top = (ev.clientY - rect.top + 12) + 'px';
-            });
-            cv.addEventListener('mouseleave', () => tip.classList.add('mide-hidden'));
-        }
 
         const num = (x, d=2) => (typeof x === 'number' && isFinite(x)) ? x.toFixed(d) : '–';
         const safeUrl = u => /^https?:\/\//i.test(String(u ?? '')) ? String(u) : null;
@@ -291,7 +158,6 @@
             return 'green';
         }
         const VERDICT_LABEL = {red:'● dangerous — too deep', yellow:'● borderline', green:'● within criterion'};
-        const VERDICT_COLOR = {red:'rgba(229,72,77,.88)', yellow:'rgba(255,214,10,.85)', green:'rgba(127,176,105,.88)'};
 
         // Trend from the snapshot; older snapshots without it fall back to
         // deriving the same thing from history.json (real points only).
@@ -333,6 +199,20 @@
                 `<p class="mide-meta">${pts.length} pts · ${esc(new Date(pts[0].t).toLocaleString())} → ${esc(new Date(pts[pts.length-1].t).toLocaleString())} · dashed A=0.878</p>`;
         }
 
+        function rowSpark(tr){
+            const pts = (tr.series || []).filter(p => typeof p.depth === 'number');
+            if (pts.length < 2) return '';
+            const W = 96, H = 28, pad = 3;
+            const maxA = Math.max(1, ...pts.map(p => p.depth)) * 1.1;
+            const t0 = Date.parse(pts[0].t), t1 = Math.max(Date.parse(pts[pts.length-1].t), t0 + 1);
+            const xy = pts.map(p => [pad + ((Date.parse(p.t)-t0)/(t1-t0))*(W-2*pad), H-pad-(p.depth/maxA)*(H-2*pad)]);
+            const capY = H-pad-(0.878/maxA)*(H-2*pad);
+            const line = xy.map((c,i)=>(i?'L':'M')+c[0].toFixed(1)+' '+c[1].toFixed(1)).join(' ');
+            return `<svg class="mide-spark" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Depth trend sparkline">` +
+                `<line x1="${pad}" y1="${capY.toFixed(1)}" x2="${W-pad}" y2="${capY.toFixed(1)}" stroke="#e07b2a" stroke-dasharray="3 3"/>` +
+                `<path d="${line}" fill="none" stroke="#c9a227" stroke-width="1.6"/></svg>`;
+        }
+
         function stat(k, v){ return `<div><span class="k">${esc(k)}</span>${v}</div>`; }
 
         // Frame metrics: hazard load + lethargy (proxy/model indices,
@@ -361,57 +241,32 @@
         function hazardContribution(w){
             return Math.max(0, modelParams().epsilon - w.p_escape);
         }
-        // Trend series from history: hazard load per point (always
-        // computable); lethargy only where signal shares were recorded
-        // (older points stay honest gaps).
-        function frameTrendSeries(history){
+        // Compact header line: measured time, H, L, min P_escape vs
+        // epsilon, red/yellow/green counts as chips. Formulas live in
+        // the methodology below; the values are the same frameMetrics.
+        function renderSummary(wells){
+            const el = $('mide-summary');
             const eps = modelParams().epsilon;
-            return (history || []).map(pt => {
-                const ws = Object.values(pt.wells || {});
-                if (!ws.length) return null;
-                const minP = Math.min(...ws.map(w => w.p_escape));
-                const hazardLoad = ws.reduce((a,w) => a + Math.max(0, eps - w.p_escape), 0);
-                const lethargy = ws.every(w => typeof w.share_of_signals === 'number')
-                    ? 0.5 * ws.filter(w => w.p_escape < eps)
-                              .reduce((a,w) => a + w.share_of_signals, 0)
-                      + 0.5 * (1 - minP)
-                    : null;
-                return {t: pt.t, hazardLoad, lethargy};
-            }).filter(Boolean);
-        }
-        function miniSpark(values, color){
-            const pts = values.filter(v => typeof v === 'number');
-            if (pts.length < 2) return '';
-            const W = 220, H = 44, pad = 5;
-            const max = Math.max(...pts, 0.01) * 1.15;
-            const xy = pts.map((v,i) => [pad + i/(pts.length-1)*(W-2*pad), H-pad-(v/max)*(H-2*pad)]);
-            const line = xy.map((c,i)=>(i?'L':'M')+c[0].toFixed(1)+' '+c[1].toFixed(1)).join(' ');
-            return `<svg class="mide-spark" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Trend sparkline">` +
-                `<path d="${line}" fill="none" stroke="${color}" stroke-width="2"/></svg>`;
-        }
-        function renderHazard(wells, history){
-            const el = $('mide-hazard');
+            const when = lastLatest ? new Date(lastLatest.generated_at).toLocaleString() : '–';
             if (!wells.length){
-                el.innerHTML = '<div class="mide-hazard"><h3>Hazard load H · Lethargy L</h3>' +
-                    '<p class="mide-meta">No wells — H = 0, L n/a.</p></div>';
+                el.innerHTML = `<span class="mide-stat-chip">Measured <strong>${esc(when)}</strong></span>` +
+                    '<span class="mide-stat-chip">H <strong>0</strong></span>' +
+                    '<span class="mide-stat-chip">L <strong>n/a</strong></span>' +
+                    `<span class="mide-stat-chip">min P_escape <strong>–</strong> vs ε ${pct(eps)}</span>` +
+                    '<span class="mide-stat-chip red">● 0 red</span>' +
+                    '<span class="mide-stat-chip yellow">● 0 yellow</span>' +
+                    '<span class="mide-stat-chip green">● 0 green</span>';
                 return;
             }
             const m = frameMetrics(wells);
-            const eps = modelParams().epsilon;
-            const series = frameTrendSeries(history);
-            const lethSeries = series.map(s => s.lethargy);
-            el.innerHTML = `<div class="mide-hazard"><h3>Hazard load H · Lethargy L <span class="mide-tag">proxy / model</span></h3>
-                <div class="mide-stats">
-                    ${stat('Hazard load H', `<span class="big">${num(m.hazardLoad,3)}</span>`)}
-                    ${stat('Lethargy L', `<span class="big">${num(m.lethargy,3)}</span>`)}
-                    ${stat('Wells red / yellow / green', `${m.counts.red} / ${m.counts.yellow} / ${m.counts.green}`)}
-                    ${stat('Min P_escape vs ε', `${pct(m.minP)} vs ${pct(eps)}`)}
-                    ${stat('Signals in too-deep wells', pct(m.shareTooDeep))}
-                </div>
-                <p class="mide-formula">H = Σ max(0, ε − P_escape) · L = ½·share<sub>too-deep</sub> + ½·(1 − min P_escape) · ε = ${pct(eps)}</p>
-                ${series.length >= 2 ? `<p class="mide-meta">H trend (${series.length} pts):</p>` + miniSpark(series.map(s=>s.hazardLoad), '#e5484d') : ''}
-                ${lethSeries.filter(v=>typeof v==='number').length >= 2 ? `<p class="mide-meta">L trend:</p>` + miniSpark(lethSeries, '#c9a227') : '<p class="mide-meta">L trend: accumulating.</p>'}
-            </div>`;
+            el.innerHTML =
+                `<span class="mide-stat-chip">Measured <strong>${esc(when)}</strong></span>` +
+                `<span class="mide-stat-chip" title="Hazard load H = Σ max(0, ε − P_escape) over all wells">H <strong>${num(m.hazardLoad,3)}</strong></span>` +
+                `<span class="mide-stat-chip" title="Lethargy L = ½·share of signals in too-deep wells + ½·(1 − min P_escape)">Lethargy L <strong>${num(m.lethargy,3)}</strong></span>` +
+                `<span class="mide-stat-chip" title="Lowest escape probability vs the Ethical Escape Velocity threshold ε">min P_escape <strong>${pct(m.minP)}</strong> vs ε ${pct(eps)}</span>` +
+                `<span class="mide-stat-chip red" title="Dangerous: P_escape below ε, or health level high concern">● ${m.counts.red} red</span>` +
+                `<span class="mide-stat-chip yellow" title="Borderline: P_escape within 10 pp above ε, band crosses ε, or health level concern">● ${m.counts.yellow} yellow</span>` +
+                `<span class="mide-stat-chip green" title="Within criterion: P_escape at/above ε including uncertainty band">● ${m.counts.green} green</span>`;
         }
 
         // Intervention simulation: the identical Kramers formula the
@@ -655,7 +510,7 @@
                     `<br><span class="mide-meta">Intervention: ${esc(interventionHint(w))}</span></td>` +
                     `<td class="depth">${num(w.depth)}<br><span class="mide-meta">[${num(w.depth_low)}–${num(w.depth_high)}]</span></td>` +
                     `<td>${pct(w.p_escape)}</td>` +
-                    `<td>${trendBadge(tr)}</td>` +
+                    `<td>${trendBadge(tr)}${rowSpark(tr)}</td>` +
                     `<td>${w.n_items ?? '–'}</td><td>${w.origins ?? '–'}</td>` +
                     `<td>${pct(w.confidence)}</td>` +
                     `<td><span class="mide-badge ${verdict}">${VERDICT_LABEL[verdict]}</span></td>` +
@@ -677,7 +532,7 @@
             const id = routeWellId();
             const show = !!id;
             $('mide-detail-panel').classList.toggle('mide-hidden', !show);
-            ['mide-scatter-panel','mide-list-panel','mide-trends-panel']
+            ['mide-list-panel']
                 .forEach(pid => $(pid).classList.toggle('mide-hidden', show));
             if (!show) return;
             const w = wellsCache.find(x => x.concept_id === id);
@@ -754,49 +609,6 @@
             window.addEventListener('hashchange', renderDetail);
         }
 
-        function drawTrends(history){
-            const cv = $('mide-trends'), ctx = cv.getContext('2d');
-            const W = cv.width, H = cv.height, pad = 44;
-            ctx.clearRect(0,0,W,H); ctx.fillStyle = '#0f0f0f'; ctx.fillRect(0,0,W,H);
-            const ids = [...new Set(history.flatMap(p => Object.keys(p.wells)))];
-            $('mide-trend-note').textContent = `${history.length} measurement(s) · gaps = not interpolated`;
-            if (!ids.length) return;
-            const t0 = Date.parse(history[0].t), t1 = Math.max(Date.parse(history[history.length-1].t), t0 + 1);
-            const maxA = Math.max(2.6, ...history.flatMap(p => Object.values(p.wells).map(w => w.depth)));
-            ctx.strokeStyle = '#333'; ctx.fillStyle = '#9a958a'; ctx.font = '12px sans-serif';
-            [0,1,2].forEach(a=>{
-                const y = H - pad - (a/maxA)*(H-2*pad);
-                ctx.beginPath(); ctx.moveTo(pad,y); ctx.lineTo(W-12,y); ctx.stroke();
-                ctx.fillText('A=' + a, 6, y+4);
-            });
-            const capY = H - pad - (0.878/maxA)*(H-2*pad);
-            ctx.strokeStyle = '#e07b2a'; ctx.setLineDash([5,5]);
-            ctx.beginPath(); ctx.moveTo(pad,capY); ctx.lineTo(W-12,capY); ctx.stroke(); ctx.setLineDash([]);
-            ctx.fillStyle = '#e07b2a'; ctx.fillText('A cap 0.878', pad+6, capY-6);
-            $('mide-legend').innerHTML = ids.map((id,i)=>{
-                const label = [...history].reverse().find(p=>p.wells[id])?.wells[id].label || id;
-                return `<span style="--c:${COLORS[i%COLORS.length]}">${esc(label)}</span>`;
-            }).join('');
-            ids.forEach((id,i)=>{
-                ctx.strokeStyle = COLORS[i%COLORS.length]; ctx.lineWidth = 2; ctx.beginPath();
-                let started = false;
-                history.forEach(p=>{
-                    const w = p.wells[id];
-                    if (!w){ started = false; return; }
-                    const x = pad + ((Date.parse(p.t)-t0)/(t1-t0))*(W-pad-16);
-                    const y = H - pad - (w.depth/maxA)*(H-2*pad);
-                    if (!started){ ctx.moveTo(x,y); started = true; } else ctx.lineTo(x,y);
-                    ctx.fillStyle = COLORS[i%COLORS.length];
-                    ctx.fillRect(x-2,y-2,4,4);
-                });
-                ctx.stroke(); ctx.lineWidth = 1;
-            });
-            ctx.fillStyle = '#9a958a';
-            ctx.fillText(new Date(t0).toLocaleString(), pad, H-14);
-            const end = new Date(t1).toLocaleString();
-            ctx.fillText(end, W-12-ctx.measureText(end).width, H-14);
-        }
-
         // Dynamic refresh: re-check latest.json/history.json every 60 s
         // (paused while the tab is hidden, immediate check when it becomes
         // visible again). Re-render only when generated_at actually
@@ -825,12 +637,10 @@
             $('mide-status').textContent = statusText(latest);
             $('mide-source-info').textContent = latest.source_info || '';
             $('mide-wells-title').textContent = `Wells (${nWells})`;
-            drawScatter(wells);
             // Sort order, expanded wells, search term and verdict filter
             // all survive: they live in state / untouched controls.
             rerenderList();
-            renderHazard(wells, history);
-            drawTrends(history);
+            renderSummary(wells);
             renderDetail();  // detail page (if open) updates in place too
             lastGeneratedAt = latest.generated_at;
         }
@@ -861,7 +671,6 @@
 
         wireWellControls();
         wireSim();
-        wireScatter();
         loadData(true);
         setInterval(() => { if (!document.hidden) loadData(false); }, REFRESH_MS);
         document.addEventListener('visibilitychange', () => {
