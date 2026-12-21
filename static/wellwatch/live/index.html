@@ -126,12 +126,12 @@
 
             <section class="mide-panel" aria-label="Methodology and honest limits">
                 <details class="mide-method" id="mide-method">
-                    <summary>Methodology — measured / proxy / model / assessment</summary>
+                    <summary>Methodology — measured / derived / model / assessment</summary>
                     <p><span class="mide-tag">Measured</span> Incentive-mechanic signals read from live internet sources discovered at measurement time — no predefined wells, categories or source list. Every well crystallised in the latest measurement is listed, no top-N cut. A GitHub Action re-measures every 30 minutes; this page polls every 60 seconds and updates in place. Wells form from the live signals each time, so one can disappear when its mechanic stops showing up — an honest absence, not missing data. Trend gaps stay gaps; nothing is interpolated.</p>
-                    <p><span class="mide-tag">Proxy</span> Depth A is estimated from visible mechanic signals, not from observed behaviour: A = 2.6 × (0.30 prevalence + 0.25 intensity + 0.20 attention + 0.25 exposure breadth). Uncertainty bands are heuristics.</p>
+                    <p><span class="mide-tag">Derived</span> Depth A is computed from the mechanic's visible signals in the live internet — the best comparative measure available, read where the topology arises: A = 2.6 × (0.30 prevalence + 0.25 intensity + 0.20 attention + 0.25 exposure breadth). Uncertainty bands are heuristics.</p>
                     <p><span class="mide-tag">Model</span> Escape probability P_escape follows the MiDe paper formulas (Kramers escape over the well barrier). ε = 50% is the normative Ethical Escape Velocity threshold from the MiDe paper, not a measured constant; the corresponding depth cap is A ≤ 0.878. The intervention simulation re-runs the same Kramers formula with the measured depth/width and the snapshot's parameters (σ, horizon T, ε shown in the simulator): an intervention is a change to the topology of the field — flatten the well (depth cap A_max), weaken the algorithmic pull θ, or switch the feed off part of the time (pauses). Simulated values never overwrite the measured ones.</p>
                     <p><span class="mide-tag">Verdict</span> <strong>Red — dangerous:</strong> P_escape below ε (escape criterion missed), or health level “high concern”. <strong>Yellow — borderline:</strong> P_escape only just above ε (within 10 percentage points), or the uncertainty band crosses ε (band low end below 50%), or health level “concern”. <strong>Green — within criterion:</strong> P_escape at or above ε including its uncertainty band. Row and badge colours in the table carry the verdict; click a well row for its detail page.</p>
-                    <p><span class="mide-tag">Proxy / model</span> Hazard load H = Σ max(0, ε − P_escape) over all wells: how far the field as a whole falls short of the escape velocity criterion (H = 0 means every well lets at least ε out). Lethargy L = ½·(share of signals in too-deep wells) + ½·(1 − min P_escape): how strongly the field holds people in place, from 0 (everyone can leave) towards 1. Both are indices derived from the measurement, not behavioural measurements. Lethargy trend points exist only where signal shares were recorded.</p>
+                    <p><span class="mide-tag">Derived / model</span> Hazard load H = Σ max(0, ε − P_escape) over all wells: how far the field as a whole falls short of the escape velocity criterion (H = 0 means every well lets at least ε out). Lethargy L = ½·(share of signals in too-deep wells) + ½·(1 − min P_escape): how strongly the field holds people in place, from 0 (everyone can leave) towards 1. Both are indices derived from the measurement by the paper's formulas. Lethargy trend points exist only where signal shares were recorded.</p>
                     <p><span class="mide-tag">Assessment</span> Health notes and semantic readings are interpretations of the measurement, marked with their uncertainty — not clinical findings. Evidence name and semantic interpretation are separate layers; the alternative reading is shown where one exists.</p>
                     <p><span class="mide-tag">Use</span> Click a column header to sort (default: depth, deepest first; rank numbers follow the chosen order). Click a well row (or focus it and press Enter) for its detail page; the Investigate button expands it in place instead — a shareable deep link (<code>#well/&lt;id&gt;</code>) that updates in place when a new measurement arrives.</p>
                     <p class="mide-meta" id="mide-source-info"></p>
@@ -219,7 +219,7 @@
 
         function stat(k, v){ return `<div><span class="k">${esc(k)}</span>${v}</div>`; }
 
-        // Frame metrics: hazard load + lethargy (proxy/model indices,
+        // Frame metrics: hazard load + lethargy (derived/model indices,
         // formulas disclosed in the UI; identical to the snapshot's
         // `hazard` block, computed here so older snapshots work too).
         //   hazard load H = Σ max(0, ε − P_escape) over all wells
@@ -405,7 +405,7 @@
                               ['attention', comp.attention], ['exposure breadth', comp.breadth]]
                 .filter(([,v]) => typeof v === 'number')
                 .map(([k,v]) => `<div class="mide-bar-row"><span class="k">${esc(k)}</span><span class="mide-bar"><i style="width:${Math.max(0,Math.min(100,v*100)).toFixed(0)}%"></i></span><span>${num(v,3)}</span></div>`).join('');
-            b += `<h3>Measurement <span class="mide-tag">proxy</span></h3>` + (compRows ? compRows + '<p class="mide-formula">A = 2.6 × (0.30·prev + 0.25·inten + 0.20·attn + 0.25·breadth)</p>' : '') +
+            b += `<h3>Measurement <span class="mide-tag">derived</span></h3>` + (compRows ? compRows + '<p class="mide-formula">A = 2.6 × (0.30·prev + 0.25·inten + 0.20·attn + 0.25·breadth)</p>' : '') +
                 '<div class="mide-stats">' +
                 stat('Depth A [band]', `${num(w.depth)} [${num(w.depth_low)}–${num(w.depth_high)}]`) +
                 stat('P_escape [band]', `${pct(w.p_escape)} [${pct(w.p_escape_low)}–${pct(w.p_escape_high)}]`) +
