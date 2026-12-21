@@ -26,11 +26,11 @@
         <content type="html" xml:base="https://cgutt-hub.github.io/5ha99y/blog/website-update/">&lt;p&gt;This website has been updated with the following changes:&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;recent-changes&quot;&gt;Recent Changes&lt;&#x2F;h2&gt;
 &lt;ul&gt;
+&lt;li&gt;&lt;code&gt;fd6787e&lt;&#x2F;code&gt; wellwatch copy: well table, discovery, no proxy framing&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;5338fb1&lt;&#x2F;code&gt; wellwatch v0.13.0 downloads: desktop + APK checksums (endless tick stream)&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;fd5b607&lt;&#x2F;code&gt; wellwatch icon on product + live page, updated release checksums&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;ca100ad&lt;&#x2F;code&gt; wellwatch downloads section v0.12&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;3886e22&lt;&#x2F;code&gt; wellwatch live measurement: 3 wells (thin-sample expansion)&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;8706bc2&lt;&#x2F;code&gt; wellwatch live: whole well row opens detail (focusable, Enter); Investigate expa&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;p&gt;The site continues to sync automatically with GitHub (projects) and ORCID (publications).&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;5ha99y&quot;&gt;View source on GitHub →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
