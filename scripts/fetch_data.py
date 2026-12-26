@@ -28,7 +28,7 @@ SITE_URL = "https://cgutt-hub.github.io/5ha99y"
 REPO_DESCRIPTION_OVERRIDES: dict[str, str] = {
     "distillwire": "Ambient news ticker and salience monitor: separates how loud a story is (salience) from how independently it is corroborated, with Fermi-decomposed forecast questions and Brier-scored calibration.",
     "AnalysisToolbox": "Modular Nextflow framework for reproducible multimodal analysis pipelines (EEG, fNIRS, ECG, EDA).",
-    "surveyWorkbench": "Toolkit for the full survey lifecycle: design, deployment, data collection, and analysis.",
+    "surveyWorkbench": "Desktop workbench for semi-digitized questionnaires: generate participant folders with fillable PDF forms, prefill values, and extract answers into Excel, Parquet, CSV, TSV, or JSON masterfiles.",
     "EmotiView": "Master's thesis project on neural-autonomic synchrony in conscious emotional processing (EEG, fNIRS, ECG, EDA).",
     "paperFinder": "Continuous paper discovery across public APIs (OpenAlex, Crossref, Semantic Scholar, arXiv, PubMed, Europe PMC): salience is not corroboration, with a review inbox feeding GitRef libraries.",
     "GitRef": "Reference management with Git version control for literature.",

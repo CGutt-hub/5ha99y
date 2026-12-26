@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Survey Workbench | 5ha99y</title>
-    <meta name="description" content="Python toolkit for survey design, data collection, and comprehensive survey analysis.">
+    <meta name="description" content="Desktop workbench for semi-digitized questionnaires: prepare participant folders with fillable PDF forms, prefill values, and extract answers into Excel, Parquet, CSV, TSV, or JSON masterfiles.">
     <link rel="stylesheet" href="../style.css?v=20261219b">
     <script>
         // System theme detection - runs before render to prevent flash
@@ -28,32 +28,32 @@
         <div class="content">
 
             <h1>Survey Workbench</h1>
-            <p>Integrated toolkit for survey design, data collection, and statistical analysis in research contexts.</p>
+            <p>Desktop workbench for semi-digitized questionnaires: generate participant folders with fillable PDF forms, prefill initial values, and extract completed answers into a masterfile.</p>
 
             <h2>What is Survey Workbench?</h2>
 
-            <p>Survey Workbench provides a unified environment for managing the complete survey research lifecycle. From designing questionnaires and collecting responses to cleaning data and running statistical analyses, the toolkit streamlines workflows that typically require juggling multiple disconnected tools.</p>
+            <p>Many studies still run on paper-like, fillable PDF questionnaires: participants fill in a PDF form, and someone has to get those answers into a clean table. Survey Workbench is the allrounder for exactly that gap. It generates standardized participant folders from your PDF templates (with prefilled values such as participant IDs), and later reads the completed forms back and writes every participant into a masterfile — Excel, Parquet, CSV, TSV, or JSON.</p>
 
-            <p>Built for researchers who need <strong>reproducible survey workflows</strong>, the workbench handles common challenges: randomization, quality checks, missing data, scale validation, and automated reporting. It integrates smoothly with standard data science libraries while providing specialized functions for survey-specific needs like Likert scale analysis, response pattern detection, and multi-language survey management.</p>
+            <p>Questionnaires follow a simple canonical field grammar (<code>Check<i>i</i>_<i>n</i></code>, <code>Text<i>i</i></code>, a <code>_</code>/<code>_n</code> NOT operator for fields that must not be exported, and an optional <code>con</code> condition field for counterbalanced, mixed-order repeated surveys). Checkbox arrays are consolidated into one column per question, condition orderings keep mixed-order copies aligned per participant, and batch previews let you inspect and edit everything before anything is written.</p>
 
-            <p>Whether you're running usability studies, conducting psychological assessments, or gathering field research data, Survey Workbench provides <strong>programmatic control</strong> over your entire survey pipeline. All methods are documented and designed for extension—if your research requires custom survey logic or specialized analysis methods, the modular architecture makes it straightforward to implement.</p>
+            <p>Data safety is built in: regenerating a participant folder moves the old one to a timestamped backup instead of deleting it, a corrupt masterfile aborts the export instead of being silently overwritten, free text is protected against spreadsheet formula injection, and every export appends a provenance log. Excel (<code>.xlsx</code>) export works without an installed Excel.</p>
 
             <h2>Core Capabilities</h2>
 
             <ul>
-                <li><strong>Survey Design</strong> — Programmatic questionnaire construction with branching logic and validation</li>
-                <li><strong>Data Collection</strong> — Response management, randomization, and quality control</li>
-                <li><strong>Data Cleaning</strong> — Automated detection of invalid responses, outliers, and attention checks</li>
-                <li><strong>Scale Analysis</strong> — Reliability testing, factor analysis, and psychometric validation</li>
-                <li><strong>Statistical Analysis</strong> — Built-in routines for descriptive statistics, hypothesis testing, and modeling</li>
-                <li><strong>Export & Reporting</strong> — Automated report generation and data export to common formats</li>
-                <li><strong>Open Source</strong> — MIT licensed, documented, and accepting contributions</li>
+                <li><strong>Participant Folders</strong> — Generate standardized folders with fillable PDF questionnaires from templates, single or batch, with prefill preview</li>
+                <li><strong>PDF Prefill &amp; Extraction</strong> — Write initial values into AcroForm fields and read completed forms back, including checkbox/radio states and widget appearances</li>
+                <li><strong>Canonical Field Grammar</strong> — <code>Check</code>/<code>Text</code> fields, NOT operator, and <code>con</code> condition routing for counterbalanced designs</li>
+                <li><strong>Masterfile Exports</strong> — Excel (<code>.xlsx</code>, one sheet per questionnaire, preassigned participant rows), Apache Parquet, CSV, TSV, and JSON</li>
+                <li><strong>Batch Preview &amp; Field Mapping</strong> — Inspect/edit all participants at once and map system fields to friendly column headers</li>
+                <li><strong>Safe by Default</strong> — Timestamped backups instead of deletion, corrupt-masterfile protection, formula-injection sanitizing, export provenance log</li>
+                <li><strong>Open Source</strong> — MIT licensed</li>
             </ul>
 
             <h2>Download & Installation</h2>
 
             <div class="card">
-                <p>The workbench is available as an open-source Python package. Download the repository directly or clone it for development. Documentation and example workflows are included.</p>
+                <p>Survey Workbench is a PyQt5 desktop application (version 2.1.0) that runs from source on Windows, Linux, and macOS. Download the repository ZIP or clone it, install the requirements, and start <code>survey_workbench.py</code>. No compiled executable is shipped in the repository; the README documents how to build one with Nuitka.</p>
                 
                 <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
                     <a href="https://github.com/CGutt-hub/surveyWorkbench/archive/refs/heads/main.zip" style="display: inline-block;">
@@ -65,9 +65,9 @@
                 </div>
 
                 <p style="margin-top: 1.5rem; font-size: var(--font-size-sm); color: var(--text-muted);">
-                    <strong>Requirements:</strong> Python 3.8+, Pandas, NumPy, SciPy, Statsmodels<br>
+                    <strong>Requirements:</strong> Python 3.10+, PyQt5, pypdf, openpyxl, pyarrow (xlwings optional, only for legacy .xls)<br>
                     <strong>License:</strong> MIT<br>
-                    <strong>Status:</strong> Active development
+                    <strong>Version:</strong> 2.1.0
                 </p>
             </div>
 
