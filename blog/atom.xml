@@ -203,11 +203,11 @@
         <content type="html" xml:base="https://cgutt-hub.github.io/5ha99y/blog/update-tvns-deviceplan/">&lt;p&gt;Recent activity in &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;tVNS_deviceplan&quot;&gt;tVNS_deviceplan&lt;&#x2F;a&gt;:&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;recent-commits&quot;&gt;Recent Commits&lt;&#x2F;h2&gt;
 &lt;ul&gt;
+&lt;li&gt;&lt;code&gt;ed3ba99&lt;&#x2F;code&gt; vagalBrake: defense-in-depth safety architecture, FMEA, quantified residual risk&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;a5d0775&lt;&#x2F;code&gt; vagalBrake: realistic operating range fine sweep, duty cycle, overhead scenarios&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;40badfd&lt;&#x2F;code&gt; vagalBrake: hook-hung pendant, no skin contact, thermal model without skin sink&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;f44c786&lt;&#x2F;code&gt; correct pendant layer order: waterproof housing, heat components, PCB, non-heat,&lt;&#x2F;li&gt;
 &lt;li&gt;&lt;code&gt;f98685a&lt;&#x2F;code&gt; pendant form factor: thermal model, Kapton wrap limits, smartwatch stage docs&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;871d64e&lt;&#x2F;code&gt; simulation: thermal sandwich, protection faults, control stability model&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;84e4e12&lt;&#x2F;code&gt; Add MIT license&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;p&gt;This project is actively maintained as part of my commitment to open and transparent science.&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;tVNS_deviceplan&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;

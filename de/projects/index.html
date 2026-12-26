@@ -16,7 +16,7 @@
     <meta name="twitter:title" content="Çağatay Özcan Jagiello Gutt">
     <meta name="twitter:description" content="Kognitionswissenschaft-Student (M.Sc.) &amp; Molekularbiologe (B.Sc.) | Künstliche Intelligenz, BCI &amp; HMI Forschung | Physiologisches Computing &amp; KI">
     <link rel="icon" type="image/svg+xml" href="https://cgutt-hub.github.io/5ha99y/favicon.svg">
-    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1798303667">
+    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1798304675">
     <script>
         // Apply saved/system theme before first paint (no flash, no wrong size shift)
         (function() {
@@ -263,6 +263,7 @@ ist <strong>nicht</strong> geprüft und als offen markiert.</li>
 <span class="giallo-l"><span>├── Stim plan.txt              Historischer Bestand (Jan 2026), unverändert</span></span>
 <span class="giallo-l"><span>├── docs/</span></span>
 <span class="giallo-l"><span>│   ├── safety-and-risks.md    Sicherheit, Risiken, Ethik, Abbruchkriterien</span></span>
+<span class="giallo-l"><span>│   ├── safety-architecture.md Defense-in-Depth-Konzept, FMEA, Restrisiken</span></span>
 <span class="giallo-l"><span>│   ├── temperature-sandwich.md Thermik-/Mechanik-Konzept</span></span>
 <span class="giallo-l"><span>│   ├── existing-stim-plan.md  Einordnung des Bestands, Lücken</span></span>
 <span class="giallo-l"><span>│   └── decision-log.md        Entscheidungen + offene Fragen</span></span>
@@ -288,6 +289,11 @@ KiCad-Struktur ist dafür nur ein leerer Rahmen.</li>
 <h2 id="ehrlicher-status">Ehrlicher Status</h2>
 <ul>
 <li>Konzept: ja. Geprüftes Design: nein.</li>
+<li>Sicherheitsarchitektur (Defense in Depth, FMEA, quantifizierte
+Restrisiken im Modell): <a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/docs/safety-architecture.md">docs/safety-architecture.md</a>.
+Konzeptionell geschlossen für die Expertenrunde, <strong>nicht</strong>
+einsatzbereit am Körper; Nachweis, Grenzwerte, Ethik und
+Zulassung bleiben Experten-/Laborfragen.</li>
 <li>Simulation (Thermik/Schutz/Regelung, Modell mit Annahmen):
 <a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/simulation/README.md">simulation/</a>. Messungen/Validierung: keine.</li>
 <li>Medizinische Wirksamkeit: nicht belegt, nicht behauptet.</li>
@@ -1592,7 +1598,7 @@ crossover) with full variant documents in <code>docs/variants/</code>.</p>
         </div>
     </footer>
     
-    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1798303667"></script>
+    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1798304675"></script>
     <script>
         // Mobile navigation (hamburger)
         const navToggle = document.querySelector('.nav-toggle');
