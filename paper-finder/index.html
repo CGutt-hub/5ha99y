@@ -432,7 +432,7 @@
 
             <h2>What is Paper Finder?</h2>
 
-            <p>Academic research moves fast, and relevant papers appear across many indexes at once. paperFinder polls <strong>OpenAlex, Crossref, Semantic Scholar, arXiv, PubMed, and Europe PMC</strong> continuously for your configured topics and collects what is new — no API keys required.</p>
+            <p>Academic research moves fast, and relevant papers appear across many indexes at once. paperFinder polls <strong>twelve public APIs — OpenAlex, Crossref, Semantic Scholar, arXiv, PubMed, Europe PMC, DOAJ, CORE, Zenodo, PsyArXiv, bioRxiv, and medRxiv</strong> — continuously for your configured topics and collects what is new — no API keys required.</p>
 
             <p>Built on the same engine principles as distillwire, it strictly separates <strong>salience</strong> (how relevant a paper is to your topics) from <strong>corroboration</strong> (how independently it is confirmed across sources). The same paper appearing in several indexes is an echo, not extra evidence; deduplication runs over DOI, arXiv ID, PMID, and title, and provenance is preserved.</p>
 
@@ -441,8 +441,9 @@
             <h2>Core Capabilities</h2>
 
             <ul>
-                <li><strong>Continuous Polling</strong> — Six public APIs (OpenAlex, Crossref, Semantic Scholar, arXiv, PubMed, Europe PMC) checked on a schedule and automatically on startup</li>
-                <li><strong>Salience ≠ Corroboration</strong> — Relevance to your topics is scored separately from independent confirmation; index echoes count as zero extra evidence</li>
+                <li><strong>Continuous Polling</strong> — Twelve public APIs (OpenAlex, Crossref, Semantic Scholar, arXiv, PubMed, Europe PMC, DOAJ, CORE, Zenodo, PsyArXiv, bioRxiv, medRxiv) checked on a schedule and automatically on startup, with polite-pool pacing, backoff, and a circuit breaker so rate limits (HTTP 429) stay the exception</li>
+                <li><strong>Salience ≠ Corroboration</strong> — Relevance to your topics is scored separately from independent confirmation; index echoes are merged and down-weighted, never sold as independent evidence</li>
+                <li><strong>Trust / Slop Screening</strong> — Every paper is pre-screened by an explainable heuristic (venue and indexing status, retraction/correction signals, abstract substance, methods/transparency signals, hype language) into <em>vertrauenswürdig</em>, <em>prüfen</em>, or <em>wahrscheinlich Slop</em> with visible reasons; likely slop is quarantined and labelled, never silently deleted and never auto-accepted</li>
                 <li><strong>Deduplication</strong> — DOI, arXiv ID, PMID, and fuzzy title matching merge the same paper across sources, keeping provenance</li>
                 <li><strong>Review Inbox</strong> — Accept, reject, or snooze new papers; rejected papers never come back, known library entries close as duplicates</li>
                 <li><strong>GitRef Integration</strong> — Accepted papers are appended as BibTeX to your project-specific GitRef library, with tags and source provenance</li>
@@ -453,7 +454,7 @@
             <h2>Download & Installation</h2>
 
             <div class="card">
-                <p>paperFinder is an open-source Python program (standard library only, no API keys for the core engine). Desktop and mobile builds are in active development; the repository is the canonical source. The online search below remains available as a quick tester.</p>
+                <p>paperFinder v1.1.0 is a Python program (standard library only, no API keys for the core engine). The repository program is the product: the Linux desktop executable is built at v1.1.0, the Android APK currently stands at the v1.0.0 build (v1.1.0 rebuild pending), and a mirrored web version exists for quick testing; binary release uploads are still a manual step, so the source ZIP below is the canonical download for now. The online search below remains available as a quick tester.</p>
 
                 <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
                     <a href="https://github.com/CGutt-hub/paperFinder/archive/refs/heads/main.zip" style="display: inline-block;">
@@ -470,8 +471,8 @@
 
                 <p style="margin-top: 1.5rem; font-size: var(--font-size-sm); color: var(--text-muted);">
                     <strong>Requirements:</strong> Python 3.11+ for the core engine (no keys); optional keys only for the legacy AI search below<br>
-                    <strong>License:</strong> MIT<br>
-                    <strong>Status:</strong> Active development
+                    <strong>License:</strong> none chosen yet (default copyright applies; the license decision is still open — this page previously claimed MIT in error)<br>
+                    <strong>Status:</strong> v1.1.0 (2026-12-26); device test on a real phone still pending
                 </p>
             </div>
 

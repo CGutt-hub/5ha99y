@@ -16,7 +16,7 @@
     <meta name="twitter:title" content="Çağatay Özcan Jagiello Gutt">
     <meta name="twitter:description" content="Cognitive Science Student (M.Sc.) &amp; Molecular Biologist (B.Sc.) | Artificial Consciousness, BCI &amp; HMI Research | Physiological Computing &amp; AI">
     <link rel="icon" type="image/svg+xml" href="https://cgutt-hub.github.io/5ha99y/favicon.svg">
-    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1798301867">
+    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1798302166">
     <script>
         // Apply saved/system theme before first paint (no flash, no wrong size shift)
         (function() {
@@ -1299,9 +1299,14 @@ Jobs to Computerisation?</em> Oxford Martin School Working Paper.</li>
 <details>
 <summary>View README</summary>
 <h1 id="paperfinder-1">paperFinder</h1>
+<p>Version 1.1.0 (2026-12-26 optimization round: screening false-positive fixes, echo-safe signal merge, PubMed identity fix, per-project inbox, APK quality/quarantine parity — see <code>docs/evolution-log.md</code>).</p>
 <p>Continuously finds topic-relevant papers across public academic APIs and
 feeds them — through a review inbox, never unfiltered — into
-<a rel="external" href="https://github.com/CGutt-hub/GitRef">GitRef</a> libraries.</p>
+<a rel="external" href="https://github.com/CGutt-hub/GitRef">GitRef</a> libraries.
+BibTeX keys are lastname+year with the surname taken correctly from
+comma-form authors (<code>Barrett, Lisa</code> → <code>barrett2024</code>) and transliterated
+(<code>Müller</code> → <code>mueller2024</code>); GitRef's own key maker is naive here, the
+scheme is the same, the lastname is the actual one.</p>
 <p>The engine is distillwire's sibling: polling with watermarks, provenance
 for every hit, and <strong>Salience ≠ Corroboration</strong>. Relevance (topic fit)
 and corroboration (independent registry confirmation) are separate
@@ -1341,7 +1346,8 @@ required. Or build the executable:</p>
 <p>Android APK: built from <code>android/</code> (Chaquopy packages the exact
 <code>paperfinder/</code> engine — no mobile fork), debug-signed for sideloading,
 arm64-v8a, minSdk 26. Opening the app autostarts a live poll; the
-review inbox (accept/reject/snooze) works on-device and accepted
+review inbox (accept/reject/snooze, quality tier + reasons and the
+quarantine list visible and decidable) works on-device and accepted
 papers collect in an on-device export library in GitRef's BibTeX
 format — the BibTeX export is the bridge, because the phone has no
 local GitRef folder. Status, honestly: APK built and manifest-checked
@@ -1387,10 +1393,13 @@ stays <code>gitref sync</code>, your decision.</p>
 <p>Continuous operation is a cron/systemd timer calling <code>paperfinder poll</code> (daily is plenty; papers are not news). Each source × topic has
 a watermark in SQLite (<code>~/.local/share/paperfinder/</code>), with a 7-day
 overlap re-scan that dedupe absorbs. Rejected papers stay rejected;
-papers already in the GitRef library are closed as duplicates.</p>
+papers already in the GitRef library are closed as duplicates. If a
+source × topic hits <code>limit_per_query</code>, the poll report says TRUNCATED
+instead of implying the window was fully fetched.</p>
 <p>Auto-accept is opt-in per project (<code>auto_accept = true</code>): only papers
-with relevance ≥ 0.85 <strong>and</strong> corroboration ≥ 2 go straight into
-GitRef, and they are always listed in the poll report.</p>
+with relevance ≥ 0.85, corroboration ≥ 2 <strong>and</strong> quality tier
+<em>vertrauenswürdig</em> go straight into GitRef, and they are always listed
+in the poll report. Likely slop is never auto-accepted.</p>
 <h2 id="architecture-principle-ui-is-an-add-on-the-folder-is-the-core">Architecture principle: UI is an add-on, the folder is the core</h2>
 <p>GitRef works fully from the terminal and by simply navigating folders —
 that stays true with paperFinder. The Zotero-style interface is an
@@ -1476,9 +1485,11 @@ means a lower score: thin evidence is shown as thin.</li>
 <li><strong>Corroboration</strong> — weighted count of independent registries
 confirming the record (Crossref/PubMed 1.0, arXiv/Europe PMC 0.8,
 OpenAlex/Semantic Scholar 0.5 because they ingest overlapping
-feeds). This confirms existence and metadata, <strong>not</strong> the paper's
-claims. Two papers on a topic are thematic convergence, not
-replication.</li>
+feeds), with pairwise echo discounts where one index ingests another
+(Europe PMC after PubMed/bioRxiv/medRxiv counts 0.3, Semantic
+Scholar/OpenAlex after arXiv 0.25). This confirms existence and
+metadata, <strong>not</strong> the paper's claims. Two papers on a topic are
+thematic convergence, not replication.</li>
 <li><strong>Psi</strong> — relevance gated by corroboration <em>and</em> quality; the inbox
 sorts by it and labels quadrants (<code>read-first</code>, <code>fresh-unconfirmed</code>, …).</li>
 </ul>
@@ -1486,7 +1497,10 @@ sorts by it and labels quadrants (<code>read-first</code>, <code>fresh-unconfirm
 <p>Every paper is pre-screened by an explainable heuristic — no black box.
 Criteria include peer-review/venue status, DOAJ/PubMed indexing,
 Crossref registration, retraction/correction signals (Crossref
-<code>update-to</code>, OpenAlex <code>is_retracted</code>), citations, author/institution
+<code>updated-by</code>/<code>update-to</code>, OpenAlex <code>is_retracted</code>, retraction-notice
+title patterns — a paper <em>about</em> retractions or socially withdrawn
+children is legitimate research and never hard-quarantined by
+substring), citations, author/institution
 plausibility, abstract substance, methods/transparency signals
 (preregistration, data/code links), hype language and predatory-venue
 signals. The result is a tier — <strong>vertrauenswürdig</strong> (trusted),
@@ -1494,8 +1508,13 @@ signals. The result is a tier — <strong>vertrauenswürdig</strong> (trusted),
 reason for every criterion visible in the inbox, the GitRef surface,
 <code>paperfinder digest</code> and the BibTeX <code>note</code>/<code>keywords</code> of accepted
 papers. Likely slop is <strong>quarantined and labelled, never silently
-deleted and never auto-accepted</strong>; the human decides. Preprints are
-labelled as preprints, not punished as slop. Existing GitRef stock can
+deleted and never auto-accepted</strong>; the human decides. Quarantine
+follows the current screening in both directions on re-poll (a
+retraction signal arriving via a later echo quarantines a pending
+paper; a paper that now screens clean returns to pending; decided
+papers never move). Preprints are labelled as preprints, not
+punished as slop, and enter GitRef as <code>@misc</code> + <code>howpublished</code>, never
+as <code>@article</code> with a preprint server as journal. Existing GitRef stock can
 be screened with <code>paperfinder library --screen</code>, including retraction
 warnings. Screening is a heuristic for triage, <strong>not a truth verdict</strong>:
 it cannot see methods quality, data integrity or field-internal
@@ -1514,6 +1533,13 @@ review inbox exists precisely for that judgment.</p>
 They still work with their <code>requirements.txt</code>; the <code>paperfinder/</code>
 package is the continuous, GitRef-feeding engine and needs none of
 those dependencies.</p>
+<h2 id="license">License</h2>
+<p>No license file yet — that is a deliberate open decision, not an
+oversight to silently fix: without a license, default copyright
+applies (all rights reserved). Choosing e.g. MIT/Apache-2.0 (permissive,
+reuse-friendly) vs. GPL-3.0 (copyleft) is the maintainer's call; this
+README only names the gap so nobody assumes reuse rights that were
+never granted.</p>
 <h2 id="development">Development</h2>
 <pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">python</span><span style="color: #A6E3A1;"> -m unittest discover tests</span><span style="color: #9399B2;font-style: italic;">   # fixtures live only in tests/</span></span></code></pre>
 <p>Design history: <code>docs/evolution-log.md</code> (three variants, rubric,
@@ -1550,7 +1576,7 @@ crossover) with full variant documents in <code>docs/variants/</code>.</p>
         </div>
     </footer>
     
-    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1798301867"></script>
+    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1798302166"></script>
     <script>
         // Mobile navigation (hamburger)
         const navToggle = document.querySelector('.nav-toggle');
