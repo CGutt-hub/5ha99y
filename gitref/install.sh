@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Install GitRef from GitHub releases (Linux/macOS)
-# Usage: curl -fsSL https://raw.githubusercontent.com/CGutt-hub/gitref/main/install.sh | bash
+# Usage: curl -fsSL https://raw.githubusercontent.com/CGutt-hub/GitRef/master/install.sh | bash
 set -euo pipefail
 
 REPO="CGutt-hub/gitref"

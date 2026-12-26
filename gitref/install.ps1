@@ -1,5 +1,5 @@
 # Install GitRef from GitHub releases (Windows)
-# Usage: irm https://raw.githubusercontent.com/CGutt-hub/gitref/main/install.ps1 | iex
+# Usage: irm https://raw.githubusercontent.com/CGutt-hub/GitRef/master/install.ps1 | iex
 
 $ErrorActionPreference = "Stop"
 $repo = "CGutt-hub/gitref"
