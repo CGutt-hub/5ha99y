@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>distillwire | 5ha99y</title>
+    <meta name="description" content="Ambient news ticker and salience monitor: separates how loud a story is from how independently it is corroborated.">
+    <link rel="stylesheet" href="../style.css?v=20261219b">
+    <script>
+        // System theme detection - runs before render to prevent flash
+        (function() {
+            const saved = localStorage.getItem('theme');
+            if (saved) {
+                document.documentElement.setAttribute('data-theme', saved);
+            } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <!-- Header loaded from 5ha99y -->
+    <div id="header-placeholder"></div>
+
+    <main>
+        <div class="content">
+            <h1>distillwire</h1>
+            <p>Ambient news ticker and salience monitor: separates how loud a story is (salience) from how independently it is corroborated, with Fermi-decomposed forecast questions and Brier-scored calibration.</p>
+            <h2>What is distillwire?</h2>
+            <p>distillwire ingests headlines and claims from RSS/Atom feeds and web discovery, clusters them into dynamic topics, and updates event probabilities over time. Repetition is not evidence: echo reports are discounted, confidence counts one origin per channel, and alerts require at least two independent origin channels — a single loud source never alerts on its own. Stale or future-dated items never alert either; salience is computed at wall-clock evaluation time.</p>
+            <p>Desktop program (PyQt5 monitor with marquee ticker) and Android app share the exact same engine. Opening the app starts polling immediately; feed errors are shown honestly instead of an empty standby.</p>
+            <h2>Download &amp; Installation</h2>
+            <div class="card">
+                <p>Version 0.4.0. Clone the repository, install the requirements, and start the desktop monitor. The Android APK currently stands at the v0.3 build; binary release uploads are still a manual step, so the source ZIP is the canonical download for now.</p>
+                <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                    <a href="https://github.com/CGutt-hub/distillwire/archive/refs/heads/main.zip" style="display: inline-block;"><button type="button">Download ZIP</button></a>
+                    <a href="https://github.com/CGutt-hub/distillwire" target="_blank" rel="noopener" style="display: inline-block;"><button type="button" style="background: var(--bg-tertiary); color: var(--text-primary);">View on GitHub</button></a>
+                </div>
+                <p style="margin-top: 1.5rem; font-size: var(--font-size-sm); color: var(--text-muted);">
+                    <strong>Requirements:</strong> Python 3.9+, PyQt5 for the desktop GUI (engine is standard-library only)<br>
+                    <strong>Version:</strong> 0.4.0 (APK v0.3)
+                </p>
+            </div>
+            <section data-tool-sync="distillwire"></section>
+            <script src="../tool-sync.js"></script>
+        </div>
+    </main>
+    <div id="footer-placeholder"></div>
+    <script src="../site-chrome.js?v=20261219b"></script>
+</body>
+</html>

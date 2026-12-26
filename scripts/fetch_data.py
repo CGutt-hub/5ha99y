@@ -30,7 +30,7 @@ REPO_DESCRIPTION_OVERRIDES: dict[str, str] = {
     "AnalysisToolbox": "Modular Nextflow framework for reproducible multimodal analysis pipelines (EEG, fNIRS, ECG, EDA).",
     "surveyWorkbench": "Desktop workbench for semi-digitized questionnaires: generate participant folders with fillable PDF forms, prefill values, and extract answers into Excel, Parquet, CSV, TSV, or JSON masterfiles.",
     "EmotiView": "Master's thesis project on neural-autonomic synchrony in conscious emotional processing (EEG, fNIRS, ECG, EDA).",
-    "paperFinder": "Continuous paper discovery across public APIs (OpenAlex, Crossref, Semantic Scholar, arXiv, PubMed, Europe PMC): salience is not corroboration, with a review inbox feeding GitRef libraries.",
+    "paperFinder": "Continuous paper discovery across 12 public academic APIs with explainable trust/slop screening: salience is not corroboration, review inbox feeding GitRef libraries.",
     "GitRef": "Reference management with Git version control for literature.",
     "tVNS_deviceplan": "Device plan for transcutaneous vagus nerve stimulation (tVNS).",
     "labourAIVolt": "Volt-related project on labour and AI policy.",
@@ -720,6 +720,86 @@ def fetch_analysis_plots(github_repos: list[GitHubRepo]) -> list[dict[str, Any]]
     return entries
 
 
+
+# --- Tools pages: README mirroring -------------------------------------
+# Tools pages are curated static shells (product name, status, downloads).
+# Everything that can go stale -- version, intro, feature list, last push --
+# is mirrored from the repo README at build time into static/data/tools.json
+# and rendered by static/tool-sync.js. fetch_data.py runs on every deploy and
+# check-and-deploy rebuilds when any public repo is pushed, so a README
+# change reaches the tools pages without hand-editing HTML.
+# Private repos (wellwatch/MiDePrivate) cannot be mirrored publicly; they
+# get a curated entry only, marked mirrored=False. READMEs are English, so
+# the mirrored block is English on both language variants; the curated
+# shell carries the product framing.
+TOOLS: list[dict[str, Any]] = [
+    {"slug": "paper-finder", "product": "Paper Finder", "repo": "paperFinder"},
+    {"slug": "distillwire", "product": "distillwire", "repo": "distillwire"},
+    {"slug": "analysis-toolbox", "product": "GitAtbx", "repo": "AnalysisToolbox"},
+    {"slug": "survey-workbench", "product": "Survey Workbench", "repo": "surveyWorkbench"},
+    {"slug": "gitref", "product": "GitRef", "repo": "GitRef"},
+    {"slug": "wellwatch", "product": "wellwatch", "repo": None,
+     "status": "Active development, private repository (MiDe theory). "
+               "Live measurement shows its own timestamp and stale state honestly."},
+]
+
+def _md_plain(text: str) -> str:
+    text = re.sub(r'!\[[^\]]*\]\([^)]*\)', '', text)
+    text = re.sub(r'\[([^\]]+)\]\([^)]*\)', r'\1', text)
+    text = re.sub(r'[*_`>#]', '', text)
+    return re.sub(r'\s+', ' ', text).strip()
+
+def extract_readme_excerpt(readme: str) -> dict[str, Any]:
+    """Version, intro paragraph and first feature bullets from a README."""
+    version = None
+    m = re.search(r'[Vv]ersion\s+\**v?(\d+\.\d+\.\d+)', readme[:2000])
+    if m:
+        version = m.group(1)
+    intro = ""
+    for para in re.split(r'\n\s*\n', readme):
+        plain = _md_plain(para)
+        if len(plain) > 80 and not para.lstrip().startswith(('#', '|', '-', '```')):
+            intro = plain[:600]
+            break
+    features: list[str] = []
+    in_features = False
+    for line in readme.splitlines():
+        if re.match(r'#{2,3}\s+.*(feature|capabilit|overview)', line, re.I):
+            in_features = True
+            continue
+        if in_features and line.startswith('#'):
+            break
+        if in_features:
+            bm = re.match(r'\s*[-*]\s+(.+)', line)
+            if bm:
+                feat = _md_plain(bm.group(1))
+                if feat:
+                    features.append(feat[:300])
+            if len(features) >= 8:
+                break
+    return {"version": version, "intro": intro, "features": features}
+
+def build_tools_data(github_repos: list[GitHubRepo]) -> dict[str, Any]:
+    by_name = {r['name']: r for r in github_repos}
+    tools: dict[str, Any] = {}
+    for tool in TOOLS:
+        entry: dict[str, Any] = {"product": tool["product"], "mirrored": False}
+        repo_name = tool.get("repo")
+        if repo_name and repo_name in by_name:
+            repo = by_name[repo_name]
+            entry.update(extract_readme_excerpt(repo['readme']))
+            entry.update({
+                "mirrored": True,
+                "repo": repo_name,
+                "repo_url": repo['url'],
+                "description": repo['description'],
+                "last_pushed": repo.get('pushed_at', '')[:10],
+            })
+        elif tool.get("status"):
+            entry["status"] = tool["status"]
+        tools[tool["slug"]] = entry
+    return {"generated": datetime.now().strftime('%Y-%m-%d'), "tools": tools}
+
 # --- Main ---
 
 def main() -> None:
@@ -742,6 +822,7 @@ def main() -> None:
     else:
         print("[!] No analysis plots indexed; keeping previous analysis_plots.json")
     save_data_file({'works': orcid_works}, 'orcid.json')
+    save_data_file(build_tools_data(github_repos), 'tools.json')
 
     # Generate content pages (EN + DE)
     content_dir = Path(__file__).parent.parent / 'content'

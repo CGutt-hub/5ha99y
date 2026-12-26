@@ -1,0 +1,96 @@
+{
+  "generated": "2026-12-26",
+  "tools": {
+    "paper-finder": {
+      "product": "Paper Finder",
+      "mirrored": true,
+      "version": "1.1.0",
+      "intro": "Version 1.1.0 (2026-12-26 optimization round: screening false-positive fixes, echo-safe signal merge, PubMed identity fix, per-project inbox, APK quality/quarantine parity — see docs/evolution-log.md).",
+      "features": [],
+      "repo": "paperFinder",
+      "repo_url": "https://github.com/CGutt-hub/paperFinder",
+      "description": "Continuous paper discovery across 12 public academic APIs with explainable trust/slop screening: salience is not corroboration, review inbox feeding GitRef libraries.",
+      "last_pushed": "2026-12-26"
+    },
+    "distillwire": {
+      "product": "distillwire",
+      "mirrored": true,
+      "version": null,
+      "intro": "An ambient signal-monitoring and probabilistic forecasting application built with Python and PyQt5. It ingests headlines and claims from RSS/Atom feeds, web/index discovery, and optional RF/SDR/teletext routes, partitions observations into dynamic topic clusters, updates event probabilities over time, and surfaces high-signal alerts on a scrolling marquee ticker.",
+      "features": [
+        "Multi-Stream Acquisition & Auto-Discovery: Polls configured RSS/Atom feeds, web/teletext/radio URLs, and RF/SDR callbacks or endpoints across route modes (auto, rfandweb, webonly, rfonly), with automatic network/RF probing, background web/RSS crawling (scrapewebfornewssources), and domain/URL approv",
+        "Corroboration Gate: Alerts require at least minoriginsforalert = 2 independent origin channels (non-echo, meaningful evidential weight). A single source — however loud, however often echoed — never alerts on its own; future-dated items are stored but never alert, and neither do stale ones (published",
+        "Hardened Fetching: Only public http(s) URLs are fetched (no loopback/private/link-local targets, no embedded credentials, redirect targets re-validated), responses are capped at 2 MiB, feeds are fetched in parallel with exponential backoff on failure, and discovery queries are rate-limited.",
+        "Duplicate & Echo Suppression: Detects redundant or echoed reports via lexical sequence similarity (= 0.78) and token cosine similarity (= 0.84), discounting echo evidential weight (0.25x) while preserving visibility in channel-spread metrics.",
+        "Fermi Decomposition & Log-Odds Bayesian Updating: Synthesizes initial forecast probabilities across weighted conditional Fermi drivers and optional reference-class base rates in log-odds space (ForecastQuestion.computefermiprior), applying sequential log-odds updates with stepgain = 0.80 and archivi",
+        "Dual-Signal Gating, Shadow Logging & Calibration: Separates broadcast Salience ($S$) from Corroboration Confidence ($C$), modulates impact via a continuous InterestProfile multiplier, logs evaluations to SQLite (newstickershadow.sqlite) with Shadow Mode support, and computes post-resolution Brier sc",
+        "Interactive PyQt5 Monitor & Dynamic TTL Marquee: Provides real-time inspection of topic clusters, provenance states, evaluated items, and grounded excerpts alongside a continuous marquee strip (TickerMarqueeWidget) with queue-pressure and signal-strength-modulated time-to-live (TTL) expiration."
+      ],
+      "repo": "distillwire",
+      "repo_url": "https://github.com/CGutt-hub/distillwire",
+      "description": "Ambient news ticker and salience monitor: separates how loud a story is (salience) from how independently it is corroborated, with Fermi-decomposed forecast questions and Brier-scored calibration.",
+      "last_pushed": "2026-12-26"
+    },
+    "analysis-toolbox": {
+      "product": "GitAtbx",
+      "mirrored": true,
+      "version": null,
+      "intro": "A modular framework for automated data processing and statistical analysis pipelines. Built on Nextflow for scalable, reproducible workflows with automatic result synchronization.",
+      "features": [
+        "Process multiple datasets in parallel with automatic participant discovery",
+        "Handle diverse data types through a generic reader/processor/analyzer architecture",
+        "Track progress via per-participant logging visible live in the web UI",
+        "Recover gracefully from failures without losing completed work"
+      ],
+      "repo": "AnalysisToolbox",
+      "repo_url": "https://github.com/CGutt-hub/AnalysisToolbox",
+      "description": "Modular Nextflow framework for reproducible multimodal analysis pipelines (EEG, fNIRS, ECG, EDA).",
+      "last_pushed": "2026-12-19"
+    },
+    "survey-workbench": {
+      "product": "Survey Workbench",
+      "mirrored": true,
+      "version": "2.1.0",
+      "intro": "A desktop workbench for study coordinators and researchers. Prepare standardized participant folders with fillable PDF questionnaires, prefill initial values, and extract completed survey answers directly into Apache Parquet, Excel workbooks, CSV, TSV, or JSON masterfiles.",
+      "features": [
+        "Multi-Format Masterfile Exports:",
+        "Microsoft Excel (.xlsx): Dedicated tabs per questionnaire type, placing each participant at their preassigned row (x + 1) and keeping schemas clean and isolated. Export works without an installed Excel via openpyxl. Legacy .xls masterfiles can only be written via the optional xlwings extra with an i",
+        "Apache Parquet (.parquet): High-speed columnar storage optimized for data science pipelines (Python, R, Polars, DuckDB, Julia).",
+        "Delimited Text (.csv, .tsv, .tab): Standard comma- or tab-separated tables with zero third-party dependencies.",
+        "Structured JSON (.json): Human-readable, structured data arrays.",
+        "Canonical Grammar Consolidation: Automatically groups checkbox arrays (like Check11, Check12) into a single column (Check1) containing only the ticked option identifier(s), ignoring unticked states (Off, False, 0, No, Aus, Nein, etc.) and respecting PDF /NeedAppearances.",
+        "Ignore / NOT Operator ( prefix or n suffix): Any field prefixed with a leading (e.g., Text13) or suffixed with n (e.g., Text13n) is omitted from masterfile exports.",
+        "Condition Ordering (con Field): Supports counterbalanced / mixed-order repeated surveys via a dedicated con (or con / conn) PDF field and File - Save/Edit Condition Ordering (Numerical as standard, or custom mappings & meanings saved to surveyworkbench.config)."
+      ],
+      "repo": "surveyWorkbench",
+      "repo_url": "https://github.com/CGutt-hub/surveyWorkbench",
+      "description": "Desktop workbench for semi-digitized questionnaires: generate participant folders with fillable PDF forms, prefill values, and extract answers into Excel, Parquet, CSV, TSV, or JSON masterfiles.",
+      "last_pushed": "2026-12-26"
+    },
+    "gitref": {
+      "product": "GitRef",
+      "mirrored": true,
+      "version": null,
+      "intro": "A git-based reference manager — like Zotero, but your library is a plain git repo.",
+      "features": [
+        "DOI / arXiv / ISBN lookup – paste an identifier, metadata is fetched automatically",
+        "PDF download – auto-downloads from arXiv or DOI resolvers",
+        "BibTeX store – all references in .resources.bib (human-readable, diffable, standard)",
+        "Zip archive – PDFs stored compactly in .resources.zip for git efficiency",
+        "File watcher – gitref watch extracts all PDFs, auto-adds dropped files, auto-repacks on close",
+        "Clickable links – resources.md has direct PDF links when watcher is running",
+        "Git sync – auto-commit + pull + push to keep your library in sync across machines",
+        "Terminal UI – interactive browser with search, detail view, tagging"
+      ],
+      "repo": "GitRef",
+      "repo_url": "https://github.com/CGutt-hub/GitRef",
+      "description": "Reference management with Git version control for literature.",
+      "last_pushed": "2026-04-15"
+    },
+    "wellwatch": {
+      "product": "wellwatch",
+      "mirrored": false,
+      "status": "Active development, private repository (MiDe theory). Live measurement shows its own timestamp and stale state honestly."
+    }
+  }
+}
