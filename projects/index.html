@@ -16,7 +16,7 @@
     <meta name="twitter:title" content="Çağatay Özcan Jagiello Gutt">
     <meta name="twitter:description" content="Cognitive Science Student (M.Sc.) &amp; Molecular Biologist (B.Sc.) | Artificial Consciousness, BCI &amp; HMI Research | Physiological Computing &amp; AI">
     <link rel="icon" type="image/svg+xml" href="https://cgutt-hub.github.io/5ha99y/favicon.svg">
-    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1798302824">
+    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1798303667">
     <script>
         // Apply saved/system theme before first paint (no flash, no wrong size shift)
         (function() {
@@ -164,6 +164,138 @@
 </tbody></table>
 </details>
 <p><a rel="external" href="https://github.com/CGutt-hub/EmotiView">View on GitHub →</a></p>
+<hr />
+<h3 id="tvns-deviceplan">tVNS_deviceplan</h3>
+<p>Device plan for transcutaneous vagus nerve stimulation (tVNS).</p>
+<p><strong>Language:</strong> Python<br />
+<strong>Last updated:</strong> 2026-12-26</p>
+<details>
+<summary>View README</summary>
+<h1 id="vagalbrake">vagalBrake</h1>
+<p>Forschungskonzept zur dynamischen Parasympathikus-Unterstützung bei
+noradrenerger Überlastung.</p>
+<blockquote>
+<p><strong>Status: Konzept- und Forschungsdokumentation. Kein Medizinprodukt.
+Keine Anwendung am Körper. Kein Selbstexperiment.</strong></p>
+<p>Dieses Repository enthält kein fertiges, stimulationsfähiges Design,
+keine Bauanleitung zur Anwendung am Körper und keine
+Stimulationsparameter als Anleitung. Wer hier etwas findet, das wie
+eine Anwendungsanleitung aussieht, liest es falsch — der maßgebliche
+Rahmen steht in <a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/docs/safety-and-risks.md">docs/safety-and-risks.md</a>.
+Vor jeder weiteren Arbeit an diesem Konzept ist dieser Abschnitt zu
+lesen.</p>
+</blockquote>
+<h2 id="worum-es-geht">Worum es geht</h2>
+<p>Die Idee hinter vagalBrake: ein System, das — als Forschungskonzept —
+dynamisch parasympathische Gegenregulation unterstützen soll, wenn
+noradrenerge Überlastung droht oder vorliegt. „Brake“ steht dabei für
+das Abbremsen einer Übererregung, nicht für ein fertiges Gerät.</p>
+<p>Was dieses Repository leisten soll:</p>
+<ul>
+<li>das Konzept, seine Annahmen und seine offenen Fragen ehrlich
+festhalten,</li>
+<li>thermische und mechanische Konzeptfragen (Temperatur-Sandwich,
+Batterie, Gehäuse/Band) strukturiert dokumentieren,</li>
+<li>Entscheidungen und verworfene Wege nachvollziehbar machen
+(Entscheidungslog),</li>
+<li>eine leere, dokumentierte Ordnerstruktur für spätere
+KiCad-/Fertigungsarbeit vorbereiten — ohne fertiges Design,</li>
+<li>Risiken, regulatorische Fragen und Abbruchkriterien prominent und
+früh sichtbar machen, statt sie ans Ende zu schieben.</li>
+</ul>
+<p>Was es ausdrücklich <strong>nicht</strong> ist:</p>
+<ul>
+<li>kein Medizinprodukt und kein Prototyp zur Anwendung,</li>
+<li>keine Anleitung zum Bau eines Stimulationsgeräts für den Körper,</li>
+<li>keine Anleitung zu Elektrodenplatzierung, Timing oder
+Stimulationsparametern,</li>
+<li>keine Einladung zum Selbstexperiment — auch nicht „vorsichtig“,
+auch nicht an sich selbst als Forscher.</li>
+</ul>
+<h2 id="formfaktor-und-stufen-konzept">Formfaktor und Stufen (Konzept)</h2>
+<ul>
+<li><strong>Formfaktor Ohranhänger</strong> (26.12.2026): Der Hänger enthält die
+Technik, <strong>berührt die Haut nicht</strong> — er hängt an einem Haken am
+Ohrloch, ein einsteckbares Kabel führt die Elektroden zum Ohr.
+Kompakt, kein Klotz am Ohr, als Designziel. Exakte Schichtfolge
+außen → innen: <strong>Wasserfestes Gehäuse – Hitzebauteile – PCB –
+Nicht-Hitze-Bauteile – Kapton – Batterie – Wasserfestes
+Gehäuse</strong>. Schichtfolge
+und Modellbefunde: <a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/docs/temperature-sandwich.md">docs/temperature-sandwich.md</a>,
+<a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/simulation/README.md">simulation/README.md</a>.</li>
+<li><strong>Spätere Stufe Smartwatch-Kopplung:</strong> Details der Erkennung und
+Regelung hängen konzeptionell an einer Kopplung zu einer Smartwatch
+(z. B. Puls-/Zustandsproxys). Vision als Forschungsprogramm, nicht
+als Produktversprechen: Aufregung etwa vor einer Präsentation
+erkennen und gegenregulieren, damit ordentliches Denken möglich
+bleibt statt Fight-Flight-Freeze. Ob Erkennung valide, Regelung
+stabil und Wirkung überhaupt vorhanden ist, müsste erst — mit
+Experten und Ethik — getestet werden, wenn es soweit ist.
+Physiologische Wirksamkeit ist nicht belegt und wird nicht
+behauptet; Reihenfolge bleibt Sicherheit/Thermik/Regelung als
+Modell, dann empirische Prüfung.</li>
+</ul>
+<h2 id="name-und-repository">Name und Repository</h2>
+<p>Der Konzeptname <strong>vagalBrake</strong> wurde am 26.12.2026 angenommen.
+Das Repository heißt derzeit noch <code>tVNS_deviceplan</code>; die Umbenennung
+auf <code>vagalBrake</code> ist ein manueller Schritt in den GitHub-Einstellungen
+(siehe Entscheidungslog) und zum Zeitpunkt dieser Dokumentation noch
+nicht erfolgt.</p>
+<p>Die öffentliche Sichtbarkeit dieses Repositories ist eine bewusste
+Privatsphäre-/Veröffentlichungsentscheidung des Eigentümers und wird
+hier nicht eigenmächtig geändert. Sie ist im Entscheidungslog als
+offene Entscheidung markiert.</p>
+<h2 id="bestehender-bestand">Bestehender Bestand</h2>
+<ul>
+<li><a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/Stim%20plan.txt"><code>Stim plan.txt</code></a> — vorhandene Skizze aus dem
+Januar 2026 (Power-/Signal-/Monitoring-Übersicht, Setup-Notiz und
+Teileliste mit damaligem Status). Sie wird unverändert respektiert
+und hier nicht als Anleitung ausgebaut, optimiert oder freigegeben.
+Einordnung, Lücken und offene Fragen dazu:
+<a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/docs/existing-stim-plan.md">docs/existing-stim-plan.md</a>.</li>
+<li>Letzter inhaltlicher Stand vor dieser Dokumentation: Januar 2026.
+Ob Teile, Annahmen oder Statusangaben aus dieser Zeit noch stimmen,
+ist <strong>nicht</strong> geprüft und als offen markiert.</li>
+</ul>
+<h2 id="struktur">Struktur</h2>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>.</span></span>
+<span class="giallo-l"><span>├── README.md                  Diese Datei: Zweck, Status, Struktur</span></span>
+<span class="giallo-l"><span>├── Stim plan.txt              Historischer Bestand (Jan 2026), unverändert</span></span>
+<span class="giallo-l"><span>├── docs/</span></span>
+<span class="giallo-l"><span>│   ├── safety-and-risks.md    Sicherheit, Risiken, Ethik, Abbruchkriterien</span></span>
+<span class="giallo-l"><span>│   ├── temperature-sandwich.md Thermik-/Mechanik-Konzept</span></span>
+<span class="giallo-l"><span>│   ├── existing-stim-plan.md  Einordnung des Bestands, Lücken</span></span>
+<span class="giallo-l"><span>│   └── decision-log.md        Entscheidungen + offene Fragen</span></span>
+<span class="giallo-l"><span>├── hardware/</span></span>
+<span class="giallo-l"><span>│   ├── README.md              Hardware-Struktur, Grenzen</span></span>
+<span class="giallo-l"><span>│   ├── kicad/README.md        Vorbereitete KiCad-Struktur (leer)</span></span>
+<span class="giallo-l"><span>│   └── fabrication/README.md  Gerber-/PCBWay-Prozess (nur Prozess)</span></span>
+<span class="giallo-l"><span>├── simulation/                Thermik-/Schutz-/Regelkreis-Modell (keine Messung)</span></span>
+<span class="giallo-l"><span>├── mechanical/</span></span>
+<span class="giallo-l"><span>│   └── README.md              Mechanik/Band/Gehäuse — Konzeptfragen</span></span>
+<span class="giallo-l"><span>└── .gitignore                 u. a. KiCad-Arbeitsdateien</span></span></code></pre><h2 id="reihenfolge-der-arbeit-konzeptphase">Reihenfolge der Arbeit (Konzeptphase)</h2>
+<ol>
+<li>Sicherheit, Ethik und regulatorische Einordnung klären
+(<a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/docs/safety-and-risks.md">docs/safety-and-risks.md</a>).</li>
+<li>Offene Konzept- und Materialfragen beantworten oder als
+unbeantwortet stehen lassen
+(<a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/docs/decision-log.md">docs/decision-log.md</a>,
+<a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/docs/temperature-sandwich.md">docs/temperature-sandwich.md</a>).</li>
+<li>Erst wenn Aufsicht, Ethik und Zweckbestimmung geklärt sind:
+über Hardware-Entwürfe überhaupt nachdenken. Die vorbereitete
+KiCad-Struktur ist dafür nur ein leerer Rahmen.</li>
+</ol>
+<h2 id="ehrlicher-status">Ehrlicher Status</h2>
+<ul>
+<li>Konzept: ja. Geprüftes Design: nein.</li>
+<li>Simulation (Thermik/Schutz/Regelung, Modell mit Annahmen):
+<a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/simulation/README.md">simulation/</a>. Messungen/Validierung: keine.</li>
+<li>Medizinische Wirksamkeit: nicht belegt, nicht behauptet.</li>
+<li>Nächster sinnvoller Schritt ist Klärung (Sicherheit/Ethik/Material),
+nicht Bauen.</li>
+</ul>
+</details>
+<p><a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan">View on GitHub →</a></p>
 <hr />
 <h3 id="5ha99y">5ha99y</h3>
 <p>This website: a Zola static site syncing projects from GitHub and publications from ORCID.</p>
@@ -783,118 +915,6 @@ ORCID: https://orcid.org/0000-0002-1774-532X</p>
 <pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="vb"><span class="giallo-l"><span>python</span><span style="color: #94E2D5;"> -</span><span>m nuitka</span><span style="color: #94E2D5;"> --</span><span>standalone</span><span style="color: #94E2D5;"> --</span><span>onefile</span><span style="color: #94E2D5;"> --</span><span>enable</span><span style="color: #94E2D5;">-</span><span>plugin</span><span style="color: #94E2D5;">=</span><span>pyqt5</span><span style="color: #94E2D5;"> --</span><span>include</span><span style="color: #94E2D5;">-</span><span>data</span><span style="color: #94E2D5;">-</span><span>file</span><span style="color: #94E2D5;">=</span><span>README.md</span><span style="color: #94E2D5;">=</span><span>README.md</span><span style="color: #94E2D5;"> --</span><span>windows</span><span style="color: #94E2D5;">-</span><span>console</span><span style="color: #94E2D5;">-</span><span>mode</span><span style="color: #94E2D5;">=</span><span>disable</span><span style="color: #94E2D5;"> --</span><span>output</span><span style="color: #94E2D5;">-</span><span>filename</span><span style="color: #94E2D5;">=</span><span>survey_workbench.exe survey_workbench.py</span></span></code></pre><h3 id="linux-build-command">Linux Build Command:</h3>
 <pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">python</span><span style="color: #A6E3A1;"> -m nuitka --standalone --onefile --enable-plugin=pyqt5 --include-data-file=README.md=README.md --output-filename=survey_workbench survey_workbench.py</span></span></code></pre></details>
 <p><a rel="external" href="https://github.com/CGutt-hub/surveyWorkbench">View on GitHub →</a></p>
-<hr />
-<h3 id="tvns-deviceplan">tVNS_deviceplan</h3>
-<p>Device plan for transcutaneous vagus nerve stimulation (tVNS).</p>
-<p><strong>Language:</strong> Unknown<br />
-<strong>Last updated:</strong> 2026-06-10</p>
-<details>
-<summary>View README</summary>
-<h1 id="vagalbrake">vagalBrake</h1>
-<p>Forschungskonzept zur dynamischen Parasympathikus-Unterstützung bei
-noradrenerger Überlastung.</p>
-<blockquote>
-<p><strong>Status: Konzept- und Forschungsdokumentation. Kein Medizinprodukt.
-Keine Anwendung am Körper. Kein Selbstexperiment.</strong></p>
-<p>Dieses Repository enthält kein fertiges, stimulationsfähiges Design,
-keine Bauanleitung zur Anwendung am Körper und keine
-Stimulationsparameter als Anleitung. Wer hier etwas findet, das wie
-eine Anwendungsanleitung aussieht, liest es falsch — der maßgebliche
-Rahmen steht in <a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/docs/safety-and-risks.md">docs/safety-and-risks.md</a>.
-Vor jeder weiteren Arbeit an diesem Konzept ist dieser Abschnitt zu
-lesen.</p>
-</blockquote>
-<h2 id="worum-es-geht">Worum es geht</h2>
-<p>Die Idee hinter vagalBrake: ein System, das — als Forschungskonzept —
-dynamisch parasympathische Gegenregulation unterstützen soll, wenn
-noradrenerge Überlastung droht oder vorliegt. „Brake“ steht dabei für
-das Abbremsen einer Übererregung, nicht für ein fertiges Gerät.</p>
-<p>Was dieses Repository leisten soll:</p>
-<ul>
-<li>das Konzept, seine Annahmen und seine offenen Fragen ehrlich
-festhalten,</li>
-<li>thermische und mechanische Konzeptfragen (Temperatur-Sandwich,
-Batterie, Gehäuse/Band) strukturiert dokumentieren,</li>
-<li>Entscheidungen und verworfene Wege nachvollziehbar machen
-(Entscheidungslog),</li>
-<li>eine leere, dokumentierte Ordnerstruktur für spätere
-KiCad-/Fertigungsarbeit vorbereiten — ohne fertiges Design,</li>
-<li>Risiken, regulatorische Fragen und Abbruchkriterien prominent und
-früh sichtbar machen, statt sie ans Ende zu schieben.</li>
-</ul>
-<p>Was es ausdrücklich <strong>nicht</strong> ist:</p>
-<ul>
-<li>kein Medizinprodukt und kein Prototyp zur Anwendung,</li>
-<li>keine Anleitung zum Bau eines Stimulationsgeräts für den Körper,</li>
-<li>keine Anleitung zu Elektrodenplatzierung, Timing oder
-Stimulationsparametern,</li>
-<li>keine Einladung zum Selbstexperiment — auch nicht „vorsichtig“,
-auch nicht an sich selbst als Forscher.</li>
-</ul>
-<h2 id="name-und-repository">Name und Repository</h2>
-<p>Der Konzeptname <strong>vagalBrake</strong> wurde am 26.12.2026 angenommen.
-Das Repository heißt derzeit noch <code>tVNS_deviceplan</code>; die Umbenennung
-auf <code>vagalBrake</code> ist ein manueller Schritt in den GitHub-Einstellungen
-(siehe Entscheidungslog) und zum Zeitpunkt dieser Dokumentation noch
-nicht erfolgt.</p>
-<p>Die öffentliche Sichtbarkeit dieses Repositories ist eine bewusste
-Privatsphäre-/Veröffentlichungsentscheidung des Eigentümers und wird
-hier nicht eigenmächtig geändert. Sie ist im Entscheidungslog als
-offene Entscheidung markiert.</p>
-<h2 id="bestehender-bestand">Bestehender Bestand</h2>
-<ul>
-<li><a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/Stim%20plan.txt"><code>Stim plan.txt</code></a> — vorhandene Skizze aus dem
-Januar 2026 (Power-/Signal-/Monitoring-Übersicht, Setup-Notiz und
-Teileliste mit damaligem Status). Sie wird unverändert respektiert
-und hier nicht als Anleitung ausgebaut, optimiert oder freigegeben.
-Einordnung, Lücken und offene Fragen dazu:
-<a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/docs/existing-stim-plan.md">docs/existing-stim-plan.md</a>.</li>
-<li>Letzter inhaltlicher Stand vor dieser Dokumentation: Januar 2026.
-Ob Teile, Annahmen oder Statusangaben aus dieser Zeit noch stimmen,
-ist <strong>nicht</strong> geprüft und als offen markiert.</li>
-</ul>
-<h2 id="struktur">Struktur</h2>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="plain"><span class="giallo-l"><span>.</span></span>
-<span class="giallo-l"><span>├── README.md                  Diese Datei: Zweck, Status, Struktur</span></span>
-<span class="giallo-l"><span>├── Stim plan.txt              Historischer Bestand (Jan 2026), unverändert</span></span>
-<span class="giallo-l"><span>├── docs/</span></span>
-<span class="giallo-l"><span>│   ├── safety-and-risks.md    Sicherheit, Risiken, Ethik, Abbruchkriterien</span></span>
-<span class="giallo-l"><span>│   ├── temperature-sandwich.md Thermik-/Mechanik-Konzept</span></span>
-<span class="giallo-l"><span>│   ├── existing-stim-plan.md  Einordnung des Bestands, Lücken</span></span>
-<span class="giallo-l"><span>│   └── decision-log.md        Entscheidungen + offene Fragen</span></span>
-<span class="giallo-l"><span>├── hardware/</span></span>
-<span class="giallo-l"><span>│   ├── README.md              Hardware-Struktur, Grenzen</span></span>
-<span class="giallo-l"><span>│   ├── kicad/README.md        Vorbereitete KiCad-Struktur (leer)</span></span>
-<span class="giallo-l"><span>│   └── fabrication/README.md  Gerber-/PCBWay-Prozess (nur Prozess)</span></span>
-<span class="giallo-l"><span>├── mechanical/</span></span>
-<span class="giallo-l"><span>│   └── README.md              Mechanik/Band/Gehäuse — Konzeptfragen</span></span>
-<span class="giallo-l"><span>└── .gitignore                 u. a. KiCad-Arbeitsdateien</span></span></code></pre><h2 id="reihenfolge-der-arbeit-konzeptphase">Reihenfolge der Arbeit (Konzeptphase)</h2>
-<ol>
-<li>Sicherheit, Ethik und regulatorische Einordnung klären
-(<a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/docs/safety-and-risks.md">docs/safety-and-risks.md</a>).</li>
-<li>Offene Konzept- und Materialfragen beantworten oder als
-unbeantwortet stehen lassen
-(<a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/docs/decision-log.md">docs/decision-log.md</a>,
-<a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/docs/temperature-sandwich.md">docs/temperature-sandwich.md</a>).</li>
-<li>Erst wenn Aufsicht, Ethik und Zweckbestimmung geklärt sind:
-über Hardware-Entwürfe überhaupt nachdenken. Die vorbereitete
-KiCad-Struktur ist dafür nur ein leerer Rahmen.</li>
-</ol>
-<h2 id="ehrlicher-status">Ehrlicher Status</h2>
-<ul>
-<li>Konzept: ja. Geprüftes Design: nein.</li>
-<li>Vorhandene Schutzidee (Opfer-Widerstand vor dem Ohr gegen
-Überspannung) ist dokumentiert; ihre Sicherheitslücken sind
-ausdrücklich als offen markiert
-(<a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan/blob/main/docs/safety-and-risks.md">docs/safety-and-risks.md</a>,
-Abschnitt 5.1/5.2) — kein nachgewiesener Schutz.</li>
-<li>Messungen, Tests oder Validierung: keine dokumentiert.</li>
-<li>Medizinische Wirksamkeit: nicht belegt, nicht behauptet.</li>
-<li>Nächster sinnvoller Schritt ist Klärung (Sicherheit/Ethik/Material),
-nicht Bauen.</li>
-</ul>
-</details>
-<p><a rel="external" href="https://github.com/CGutt-hub/tVNS_deviceplan">View on GitHub →</a></p>
 <hr />
 <h3 id="gitref">GitRef</h3>
 <p>Reference management with Git version control for literature.</p>
@@ -1572,7 +1592,7 @@ crossover) with full variant documents in <code>docs/variants/</code>.</p>
         </div>
     </footer>
     
-    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1798302824"></script>
+    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1798303667"></script>
     <script>
         // Mobile navigation (hamburger)
         const navToggle = document.querySelector('.nav-toggle');
