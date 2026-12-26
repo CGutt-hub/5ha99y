@@ -16,7 +16,7 @@
     <meta name="twitter:title" content="Çağatay Özcan Jagiello Gutt">
     <meta name="twitter:description" content="Kognitionswissenschaft-Student (M.Sc.) &amp; Molekularbiologe (B.Sc.) | Künstliche Intelligenz, BCI &amp; HMI Forschung | Physiologisches Computing &amp; KI">
     <link rel="icon" type="image/svg+xml" href="https://cgutt-hub.github.io/5ha99y/favicon.svg">
-    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1798285695">
+    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1798286753">
     <script>
         // Apply saved/system theme before first paint (no flash, no wrong size shift)
         (function() {
@@ -576,19 +576,20 @@ ORCID: https://orcid.org/0000-0002-1774-532X</p>
 <p><a rel="external" href="https://github.com/CGutt-hub/AnalysisToolbox">Auf GitHub ansehen →</a></p>
 <hr />
 <h3 id="surveyworkbench">surveyWorkbench</h3>
-<p>Toolkit for the full survey lifecycle: design, deployment, data collection, and analysis.</p>
+<p>Desktop workbench for semi-digitized questionnaires: generate participant folders with fillable PDF forms, prefill values, and extract answers into Excel, Parquet, CSV, TSV, or JSON masterfiles.</p>
 <p><strong>Sprache:</strong> Python<br />
 <strong>Zuletzt aktualisiert:</strong> 2026-11-05</p>
 <details>
 <summary>README anzeigen</summary>
 <h1 id="survey-workbench">Survey Workbench</h1>
+<p><strong>Version 2.1.0</strong> · Python 3.10+ · MIT License</p>
 <p>A desktop workbench for study coordinators and researchers. Prepare standardized participant folders with fillable PDF questionnaires, prefill initial values, and extract completed survey answers directly into Apache Parquet, Excel workbooks, CSV, TSV, or JSON masterfiles.</p>
 <hr />
 <h2 id="1-overview-key-features">1. Overview &amp; Key Features</h2>
 <ul>
 <li><strong>Multi-Format Masterfile Exports:</strong>
 <ul>
-<li><strong>Microsoft Excel (<code>.xlsx</code>, <code>.xls</code>):</strong> Dedicated tabs per questionnaire type, placing each participant at their preassigned row (<code>x + 1</code>) and keeping schemas clean and isolated.</li>
+<li><strong>Microsoft Excel (<code>.xlsx</code>):</strong> Dedicated tabs per questionnaire type, placing each participant at their preassigned row (<code>x + 1</code>) and keeping schemas clean and isolated. Export works <strong>without an installed Excel</strong> via <code>openpyxl</code>. Legacy <code>.xls</code> masterfiles can only be written via the optional <code>xlwings</code> extra with an installed Excel; otherwise convert the file to <code>.xlsx</code> first.</li>
 <li><strong>Apache Parquet (<code>.parquet</code>):</strong> High-speed columnar storage optimized for data science pipelines (Python, R, Polars, DuckDB, Julia).</li>
 <li><strong>Delimited Text (<code>.csv</code>, <code>.tsv</code>, <code>.tab</code>):</strong> Standard comma- or tab-separated tables with zero third-party dependencies.</li>
 <li><strong>Structured JSON (<code>.json</code>):</strong> Human-readable, structured data arrays.</li>
@@ -602,11 +603,14 @@ ORCID: https://orcid.org/0000-0002-1774-532X</p>
 <li><strong>Consolidated Batch Processing &amp; Interactive Selection:</strong> Enter single IDs, paste multiple IDs, or import participant lists from text or CSV files. During extraction, an interactive checklist presents <strong>all</strong> participants in the batch (showing <code>New</code> vs <code>Already in Masterfile (will overwrite)</code>) so you can untick anyone you do not want to export.</li>
 <li><strong>Unified Batch Preview Table:</strong> Both folder generation and masterfile extraction open a single, consolidated table displaying all participants at once. Inspect and edit friendly header names and questionnaire answers before committing any changes.</li>
 <li><strong>Safe Staging:</strong> Prefill values and survey folders are validated in memory before any directory is modified on disk. If you cancel, nothing is touched.</li>
+<li><strong>No Silent Data Loss:</strong> Regenerating a participant folder moves the previous folder to a timestamped backup (<code>&lt;pid&gt;.backup-YYYYMMDD-HHMMSS</code>) instead of deleting it, and rolls back on failure. If an existing masterfile is corrupt or unreadable, the export aborts with a clear error and leaves the file untouched — it is never silently treated as empty or overwritten.</li>
+<li><strong>Formula-Injection Safe:</strong> Free text starting with <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> is stored as text (not as a spreadsheet formula) in CSV/TSV/Excel exports; numeric values stay numeric.</li>
+<li><strong>Export Provenance:</strong> Every successful export appends a JSON line (timestamp, tool version, participants, sheets) to <code>&lt;masterfile&gt;_export.log</code> next to the masterfile; Parquet files also carry version/timestamp schema metadata, numeric <code>Check</code> columns as integers, and missing values as null.</li>
 <li><strong>Collapsible Workspace &amp; Dynamic Resizing:</strong> Curator settings stay tucked inside a collapsible drawer, leaving a clean, compact window that automatically resizes to fit active study configurations.</li>
 <li><strong>Cross-Project Field Mapping Import:</strong> Instantly copy friendly column header names from any previously saved study profile via the <code>File -&gt; Import Field Mapping</code> submenu.</li>
 <li><strong>Natural Alphanumeric Sorting:</strong> Columns and previews are sorted naturally (<code>Text1</code>, <code>Text2</code>, ..., <code>Text10</code>) instead of alphabetical order (<code>Text1</code>, <code>Text10</code>, <code>Text2</code>).</li>
 <li><strong>Project Snapshotting:</strong> Save and reload complete project setups (paths, templates, copy counts, custom column names, and condition orderings) to and from <code>survey_workbench.config</code>.</li>
-<li><strong>Pre-Compiled &amp; Cross-Platform:</strong> Standalone Windows executable (.exe) ready to download without setup; native Linux binary easily built with Nuitka.</li>
+<li><strong>Cross-Platform:</strong> Runs from source on Windows, Linux, and macOS. No pre-compiled executable is shipped in this repository; build one locally with Nuitka (see section 7).</li>
 <li><strong>Built-in Interactive Help &amp; Diagnostics:</strong> Hover tooltips, "What's This?" click mode, an in-app viewer for this manual, and <strong>HELP -&gt; Inspect PDF Form Fields...</strong> to inspect raw PDF field states.</li>
 </ul>
 <hr />
@@ -700,7 +704,7 @@ ORCID: https://orcid.org/0000-0002-1774-532X</p>
 <ul>
 <li><strong>Sheet / File Base Naming:</strong> Sheet names are derived directly from the PDF filename after stripping the participant ID prefix and any trailing copy indices (e.g., <code>WaS3_001_nasa_1.pdf</code>, <code>WaS3_001_nasa_2.pdf</code> -&gt; sheet <code>nasa</code>; <code>WaS3_002_you_are_an_idiot_34.pdf</code> -&gt; sheet <code>you_are_an_idiot</code>).</li>
 <li><strong>Multi-Copy Horizontal Appending:</strong> Multiple PDFs sharing the same base name (<code>nasa_1</code>, <code>nasa_2</code>, <code>nasa_3</code>, ...) are appended horizontally in the <strong>same row</strong> on the same sheet—never as separate sheets—ordered by <code>con</code> (when present) or copy number.</li>
-<li><strong>Excel (<code>.xlsx</code>, <code>.xls</code>):</strong>
+<li><strong>Excel (<code>.xlsx</code>; legacy <code>.xls</code> only via optional xlwings + installed Excel):</strong>
 <ul>
 <li>Each questionnaire base name is matched case-insensitively to an existing worksheet (or creates a new one if absent).</li>
 <li>Participant <code>x</code> (determined by the trailing/single number in the ID, e.g., <code>1</code>, <code>P001</code>, <code>WaS3_001</code> -&gt; <code>1</code>) is written directly into their preassigned row <strong><code>x + 1</code></strong> (leaving skipped participant rows empty instead of shifting rows up). Non-numeric IDs are appended after the last occupied row.</li>
@@ -714,10 +718,10 @@ ORCID: https://orcid.org/0000-0002-1774-532X</p>
 <h2 id="6-technical-specifications-source-layout">6. Technical Specifications &amp; Source Layout</h2>
 <ul>
 <li><strong>Supported OS:</strong> Windows 10/11, Linux, macOS</li>
-<li><strong>Python Runtime:</strong> Python 3.9 through 3.13</li>
+<li><strong>Python Runtime:</strong> Python 3.10 or newer (the code uses <code>re.Match[str]</code>-style annotations)</li>
 <li><strong>GUI Framework:</strong> PyQt5</li>
 <li><strong>PDF Processing:</strong> pypdf (AcroForm, widget annotations, <code>/NeedAppearances</code>, indirect object trees)</li>
-<li><strong>Masterfile Formats:</strong> Apache Parquet (<code>.parquet</code>), Excel (<code>.xlsx</code>, <code>.xls</code>), CSV (<code>.csv</code>), TSV (<code>.tsv</code>), JSON (<code>.json</code>)</li>
+<li><strong>Masterfile Formats:</strong> Apache Parquet (<code>.parquet</code>), Excel (<code>.xlsx</code> via openpyxl, no installed Excel needed; legacy <code>.xls</code> only via optional xlwings + installed Excel), CSV (<code>.csv</code>), TSV (<code>.tsv</code>/<code>.tab</code>), JSON (<code>.json</code>)</li>
 <li><strong>Parquet Engine:</strong> <code>pyarrow</code> (recommended) or <code>pandas</code></li>
 <li><strong>Configuration File:</strong> <code>survey_workbench.config</code> (stored in application root)</li>
 <li><strong>Standalone Builds:</strong> Nuitka (portable .exe on Windows / ELF binary on Linux)</li>
@@ -735,10 +739,13 @@ ORCID: https://orcid.org/0000-0002-1774-532X</p>
 <li><code>config_utils.py</code> — Shared patterns, config I/O, sorting, and path helpers</li>
 </ul>
 <p>To install all dependencies:</p>
-<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">pip</span><span style="color: #A6E3A1;"> install pyarrow xlwings pypdf PyQt5</span></span></code></pre>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">pip</span><span style="color: #A6E3A1;"> install -r requirements.txt</span></span></code></pre>
+<p>(<code>xlwings</code> is an optional extra in <code>requirements.txt</code>, only needed for legacy <code>.xls</code> masterfiles with an installed Excel.)</p>
+<p>Run the GUI-free test suite:</p>
+<pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">python</span><span style="color: #A6E3A1;"> -m unittest discover -s tests -v</span></span></code></pre>
 <hr />
 <h2 id="7-compilation-with-nuitka">7. Compilation with Nuitka</h2>
-<p>Run from the folder containing <code>survey_workbench.py</code>, its companion <code>.py</code> modules, and <code>README.md</code> (Nuitka automatically bundles all imported local modules):</p>
+<p>No compiled executable is distributed in this repository (binaries and <code>*.dist/</code> build folders are git-ignored). To build one yourself, install Nuitka (<code>pip install nuitka</code>) and run from the folder containing <code>survey_workbench.py</code>, its companion <code>.py</code> modules, and <code>README.md</code> (Nuitka automatically bundles all imported local modules):</p>
 <h3 id="windows-build-command">Windows Build Command:</h3>
 <pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="vb"><span class="giallo-l"><span>python</span><span style="color: #94E2D5;"> -</span><span>m nuitka</span><span style="color: #94E2D5;"> --</span><span>standalone</span><span style="color: #94E2D5;"> --</span><span>onefile</span><span style="color: #94E2D5;"> --</span><span>enable</span><span style="color: #94E2D5;">-</span><span>plugin</span><span style="color: #94E2D5;">=</span><span>pyqt5</span><span style="color: #94E2D5;"> --</span><span>include</span><span style="color: #94E2D5;">-</span><span>data</span><span style="color: #94E2D5;">-</span><span>file</span><span style="color: #94E2D5;">=</span><span>README.md</span><span style="color: #94E2D5;">=</span><span>README.md</span><span style="color: #94E2D5;"> --</span><span>windows</span><span style="color: #94E2D5;">-</span><span>console</span><span style="color: #94E2D5;">-</span><span>mode</span><span style="color: #94E2D5;">=</span><span>disable</span><span style="color: #94E2D5;"> --</span><span>output</span><span style="color: #94E2D5;">-</span><span>filename</span><span style="color: #94E2D5;">=</span><span>survey_workbench.exe survey_workbench.py</span></span></code></pre><h3 id="linux-build-command">Linux Build Command:</h3>
 <pre class="giallo" style="color: #CDD6F4; background-color: #1E1E2E;"><code data-lang="shellscript"><span class="giallo-l"><span style="color: #89B4FA;font-style: italic;">python</span><span style="color: #A6E3A1;"> -m nuitka --standalone --onefile --enable-plugin=pyqt5 --include-data-file=README.md=README.md --output-filename=survey_workbench survey_workbench.py</span></span></code></pre></details>
@@ -1409,7 +1416,7 @@ crossover) with full variant documents in <code>docs/variants/</code>.</p>
         </div>
     </footer>
     
-    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1798285695"></script>
+    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1798286753"></script>
     <script>
         // Mobile navigation (hamburger)
         const navToggle = document.querySelector('.nav-toggle');
