@@ -30,7 +30,7 @@
             <p>Which incentive wells are too deep right now — and can people still get out? wellwatch measures the social gravity field of the internet, live.</p>
 
             <div class="card">
-                <p><strong><a href="live/">▶ wellwatch live</a></strong> — the field as measured right now: every well crystallised in the latest measurement, as a searchable, sortable table: depth, escape probability, hazard load, health notes and depth trends over time. Click a well for its detail view and intervention simulation. Re-measured every 30 minutes from live internet signals.</p>
+                <p><strong><a href="live/">▶ wellwatch live</a></strong> — the field as measured right now: every well crystallised in the latest measurement, as a searchable, sortable table: depth, escape probability, hazard load, health notes and depth trends over time. Click a well for its detail view and intervention simulation. The measurement timestamp is shown on the live page; if it is stale, the page says so.</p>
             </div>
 
             <h2>The theory behind it: MiDe</h2>
@@ -54,7 +54,7 @@
             <h2>Status</h2>
 
             <div class="card">
-                <p>wellwatch is a downloadable application for desktop and mobile, with this live web measurement re-run every 30 minutes. The underlying MiDe theory and paper are developed in a private repository.</p>
+                <p>wellwatch is a downloadable application for desktop and mobile; the live web measurement above shows its own timestamp and stale state honestly. The underlying MiDe theory and paper are developed in a private repository.</p>
 
                 <p style="margin-top: 1rem; font-size: var(--font-size-sm); color: var(--text-muted);">
                     <strong>Requirements:</strong> Python 3.11+ (standard library only) for the source version<br>
@@ -65,10 +65,10 @@
             <h2>Downloads</h2>
 
             <div class="card">
-                <p><strong>wellwatch v0.13.0</strong> — endless tick stream: small source batches, rolling signal window, wells re-crystallised after every tick (first wells in seconds). Desktop (Linux x86_64) and mobile (Android APK, arm64, Android 8+) packages prepared. Public download links follow with the GitHub release upload.</p>
+                <p><strong>wellwatch v0.14.0</strong> — endless tick stream with faster crystallisation (exact cached feature extraction, one worker per tick source; first wells in seconds). Desktop package (Linux x86_64) prepared; the mobile package below is still v0.13.0 until the v0.14.0 APK build lands. Public download links follow with the GitHub release upload.</p>
                 <p style="margin-top: 1rem; font-size: var(--font-size-sm); color: var(--text-muted);">
-                    <strong>Desktop:</strong> wellwatch-v0.13.0-desktop.tar.gz<br>
-                    SHA-256: eb2b23227ccd3034c9ba389d383f37e0e2d6c53ed1fbf5ce46fd5bedd80be104<br>
+                    <strong>Desktop:</strong> wellwatch-v0.14.0-desktop.tar.gz<br>
+                    SHA-256: d00a6188d6c1075bc6a9bd7aff2901c960c6b86ff30f0768f647294f1518fbbf<br>
                     <strong>Mobile:</strong> wellwatch-v0.13.0-debug.apk (debug-signed sideload)<br>
                     SHA-256: b7a0b92ade3006e8f2cd602231b230905b2a70a47bb362b3475cb669d967679a
                 </p>

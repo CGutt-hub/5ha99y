@@ -16,7 +16,7 @@
     <meta name="twitter:title" content="Çağatay Özcan Jagiello Gutt">
     <meta name="twitter:description" content="Kognitionswissenschaft-Student (M.Sc.) &amp; Molekularbiologe (B.Sc.) | Künstliche Intelligenz, BCI &amp; HMI Forschung | Physiologisches Computing &amp; KI">
     <link rel="icon" type="image/svg+xml" href="https://cgutt-hub.github.io/5ha99y/favicon.svg">
-    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1798299195">
+    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1798299929">
     <script>
         // Apply saved/system theme before first paint (no flash, no wrong size shift)
         (function() {
@@ -317,7 +317,7 @@
 <h2 id="key-capabilities">Key Capabilities</h2>
 <ul>
 <li><strong>Multi-Stream Acquisition &amp; Auto-Discovery:</strong> Polls configured RSS/Atom feeds, web/teletext/radio URLs, and RF/SDR callbacks or endpoints across route modes (<code>auto</code>, <code>rf_and_web</code>, <code>web_only</code>, <code>rf_only</code>), with automatic network/RF probing, background web/RSS crawling (<code>scrape_web_for_news_sources</code>), and domain/URL approval or blocklists persisted in JSON.</li>
-<li><strong>Corroboration Gate:</strong> Alerts require at least <code>min_origins_for_alert = 2</code> independent origin <em>channels</em> (non-echo, meaningful evidential weight). A single source — however loud, however often echoed — never alerts on its own; future-dated items are stored but never alert.</li>
+<li><strong>Corroboration Gate:</strong> Alerts require at least <code>min_origins_for_alert = 2</code> independent origin <em>channels</em> (non-echo, meaningful evidential weight). A single source — however loud, however often echoed — never alerts on its own; future-dated items are stored but never alert, and neither do stale ones (published &gt;24h before evaluation): salience/accumulation windows are computed at wall-clock evaluation time, not at publication time, so old feed items first seen today do not look like a fresh surge. Confidence counts one origin per channel (best evidence), so repetition from a single channel cannot inflate it or earn the <code>CORROBORATED</code> tag.</li>
 <li><strong>Hardened Fetching:</strong> Only public http(s) URLs are fetched (no loopback/private/link-local targets, no embedded credentials, redirect targets re-validated), responses are capped at 2 MiB, feeds are fetched in parallel with exponential backoff on failure, and discovery queries are rate-limited.</li>
 <li><strong>Duplicate &amp; Echo Suppression:</strong> Detects redundant or echoed reports via lexical sequence similarity (<code>&gt;= 0.78</code>) and token cosine similarity (<code>&gt;= 0.84</code>), discounting echo evidential weight (<code>0.25x</code>) while preserving visibility in channel-spread metrics.</li>
 <li><strong>Fermi Decomposition &amp; Log-Odds Bayesian Updating:</strong> Synthesizes initial forecast probabilities across weighted conditional Fermi drivers and optional reference-class base rates in log-odds space (<code>ForecastQuestion.compute_fermi_prior</code>), applying sequential log-odds updates with <code>step_gain = 0.80</code> and archiving probability snapshots.</li>
@@ -365,7 +365,7 @@ copied into the build tree by the <code>syncEngine</code> Gradle task — no for
 via <a rel="external" href="https://chaquo.com/chaquopy/">Chaquopy</a>, with a WebView UI:
 feed polling (BBC/NYT/Al Jazeera defaults), topic clusters ranked by
 Power Level Ψ, marquee alerts gated on ≥2 independent channels,
-manual claim ingestion, and the source list.</p>
+manual claim ingestion, and the source list. Opening the app starts polling automatically (then every 60s; the button is only a manual refresh), and per-feed fetch failures are shown as explicit errors instead of silent empty standby.</p>
 <h3 id="build">Build</h3>
 <p>Requirements: JDK 17, Android SDK (platform 35, build-tools 35),
 Python 3.12 on the build machine (<code>buildPython</code> must match the app
@@ -443,7 +443,7 @@ Python version), Gradle 8.9.</p>
 <p>Define outcome openness $\mathcal{O}_k(p) = 1.0$ if $p$ is <code>None</code> or $0.03 &lt; p &lt; 0.97$, and $0.25$ otherwise. With a $36\text{-hour}$ exponential decay constant and saturation denominator <code>1.1</code>:</p>
 <p>$$A(k, t) = \operatorname{clip}!\left(\mathcal{O}<em>k(p) \left[1 - \exp!\left(-\frac{1}{1.1} \sum</em>{j \in \mathcal{E}_k,, t_j \le t} W_j \exp!\left(-\frac{\max(0, t - t_j)}{36\text{h}}\right)\right)\right],; 0.0,; 1.0\right)$$</p>
 <h3 id="5-4-corroboration-confidence-c-provenance-classification">5.4 Corroboration Confidence ($C$) &amp; Provenance Classification</h3>
-<p>Let $\mathcal{I}_k \subseteq \mathcal{E}_k$ denote non-echo origin items (<code>not ev.is_echo</code>) with $W_j \ge 0.15$, and let $\bar{q}_k$ be the mean of $\operatorname{clamp}(w^{\text{src}}_j, 0.05, 0.95) \cdot \operatorname{clamp}(\tau_j, 0.0, 1.0)$ over $j \in \mathcal{I}_k$ (or <code>0.25</code> if $\mathcal{I}_k$ is empty). Confidence is:</p>
+<p>Let $\mathcal{I}_k \subseteq \mathcal{E}_k$ denote the best non-echo origin item per channel (<code>not ev.is_echo</code>, one per channel) with $W_j \ge 0.15$, and let $\bar{q}_k$ be the mean of $\operatorname{clamp}(w^{\text{src}}_j, 0.05, 0.95) \cdot \operatorname{clamp}(\tau_j, 0.0, 1.0)$ over $j \in \mathcal{I}_k$ (or <code>0.25</code> if $\mathcal{I}_k$ is empty). Confidence is:</p>
 <p>$$C(k, t) = \operatorname{clip}!\left(\big(1 - e^{-|\mathcal{I}_k|/1.4}\big)\big(0.50 + 0.50,\bar{q}_k\big),; 0.0,; 1.0\right)$$</p>
 <p>Provenance classification (<code>_compute_confidence</code>) assigns one of five labels based on origin count, quality, directional disagreement ($d_j &gt; 0.2$ and $d_m &lt; -0.2$ among origins with $|\mathcal{I}_k| \ge 2$), confidence, and surge threshold $\theta_S$:</p>
 <ul>
@@ -467,7 +467,7 @@ Python version), Gradle 8.9.</p>
 <li><code>unexpected_development</code>: $U_i,C(k, t_i) \ge 0.14$</li>
 <li><code>sustained_accumulation</code>: $A(k, t_i),C(k, t_i) \ge 0.20$</li>
 </ul>
-<p>A cooldown window of <code>cooldown_sec = 60.0s</code> since <code>cluster.last_alert_at</code> suppresses repeated alerts unless <code>rapid_broadcast_surge</code> or <code>unexpected_development</code> is triggered. Two hard gates apply before any of this: at least <code>min_origins_for_alert</code> (default <code>2</code>) independent origin channels must support the cluster, and the item must not be future-dated beyond clock-skew tolerance. Outside cooldown (or when overridden), an alert is emitted when $\Psi_i \ge \theta_{\Psi}$ (<code>0.20</code> default), <code>rapid_broadcast_surge</code> is triggered, or <code>unexpected_development</code> is triggered—provided <code>shadow_mode</code> is <code>False</code>. Emitted alerts format as:</p>
+<p>A cooldown window of <code>cooldown_sec = 60.0s</code> since <code>cluster.last_alert_at</code> suppresses repeated alerts unless <code>rapid_broadcast_surge</code> or <code>unexpected_development</code> is triggered. Two hard gates apply before any of this: at least <code>min_origins_for_alert</code> (default <code>2</code>) independent origin channels must support the cluster, the item must not be future-dated beyond clock-skew tolerance, and it must not be stale (&gt;24h old at evaluation time). Outside cooldown (or when overridden), an alert is emitted when $\Psi_i \ge \theta_{\Psi}$ (<code>0.20</code> default), <code>rapid_broadcast_surge</code> is triggered, or <code>unexpected_development</code> is triggered—provided <code>shadow_mode</code> is <code>False</code>. Emitted alerts format as:</p>
 <p><code>[{provenance_tag} · Ψ={power_level:.2f} P={posterior_prob:.0%}] {excerpt}</code></p>
 <h3 id="6-2-dynamic-marquee-time-to-live-ttl">6.2 Dynamic Marquee Time-to-Live (TTL)</h3>
 <p>In <code>TickerMarqueeWidget</code>, queued alerts expire dynamically according to queue length $Q$, alert power $\Psi_i$, and surge flag $\mathbb{I}<em>{\text{surge}}$, clamped to $[\text{TTL}</em>{\min}, \text{TTL}<em>{\max}] = [180\text{s}, 10800\text{s}]$ around $\text{TTL}</em>{\text{base}} = 1800\text{s}$:</p>
@@ -487,6 +487,38 @@ echo/corroboration gating, Fermi prior, feed metadata, dedup, registry):</p>
 <li><strong>Structured Claim Extraction:</strong> Replace keyword/regex heuristics in <code>default_claim_parser</code> with typed schema extraction (e.g., BAML or structured LLM outputs) or specialized domain lexicons.</li>
 <li><strong>Dense Semantic Representation:</strong> Augment token cosine similarity and <code>SequenceMatcher</code> ratios in <code>_match_or_create_cluster</code> and <code>_detect_echo</code> with dense embeddings for stronger paraphrase and cross-lingual matching.</li>
 <li><strong>Empirical Calibration:</strong> Tune source weights, Fermi priors/base rates, decay constants, and alert thresholds $(\theta_{\Psi}, \theta_S)$ using logged SQLite evaluations and resolved Brier scores.</li>
+</ul>
+<hr />
+<h2 id="changelog">Changelog</h2>
+<h3 id="0-4-0-2026-12-26-audit-optimization">0.4.0 (2026-12-26) — audit &amp; optimization</h3>
+<ul>
+<li><strong>Stale-item gate:</strong> evaluation uses wall-clock time; items published
+<blockquote>
+<p>24h earlier are stored and scored but never alert (<code>stale_item</code>).
+Previously salience was computed at publication time, so a 3-day-old
+story alerted as a fresh surge on first poll.</p>
+</blockquote>
+</li>
+<li><strong>Confidence per channel:</strong> corroboration confidence counts one origin
+per channel; same-channel repetition no longer inflates confidence or
+earns <code>CORROBORATED</code> (the alert gate already behaved this way).</li>
+<li><strong>No burst loss:</strong> the seen-filter runs before the per-feed fresh cap
+(25/poll); items over the cap stay unseen and arrive on the next poll
+instead of being silently dropped below a top-6 slice.</li>
+<li><strong>Bounded long-running state:</strong> evidence per cluster (300, 7-day
+retention), forecast history (500), recent alerts (100), HTTP cache
+(64 entries), parsed feed items (100), discovery candidates examined
+(60) are capped, so ingest cost stays flat over weeks.</li>
+<li><strong>Honest feed errors:</strong> per-feed fetch failures are recorded
+(<code>SourceConnector.last_errors</code>) and shown in the Android UI instead of
+silent empty standby.</li>
+<li><strong>Android autostart:</strong> opening the app polls immediately and every
+60s; mobile origin counting now matches the engine alert gate.</li>
+<li><strong>Robust config parsing:</strong> registry string <code>"false"</code> parses as False
+(not Python-truthy), NaN/bad metadata values are tolerated, and
+domain inference uses word boundaries ("important report on soil" is
+no longer maritime).</li>
+<li>Tests: 38 headless tests (<code>python -m unittest discover -s tests</code>).</li>
 </ul>
 </details>
 <p><a rel="external" href="https://github.com/CGutt-hub/distillwire">Auf GitHub ansehen →</a></p>
@@ -1416,7 +1448,7 @@ crossover) with full variant documents in <code>docs/variants/</code>.</p>
         </div>
     </footer>
     
-    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1798299195"></script>
+    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1798299929"></script>
     <script>
         // Mobile navigation (hamburger)
         const navToggle = document.querySelector('.nav-toggle');
