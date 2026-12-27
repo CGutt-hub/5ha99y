@@ -9,6 +9,63 @@
       <atom:link href="https://cgutt-hub.github.io/5ha99y/tags/github/rss.xml" rel="self" type="application/rss+xml"/>
       <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
       <item>
+          <title>Project Update: AnalysisToolbox</title>
+          <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://cgutt-hub.github.io/5ha99y/blog/update-analysistoolbox/</link>
+          <guid>https://cgutt-hub.github.io/5ha99y/blog/update-analysistoolbox/</guid>
+          <description xml:base="https://cgutt-hub.github.io/5ha99y/blog/update-analysistoolbox/">&lt;p&gt;Recent activity in &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;AnalysisToolbox&quot;&gt;AnalysisToolbox&lt;&#x2F;a&gt;:&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;recent-commits&quot;&gt;Recent Commits&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;3b6fb82&lt;&#x2F;code&gt; Gothic design: design section + matte-black&#x2F;gold icon&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;567b09d&lt;&#x2F;code&gt; Add MIT license&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;8fea379&lt;&#x2F;code&gt; Merge pull request #2 from CGutt-hub&#x2F;muse&#x2F;atbx-perfektion-20261219&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;ca7fa2c&lt;&#x2F;code&gt; Container statt VM: Profile, Dockerfile&#x2F;Apptainer, Packaging-Fixes, CI&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;f9d6234&lt;&#x2F;code&gt; Add new processors and analyzers for mediation analysis and data processing&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;This project is actively maintained as part of my commitment to open and transparent science.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;AnalysisToolbox&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+</description>
+      </item>
+      <item>
+          <title>Project Update: GitRef</title>
+          <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://cgutt-hub.github.io/5ha99y/blog/update-gitref/</link>
+          <guid>https://cgutt-hub.github.io/5ha99y/blog/update-gitref/</guid>
+          <description xml:base="https://cgutt-hub.github.io/5ha99y/blog/update-gitref/">&lt;p&gt;Recent activity in &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;GitRef&quot;&gt;GitRef&lt;&#x2F;a&gt;:&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;recent-commits&quot;&gt;Recent Commits&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;cab2bf6&lt;&#x2F;code&gt; Gothic design: matte-black&#x2F;gold tokens in extension popup, design section + icon&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;794197a&lt;&#x2F;code&gt; Add MIT license&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;0cb203f&lt;&#x2F;code&gt; fix: Windows cp1252 encoding, stale URLs, add .gitignore, remove bookmarklet&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;6a5f2f1&lt;&#x2F;code&gt; feat: update README and CLI for browser extension support; add extension files&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;4da1f29&lt;&#x2F;code&gt; chore: update compiled Python files in &lt;strong&gt;pycache&lt;&#x2F;strong&gt;&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;This project is actively maintained as part of my commitment to open and transparent science.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;GitRef&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+</description>
+      </item>
+      <item>
+          <title>Project Update: labourAIVolt</title>
+          <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://cgutt-hub.github.io/5ha99y/blog/update-labouraivolt/</link>
+          <guid>https://cgutt-hub.github.io/5ha99y/blog/update-labouraivolt/</guid>
+          <description xml:base="https://cgutt-hub.github.io/5ha99y/blog/update-labouraivolt/">&lt;p&gt;Recent activity in &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;labourAIVolt&quot;&gt;labourAIVolt&lt;&#x2F;a&gt;:&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;recent-commits&quot;&gt;Recent Commits&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;2ff6b4e&lt;&#x2F;code&gt; Gothic design: design section + matte-black&#x2F;gold icon&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;796d862&lt;&#x2F;code&gt; Add MIT license&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;49be265&lt;&#x2F;code&gt; Merge pull request #1 from CGutt-hub&#x2F;copilot&#x2F;add-nextflow-workflow-analysis&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;d215b4a&lt;&#x2F;code&gt; merge displacement+trends into analyze_ols; wire AT group_analyzer; delete 3 ana&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;371e3e5&lt;&#x2F;code&gt; add &lt;strong&gt;pycache&lt;&#x2F;strong&gt; and *.pyc to .gitignore&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;This project is actively maintained as part of my commitment to open and transparent science.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;labourAIVolt&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+</description>
+      </item>
+      <item>
           <title>Project Update: tVNS_deviceplan</title>
           <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
           <author>Unknown</author>
@@ -28,25 +85,6 @@
 </description>
       </item>
       <item>
-          <title>Project Update: AnalysisToolbox</title>
-          <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
-          <author>Unknown</author>
-          <link>https://cgutt-hub.github.io/5ha99y/blog/update-analysistoolbox/</link>
-          <guid>https://cgutt-hub.github.io/5ha99y/blog/update-analysistoolbox/</guid>
-          <description xml:base="https://cgutt-hub.github.io/5ha99y/blog/update-analysistoolbox/">&lt;p&gt;Recent activity in &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;AnalysisToolbox&quot;&gt;AnalysisToolbox&lt;&#x2F;a&gt;:&lt;&#x2F;p&gt;
-&lt;h2 id=&quot;recent-commits&quot;&gt;Recent Commits&lt;&#x2F;h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;567b09d&lt;&#x2F;code&gt; Add MIT license&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;8fea379&lt;&#x2F;code&gt; Merge pull request #2 from CGutt-hub&#x2F;muse&#x2F;atbx-perfektion-20261219&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;ca7fa2c&lt;&#x2F;code&gt; Container statt VM: Profile, Dockerfile&#x2F;Apptainer, Packaging-Fixes, CI&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;f9d6234&lt;&#x2F;code&gt; Add new processors and analyzers for mediation analysis and data processing&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;d421657&lt;&#x2F;code&gt; feat: Enhance t-test analyzer with one-sample tests and improved input handling&lt;&#x2F;li&gt;
-&lt;&#x2F;ul&gt;
-&lt;p&gt;This project is actively maintained as part of my commitment to open and transparent science.&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;AnalysisToolbox&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
-</description>
-      </item>
-      <item>
           <title>Project Update: EmotiView</title>
           <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
           <author>Unknown</author>
@@ -60,44 +98,6 @@
 &lt;&#x2F;ul&gt;
 &lt;p&gt;This project is actively maintained as part of my commitment to open and transparent science.&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;EmotiView&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
-</description>
-      </item>
-      <item>
-          <title>Project Update: GitRef</title>
-          <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
-          <author>Unknown</author>
-          <link>https://cgutt-hub.github.io/5ha99y/blog/update-gitref/</link>
-          <guid>https://cgutt-hub.github.io/5ha99y/blog/update-gitref/</guid>
-          <description xml:base="https://cgutt-hub.github.io/5ha99y/blog/update-gitref/">&lt;p&gt;Recent activity in &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;GitRef&quot;&gt;GitRef&lt;&#x2F;a&gt;:&lt;&#x2F;p&gt;
-&lt;h2 id=&quot;recent-commits&quot;&gt;Recent Commits&lt;&#x2F;h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;794197a&lt;&#x2F;code&gt; Add MIT license&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;0cb203f&lt;&#x2F;code&gt; fix: Windows cp1252 encoding, stale URLs, add .gitignore, remove bookmarklet&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;6a5f2f1&lt;&#x2F;code&gt; feat: update README and CLI for browser extension support; add extension files&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;4da1f29&lt;&#x2F;code&gt; chore: update compiled Python files in &lt;strong&gt;pycache&lt;&#x2F;strong&gt;&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;3182642&lt;&#x2F;code&gt; feat: add GitRef library for managing references with Git&lt;&#x2F;li&gt;
-&lt;&#x2F;ul&gt;
-&lt;p&gt;This project is actively maintained as part of my commitment to open and transparent science.&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;GitRef&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
-</description>
-      </item>
-      <item>
-          <title>Project Update: labourAIVolt</title>
-          <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
-          <author>Unknown</author>
-          <link>https://cgutt-hub.github.io/5ha99y/blog/update-labouraivolt/</link>
-          <guid>https://cgutt-hub.github.io/5ha99y/blog/update-labouraivolt/</guid>
-          <description xml:base="https://cgutt-hub.github.io/5ha99y/blog/update-labouraivolt/">&lt;p&gt;Recent activity in &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;labourAIVolt&quot;&gt;labourAIVolt&lt;&#x2F;a&gt;:&lt;&#x2F;p&gt;
-&lt;h2 id=&quot;recent-commits&quot;&gt;Recent Commits&lt;&#x2F;h2&gt;
-&lt;ul&gt;
-&lt;li&gt;&lt;code&gt;796d862&lt;&#x2F;code&gt; Add MIT license&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;49be265&lt;&#x2F;code&gt; Merge pull request #1 from CGutt-hub&#x2F;copilot&#x2F;add-nextflow-workflow-analysis&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;d215b4a&lt;&#x2F;code&gt; merge displacement+trends into analyze_ols; wire AT group_analyzer; delete 3 ana&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;371e3e5&lt;&#x2F;code&gt; add &lt;strong&gt;pycache&lt;&#x2F;strong&gt; and *.pyc to .gitignore&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;33c235d&lt;&#x2F;code&gt; wire interactive_plotter.py from AnalysisToolbox; remove custom HTML code&lt;&#x2F;li&gt;
-&lt;&#x2F;ul&gt;
-&lt;p&gt;This project is actively maintained as part of my commitment to open and transparent science.&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;labourAIVolt&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
 </description>
       </item>
       <item>

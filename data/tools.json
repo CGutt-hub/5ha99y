@@ -45,7 +45,7 @@
       "repo": "AnalysisToolbox",
       "repo_url": "https://github.com/CGutt-hub/AnalysisToolbox",
       "description": "Modular Nextflow framework for reproducible multimodal analysis pipelines (EEG, fNIRS, ECG, EDA).",
-      "last_pushed": "2026-12-26"
+      "last_pushed": "2026-12-27"
     },
     "survey-workbench": {
       "product": "Survey Workbench",
@@ -85,7 +85,7 @@
       "repo": "GitRef",
       "repo_url": "https://github.com/CGutt-hub/GitRef",
       "description": "Reference management with Git version control for literature.",
-      "last_pushed": "2026-12-26"
+      "last_pushed": "2026-12-27"
     },
     "wellwatch": {
       "product": "wellwatch",
