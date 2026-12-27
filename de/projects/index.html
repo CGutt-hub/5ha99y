@@ -17,7 +17,7 @@
     <meta name="twitter:title" content="Çağatay Özcan Jagiello Gutt">
     <meta name="twitter:description" content="Kognitionswissenschaft-Student (M.Sc.) &amp; Molekularbiologe (B.Sc.) | Künstliche Intelligenz, BCI &amp; HMI Forschung | Physiologisches Computing &amp; KI">
     <link rel="icon" type="image/svg+xml" href="https://cgutt-hub.github.io/5ha99y/favicon.svg">
-    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1798337575">
+    <link rel="stylesheet" href="https://cgutt-hub.github.io/5ha99y/style.css?v=1798337676">
     <script>
         // Apply saved/system theme before first paint (no flash, no wrong size shift)
         (function() {
@@ -453,6 +453,7 @@ nicht Bauen.</li>
 <details>
 <summary>README anzeigen</summary>
 <h1 id="ambient-news-ticker-forecast-salience-monitor">Ambient News Ticker — Forecast &amp; Salience Monitor</h1>
+<img src="https://raw.githubusercontent.com/CGutt-hub/distillwire/main/assets/icon.svg" alt="icon" width="96" height="96">
 <p>An ambient signal-monitoring and probabilistic forecasting application built with Python and PyQt5. It ingests headlines and claims from RSS/Atom feeds, web/index discovery, and optional RF/SDR/teletext routes, partitions observations into dynamic topic clusters, updates event probabilities over time, and surfaces high-signal alerts on a scrolling marquee ticker.</p>
 <p>Rather than ranking observations by engagement or conflating repetition with evidential support, the system maintains a Fermi-decomposed probabilistic forecast per cluster and decouples <strong>cross-channel salience</strong> from <strong>independent corroboration confidence</strong>, emitting excerpt-grounded alerts only when multi-signal <strong>Power Level</strong> or surge criteria are satisfied.</p>
 <hr />
@@ -631,6 +632,26 @@ echo/corroboration gating, Fermi prior, feed metadata, dedup, registry):</p>
 <li><strong>Empirical Calibration:</strong> Tune source weights, Fermi priors/base rates, decay constants, and alert thresholds $(\theta_{\Psi}, \theta_S)$ using logged SQLite evaluations and resolved Brier scores.</li>
 </ul>
 <hr />
+<h2 id="design">Design</h2>
+<p>Matte-black gothic theme (Dark Souls-inspired, modernised yellow-grey):
+pointed-arch motif, serif display headings (Georgia, with serif fallback),
+small corner radii (2-6 px). Shared design tokens:</p>
+<table><thead><tr><th>Token</th><th>Value</th><th>Role</th></tr></thead><tbody>
+<tr><td><code>--bg</code></td><td><code>#0a0a0c</code></td><td>page / app background</td></tr>
+<tr><td><code>--surface</code></td><td><code>#16161a</code></td><td>panels, cards, inputs inset on surface</td></tr>
+<tr><td><code>--border</code></td><td><code>#2b2b31</code></td><td>borders, raised / hover surfaces</td></tr>
+<tr><td><code>--text</code></td><td><code>#e9e3d3</code></td><td>primary text</td></tr>
+<tr><td><code>--muted</code></td><td><code>#a39c8c</code></td><td>secondary text</td></tr>
+<tr><td><code>--gold</code></td><td><code>#c9a227</code></td><td>primary accent</td></tr>
+<tr><td><code>--copper</code></td><td><code>#b87333</code></td><td>secondary accent / hover</td></tr>
+<tr><td><code>--silver</code></td><td><code>#c7c9d1</code></td><td>tertiary accent / highlighted values</td></tr>
+</tbody></table>
+<p>Functional status colours (verdict red/yellow/green, trust badges) are
+kept distinct from the decorative palette so their meaning stays intact.
+The icon source is <code>assets/icon.svg</code> (matte black / gold, pointed arch);
+binary icons (PNG/ICO, APK launcher mipmaps) are regenerated from it at
+build time and are not committed via snapshot push, so a desktop/APK
+icon rebuild is still required to ship the new icon in binaries.</p>
 <h2 id="changelog">Changelog</h2>
 <h3 id="0-4-0-2026-12-26-audit-optimization">0.4.0 (2026-12-26) — audit &amp; optimization</h3>
 <ul>
@@ -746,7 +767,7 @@ no longer maritime).</li>
 <h2 id="authors">Authors</h2>
 <p><strong>Cagatay Özcan Jagiello Gutt</strong> — Lead Developer
 ORCID: https://orcid.org/0000-0002-1774-532X</p>
-<h2 id="design">Design</h2>
+<h2 id="design-1">Design</h2>
 <p><img src="https://raw.githubusercontent.com/CGutt-hub/AnalysisToolbox/main/icon.svg" alt="AnalysisToolbox icon" /></p>
 <p>Matte-black Gothic design system (shared across Cagatay's tools, 2026-12-27):
 pointed-arch motif, serif display type (Georgia fallback), small radii (2–6 px).</p>
@@ -1034,7 +1055,7 @@ pointed-arch motif, serif display type (Georgia fallback), small radii (2–6 px
 <tr><td><code>gitref export</code></td><td>Export library as RIS</td></tr>
 </tbody></table>
 <p>Use <code>-l &lt;path&gt;</code> to specify a custom library location (default: <code>~/GitRef</code>).</p>
-<h2 id="design-1">Design</h2>
+<h2 id="design-2">Design</h2>
 <p><img src="https://raw.githubusercontent.com/CGutt-hub/GitRef/master/icon.svg" alt="GitRef icon" /></p>
 <p>Matte-black Gothic design system (shared across Cagatay's tools, 2026-12-27):
 pointed-arch motif, serif display type (Georgia fallback), small radii (2–6 px).</p>
@@ -1349,7 +1370,7 @@ Jobs to Computerisation?</em> Oxford Martin School Working Paper.</li>
 <table><thead><tr><th>Name</th><th>Role</th><th>Contact</th></tr></thead><tbody>
 <tr><td><strong>Cagatay Özcan Jagiello Gutt</strong></td><td>Principal Investigator</td><td><a rel="external" href="https://orcid.org/0000-0002-1774-532X"><img src="https://img.shields.io/badge/ORCID-0000--0002--1774--532X-green?logo=orcid" alt="ORCID" /></a></td></tr>
 </tbody></table>
-<h2 id="design-2">Design</h2>
+<h2 id="design-3">Design</h2>
 <p><img src="https://raw.githubusercontent.com/CGutt-hub/labourAIVolt/main/icon.svg" alt="labourAIVolt icon" /></p>
 <p>Matte-black Gothic design system (shared across Cagatay's tools, 2026-12-27):
 pointed-arch motif, serif display type (Georgia fallback), small radii (2–6 px).</p>
@@ -1374,6 +1395,7 @@ pointed-arch motif, serif display type (Georgia fallback), small radii (2–6 px
 <details>
 <summary>README anzeigen</summary>
 <h1 id="paperfinder-1">paperFinder</h1>
+<img src="https://raw.githubusercontent.com/CGutt-hub/paperFinder/main/assets/icon.svg" alt="icon" width="96" height="96">
 <p>Version 1.1.0 (2026-12-26 optimization round: screening false-positive fixes, echo-safe signal merge, PubMed identity fix, per-project inbox, APK quality/quarantine parity — see <code>docs/evolution-log.md</code>).</p>
 <p>Continuously finds topic-relevant papers across public academic APIs and
 feeds them — through a review inbox, never unfiltered — into
@@ -1608,6 +1630,26 @@ review inbox exists precisely for that judgment.</p>
 They still work with their <code>requirements.txt</code>; the <code>paperfinder/</code>
 package is the continuous, GitRef-feeding engine and needs none of
 those dependencies.</p>
+<h2 id="design-4">Design</h2>
+<p>Matte-black gothic theme (Dark Souls-inspired, modernised yellow-grey):
+pointed-arch motif, serif display headings (Georgia, with serif fallback),
+small corner radii (2-6 px). Shared design tokens:</p>
+<table><thead><tr><th>Token</th><th>Value</th><th>Role</th></tr></thead><tbody>
+<tr><td><code>--bg</code></td><td><code>#0a0a0c</code></td><td>page / app background</td></tr>
+<tr><td><code>--surface</code></td><td><code>#16161a</code></td><td>panels, cards, inputs inset on surface</td></tr>
+<tr><td><code>--border</code></td><td><code>#2b2b31</code></td><td>borders, raised / hover surfaces</td></tr>
+<tr><td><code>--text</code></td><td><code>#e9e3d3</code></td><td>primary text</td></tr>
+<tr><td><code>--muted</code></td><td><code>#a39c8c</code></td><td>secondary text</td></tr>
+<tr><td><code>--gold</code></td><td><code>#c9a227</code></td><td>primary accent</td></tr>
+<tr><td><code>--copper</code></td><td><code>#b87333</code></td><td>secondary accent / hover</td></tr>
+<tr><td><code>--silver</code></td><td><code>#c7c9d1</code></td><td>tertiary accent / highlighted values</td></tr>
+</tbody></table>
+<p>Functional status colours (verdict red/yellow/green, trust badges) are
+kept distinct from the decorative palette so their meaning stays intact.
+The icon source is <code>assets/icon.svg</code> (matte black / gold, pointed arch);
+binary icons (PNG/ICO, APK launcher mipmaps) are regenerated from it at
+build time and are not committed via snapshot push, so a desktop/APK
+icon rebuild is still required to ship the new icon in binaries.</p>
 <h2 id="license">License</h2>
 <p>MIT License — see <a rel="external" href="https://github.com/CGutt-hub/paperFinder/blob/main/LICENSE">LICENSE</a>.</p>
 <h2 id="development">Development</h2>
@@ -1646,7 +1688,7 @@ crossover) with full variant documents in <code>docs/variants/</code>.</p>
         </div>
     </footer>
     
-    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1798337575"></script>
+    <script src="https://cgutt-hub.github.io/5ha99y/theme.js?v=1798337676"></script>
     <script>
         // Mobile navigation (hamburger)
         const navToggle = document.querySelector('.nav-toggle');

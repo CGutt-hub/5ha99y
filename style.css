@@ -587,8 +587,8 @@ footer .footer-content {
 
 .card {
     background: var(--surface);
-    border-top: 2px solid var(--copper);
     border: 1px solid var(--border-primary);
+    border-top: 2px solid var(--copper);
     border-radius: 3px;
     padding: 1.5rem;
     margin-bottom: 1.5rem;
