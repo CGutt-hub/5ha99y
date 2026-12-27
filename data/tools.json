@@ -5,7 +5,7 @@
       "product": "Paper Finder",
       "mirrored": true,
       "version": "1.1.0",
-      "intro": "<img src=\"https://raw.githubusercontent.com/CGutt-hub/paperFinder/main/assets/icon.svg\" alt=\"icon\" width=\"96\" height=\"96\"",
+      "intro": "Version 1.1.0 (2026-12-26 optimization round: screening false-positive fixes, echo-safe signal merge, PubMed identity fix, per-project inbox, APK quality/quarantine parity — see docs/evolution-log.md).",
       "features": [],
       "repo": "paperFinder",
       "repo_url": "https://github.com/CGutt-hub/paperFinder",
@@ -16,7 +16,7 @@
       "product": "distillwire",
       "mirrored": true,
       "version": null,
-      "intro": "<img src=\"https://raw.githubusercontent.com/CGutt-hub/distillwire/main/assets/icon.svg\" alt=\"icon\" width=\"96\" height=\"96\"",
+      "intro": "An ambient signal-monitoring and probabilistic forecasting application built with Python and PyQt5. It ingests headlines and claims from RSS/Atom feeds, web/index discovery, and optional RF/SDR/teletext routes, partitions observations into dynamic topic clusters, updates event probabilities over time, and surfaces high-signal alerts on a scrolling marquee ticker.",
       "features": [
         "Multi-Stream Acquisition & Auto-Discovery: Polls configured RSS/Atom feeds, web/teletext/radio URLs, and RF/SDR callbacks or endpoints across route modes (auto, rfandweb, webonly, rfonly), with automatic network/RF probing, background web/RSS crawling (scrapewebfornewssources), and domain/URL approv",
         "Corroboration Gate: Alerts require at least minoriginsforalert = 2 independent origin channels (non-echo, meaningful evidential weight). A single source — however loud, however often echoed — never alerts on its own; future-dated items are stored but never alert, and neither do stale ones (published",
