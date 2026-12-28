@@ -7,7 +7,26 @@
       <generator>Zola</generator>
       <language>en</language>
       <atom:link href="https://cgutt-hub.github.io/5ha99y/tags/update/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0000</lastBuildDate>
+      <lastBuildDate>Mon, 28 Dec 2026 00:00:00 +0000</lastBuildDate>
+      <item>
+          <title>Website Update</title>
+          <pubDate>Mon, 28 Dec 2026 00:00:00 +0000</pubDate>
+          <author>Unknown</author>
+          <link>https://cgutt-hub.github.io/5ha99y/blog/website-update/</link>
+          <guid>https://cgutt-hub.github.io/5ha99y/blog/website-update/</guid>
+          <description xml:base="https://cgutt-hub.github.io/5ha99y/blog/website-update/">&lt;p&gt;This website has been updated with the following changes:&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;recent-changes&quot;&gt;Recent Changes&lt;&#x2F;h2&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;0425725&lt;&#x2F;code&gt; revert(design): website back to professional yellow&#x2F;matte-grey, undo gothic (ced&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;62648fc&lt;&#x2F;code&gt; design(gothic): card copper top rule after border shorthand&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;cedea0c&lt;&#x2F;code&gt; design(gothic): matte black&#x2F;gold tokens, serif display, pointed-arch motif, shar&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;588c52a&lt;&#x2F;code&gt; docs(tools): MIT license for paperFinder, GitRef, AnalysisToolbox&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;48a9bc3&lt;&#x2F;code&gt; tools pages mirror READMEs at build time (tools.json + tool-sync.js), distillwir&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+&lt;p&gt;The site continues to sync automatically with GitHub (projects) and ORCID (publications).&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;5ha99y&quot;&gt;View source on GitHub →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+</description>
+      </item>
       <item>
           <title>Project Update: AnalysisToolbox</title>
           <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
@@ -85,22 +104,22 @@
 </description>
       </item>
       <item>
-          <title>Website Update</title>
+          <title>Project Update: tVNS_deviceplan</title>
           <pubDate>Sun, 27 Dec 2026 00:00:00 +0000</pubDate>
           <author>Unknown</author>
-          <link>https://cgutt-hub.github.io/5ha99y/blog/website-update/</link>
-          <guid>https://cgutt-hub.github.io/5ha99y/blog/website-update/</guid>
-          <description xml:base="https://cgutt-hub.github.io/5ha99y/blog/website-update/">&lt;p&gt;This website has been updated with the following changes:&lt;&#x2F;p&gt;
-&lt;h2 id=&quot;recent-changes&quot;&gt;Recent Changes&lt;&#x2F;h2&gt;
+          <link>https://cgutt-hub.github.io/5ha99y/blog/update-tvns-deviceplan/</link>
+          <guid>https://cgutt-hub.github.io/5ha99y/blog/update-tvns-deviceplan/</guid>
+          <description xml:base="https://cgutt-hub.github.io/5ha99y/blog/update-tvns-deviceplan/">&lt;p&gt;Recent activity in &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;tVNS_deviceplan&quot;&gt;tVNS_deviceplan&lt;&#x2F;a&gt;:&lt;&#x2F;p&gt;
+&lt;h2 id=&quot;recent-commits&quot;&gt;Recent Commits&lt;&#x2F;h2&gt;
 &lt;ul&gt;
-&lt;li&gt;&lt;code&gt;0425725&lt;&#x2F;code&gt; revert(design): website back to professional yellow&#x2F;matte-grey, undo gothic (ced&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;62648fc&lt;&#x2F;code&gt; design(gothic): card copper top rule after border shorthand&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;cedea0c&lt;&#x2F;code&gt; design(gothic): matte black&#x2F;gold tokens, serif display, pointed-arch motif, shar&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;588c52a&lt;&#x2F;code&gt; docs(tools): MIT license for paperFinder, GitRef, AnalysisToolbox&lt;&#x2F;li&gt;
-&lt;li&gt;&lt;code&gt;48a9bc3&lt;&#x2F;code&gt; tools pages mirror READMEs at build time (tools.json + tool-sync.js), distillwir&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;1ad0006&lt;&#x2F;code&gt; docs: shielding solution Kapton plus shield plate, thermal check&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;9859297&lt;&#x2F;code&gt; docs: component proposals for missing safety blocks, expert review&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;881dcfb&lt;&#x2F;code&gt; docs: component specs from datasheets, missing parts requirements&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;698ba1d&lt;&#x2F;code&gt; Originalplan-Abgleich: Stim plan.txt ausgewertet&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;code&gt;ed3ba99&lt;&#x2F;code&gt; vagalBrake: defense-in-depth safety architecture, FMEA, quantified residual risk&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
-&lt;p&gt;The site continues to sync automatically with GitHub (projects) and ORCID (publications).&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;5ha99y&quot;&gt;View source on GitHub →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;This project is actively maintained as part of my commitment to open and transparent science.&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;github.com&#x2F;CGutt-hub&#x2F;tVNS_deviceplan&quot;&gt;View on GitHub →&lt;&#x2F;a&gt; | &lt;a rel=&quot;external&quot; href=&quot;https:&#x2F;&#x2F;cgutt-hub.github.io&#x2F;5ha99y&#x2F;projects&#x2F;&quot;&gt;See all projects →&lt;&#x2F;a&gt;&lt;&#x2F;p&gt;
 </description>
       </item>
       <item>
